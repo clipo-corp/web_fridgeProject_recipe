@@ -76,6 +76,27 @@ All spacing is a multiple of 4px: `--space-xs` (4px), `--space-sm` (8px), `--spa
 - **States**: default, hover, active, focus-visible, and dark theme.
 - **Accessibility**: icon controls provide text labels through `aria-label`.
 
+### Company and product introduction (`/`)
+
+- **Source**: `src/components/landing/`, `src/styles/landing.css`. Copy lives in
+  `landingCopy.ts` (Korean and English); every number and claim must come from the
+  startup-credits fact sheet. No user, download or revenue figures and no "launched" wording
+  (`landingCopy.test.ts` guards this).
+- **Look**: follows the app's Photo Glass / PRO screen rather than the catalog tokens above:
+  black page in dark, white page in light, `#1c1c1e` / `#f2f2f7` cards with hairline borders,
+  inverse pill for the primary action, app brand green `#2bb665` (light text uses `#1e7f47`
+  for contrast) for links and emphasis only. No shadows, gradients or colour fills.
+- **Structure**: value line → problem/solution → five key features → real app screens →
+  seven languages → safety principles → launch status (numbered-circle timeline, same states
+  as the app `StepList`: done / now / todo) → contact. Food and ingredients use emoji.
+- **Language**: `?lang=ko|en` link wins, then the stored site language, then the browser
+  (anything not Korean → English). Switching writes the shared `language` key so the recipe
+  pages follow. `?theme=light|dark` opens a fixed theme.
+- **Motion**: hero fades in with opacity + 0.985 → 1 scale, 240ms ease-out; controls use
+  180ms opacity/scale feedback. No springs. Reduced motion removes all of it.
+- **Contact**: `LANDING_CONTACT_EMAIL` stays `null` (placeholder shown) until the owner
+  confirms an address.
+
 ## 6. Motion & Interaction
 
 Use 150ms ease-out for control feedback and 200ms ease-in-out for surface transitions. Animate only opacity, transform, or filter. Respect `prefers-reduced-motion`; nonessential movement is omitted.

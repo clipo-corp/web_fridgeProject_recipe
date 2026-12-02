@@ -2,18 +2,28 @@ import { describe, expect, it } from "vitest";
 import { appRouteForPath, detailPathForRecipe } from "./routes";
 
 describe("appRouteForPath", () => {
-  it("keeps every public path in the pre-launch state", () => {
-    expect(appRouteForPath("/")).toEqual({ kind: "prelaunch" });
-    expect(appRouteForPath("/install")).toEqual({ kind: "prelaunch" });
-    expect(appRouteForPath("/recipe-catalog")).toEqual({ kind: "prelaunch" });
+  it("opens the company and product introduction at the root", () => {
+    expect(appRouteForPath("/")).toEqual({ kind: "home" });
+    expect(appRouteForPath("/anything-else")).toEqual({ kind: "home" });
+  });
+
+  it("keeps the existing recipe, install, privacy and support pages reachable", () => {
+    expect(appRouteForPath("/recipe-catalog")).toEqual({ kind: "catalog" });
+    expect(appRouteForPath("/recipe-catalog/")).toEqual({ kind: "catalog" });
     expect(appRouteForPath("/recipe-catalog/seed_china_beverage")).toEqual({
-      kind: "prelaunch",
+      kind: "recipe-detail",
+      recipeId: "seed_china_beverage",
     });
-    expect(appRouteForPath("/privacy")).toEqual({ kind: "prelaunch" });
-    expect(appRouteForPath("/privacy-policy")).toEqual({ kind: "prelaunch" });
-    expect(appRouteForPath("/support")).toEqual({ kind: "prelaunch" });
-    expect(appRouteForPath("/help")).toEqual({ kind: "prelaunch" });
-    expect(appRouteForPath("/anything-else")).toEqual({ kind: "prelaunch" });
+    expect(appRouteForPath("/install")).toEqual({ kind: "install" });
+    expect(appRouteForPath("/app-download")).toEqual({ kind: "install" });
+    expect(appRouteForPath("/privacy")).toEqual({ kind: "privacy" });
+    expect(appRouteForPath("/privacy-policy")).toEqual({ kind: "privacy" });
+    expect(appRouteForPath("/support")).toEqual({ kind: "support" });
+    expect(appRouteForPath("/help")).toEqual({ kind: "support" });
+  });
+
+  it("does not treat look-alike paths as the catalog", () => {
+    expect(appRouteForPath("/recipe-catalogue")).toEqual({ kind: "home" });
   });
 });
 

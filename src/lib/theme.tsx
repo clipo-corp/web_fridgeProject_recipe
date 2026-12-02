@@ -10,6 +10,11 @@ function readPref(): ThemePref {
   if (typeof window === "undefined") {
     return "system";
   }
+  // `?theme=light|dark` lets a shared link (or a review screenshot) open in a fixed theme.
+  const linked = new URLSearchParams(window.location.search).get("theme");
+  if (linked === "light" || linked === "dark") {
+    return linked;
+  }
   const stored = window.localStorage.getItem(STORAGE_KEY);
   return stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
 }

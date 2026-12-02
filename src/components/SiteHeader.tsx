@@ -11,7 +11,7 @@ export function SiteHeader(): JSX.Element {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a className="brand" href="/recipe-catalog">
+        <a className="brand" href="/">
           <span className="brand__mark">
             <AppLogo />
           </span>
