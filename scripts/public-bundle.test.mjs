@@ -1,6 +1,7 @@
 // Builds the real public bundle into a temp folder and checks it for strings that must not
 // ship before launch (legacy contacts, unconfirmed store link, Render API calls). The one
-// owner-confirmed contact address is allowed; every other gmail address is not.
+// company contact address is allowed; the personal address, every gmail address and every
+// other e-mail address (including look-alikes of the allowed one) are not.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -12,7 +13,19 @@ import { findForbidden } from "./check-public-bundle.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const checker = join(root, "scripts", "check-public-bundle.mjs");
-const allowedContact = "clipocor@gmail.com";
+const allowedContact = "support@keep-cook.com";
+const gmailPattern = "[A-Za-z0-9._%+-]+@gmail\\.com";
+const anyEmailPattern = "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}";
+
+const hitPatterns = (dir) => findForbidden(dir).hits.map((hit) => hit.pattern);
+const checkerFails = (dir) => {
+  try {
+    execFileSync(process.execPath, [checker, dir], { stdio: "pipe" });
+    return false;
+  } catch {
+    return true;
+  }
+};
 
 function plantedDist(js) {
   const dir = mkdtempSync(join(tmpdir(), "kc-bundle-planted-"));
@@ -42,12 +55,30 @@ describe("public bundle guard", () => {
     expect(() => execFileSync(process.execPath, [checker, dir], { stdio: "pipe" })).not.toThrow();
   });
 
-  it("still catches any other gmail address, including look-alikes of the allowed one", () => {
-    for (const address of ["someone@gmail.com", "x" + allowedContact, "clipocor.kr@gmail.com"]) {
+  it("catches the personal address and every other gmail address", () => {
+    const personal = plantedDist('const e="mailto:clipocor@gmail.com";');
+    expect(hitPatterns(personal)).toEqual(expect.arrayContaining(["clipocor", gmailPattern]));
+    expect(checkerFails(personal)).toBe(true);
+
+    for (const address of ["someone@gmail.com", "support.keepcook@gmail.com", "SUPPORT@GMAIL.COM"]) {
       const dir = plantedDist(`const e="mailto:${address}";`);
-      const patterns = findForbidden(dir).hits.map((hit) => hit.pattern);
-      expect(patterns, address).toContain("[A-Za-z0-9._%+-]+@gmail\\.com");
-      expect(() => execFileSync(process.execPath, [checker, dir], { stdio: "pipe" }), address).toThrow();
+      expect(hitPatterns(dir), address).toContain(gmailPattern);
+      expect(checkerFails(dir), address).toBe(true);
+    }
+  });
+
+  it("catches look-alikes of the allowed address", () => {
+    for (const address of [
+      "support@keep-cook.com.evil.io",
+      "xsupport@keep-cook.com",
+      "support@keep-cook.co",
+      "support@keep-cook.com-mail.net",
+      "help@keep-cook.com",
+    ]) {
+      // Next to the real address, so masking it must not hide the fake.
+      const dir = plantedDist(`const ok="${allowedContact}";const e="mailto:${address}";`);
+      expect(hitPatterns(dir), address).toContain(anyEmailPattern);
+      expect(checkerFails(dir), address).toBe(true);
     }
   });
 
@@ -82,12 +113,13 @@ describe("public bundle guard", () => {
       const { files, hits } = findForbidden(outDir);
       expect(files).toBeGreaterThan(0);
       expect(hits).toEqual([]);
-      // The confirmed contact address really ships (and is the only reason "clipocor" appears).
+      // The company address really ships, and nothing of the personal address is left.
       const js = readdirSync(join(outDir, "assets"))
         .filter((name) => name.endsWith(".js"))
         .map((name) => readFileSync(join(outDir, "assets", name), "utf8"))
         .join("\n");
       expect(js).toContain(allowedContact);
+      expect(js).not.toMatch(/clipocor/i);
     },
     120_000,
   );

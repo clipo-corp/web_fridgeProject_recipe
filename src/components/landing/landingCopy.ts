@@ -117,11 +117,12 @@ export type LandingCopy = {
 
 /**
  * Public contact e-mail, shown in Korean and English as a `mailto:` link.
- * Confirmed by the owner on 2026-12-02. It is also the only address the public-bundle guard
+ * The company domain address, set by the owner on 2026-12-02 (late evening) to replace the
+ * personal address used earlier that day. It is also the only address the public-bundle guard
  * allows (`scripts/public-bundle-forbidden.json` → `allowed`): change both together.
  * Set to null to fall back to the "being prepared" placeholder.
  */
-export const LANDING_CONTACT_EMAIL: string | null = "clipocor@gmail.com";
+export const LANDING_CONTACT_EMAIL: string | null = "support@keep-cook.com";
 
 const ko: LandingCopy = {
   meta: {

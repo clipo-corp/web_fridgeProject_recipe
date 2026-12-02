@@ -94,9 +94,10 @@ All spacing is a multiple of 4px: `--space-xs` (4px), `--space-sm` (8px), `--spa
   pages follow. `?theme=light|dark` opens a fixed theme.
 - **Motion**: hero fades in with opacity + 0.985 → 1 scale, 240ms ease-out; controls use
   180ms opacity/scale feedback. No springs. Reduced motion removes all of it.
-- **Contact**: `LANDING_CONTACT_EMAIL` is the owner-confirmed `clipocor@gmail.com`
-  (2026-12-02), shown in both languages as a `mailto:` link; `null` falls back to a
-  placeholder. It is the only address the bundle guard allows.
+- **Contact**: `LANDING_CONTACT_EMAIL` is the company address `support@keep-cook.com`
+  (set by the owner 2026-12-02), shown in both languages as a `mailto:` link; `null` falls
+  back to a placeholder. It is the only e-mail address the bundle guard allows; any other
+  address (personal, gmail, look-alike) fails the build.
 - **Link previews**: description, Open Graph and Twitter tags come from `src/lib/siteMeta.ts`
   and are written into the static HTML at build time (crawlers do not run JS):
   `index.html` = English (default, for credit reviewers), `index.ko.html` = Korean, served

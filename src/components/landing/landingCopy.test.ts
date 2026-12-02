@@ -75,8 +75,9 @@ describe("landing copy", () => {
     }
   });
 
-  it("uses only the owner-confirmed contact address", () => {
-    // Confirmed 2026-12-02. The bundle guard allows exactly this address and no other.
-    expect(LANDING_CONTACT_EMAIL).toBe("clipocor@gmail.com");
+  it("uses only the owner-confirmed company contact address", () => {
+    // Set by the owner 2026-12-02 (replaces the personal address). The bundle guard allows
+    // exactly this address and no other.
+    expect(LANDING_CONTACT_EMAIL).toBe("support@keep-cook.com");
   });
 });

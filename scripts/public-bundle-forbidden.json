@@ -1,9 +1,9 @@
 {
-  "$comment": "Strings that must never appear in the public build (dist). Checked by scripts/check-public-bundle.mjs after every build and by scripts/public-bundle.test.mjs. `allowed` lists exact strings that are blanked out before the patterns run (whole-address match only, so look-alikes such as xclipocor@gmail.com still fail). Reopening a page that needs a forbidden string is an owner decision: change this list in the same PR.",
+  "$comment": "Strings that must never appear in the public build (dist). Checked by scripts/check-public-bundle.mjs after every build and by scripts/public-bundle.test.mjs. `allowed` lists exact strings that are blanked out before the patterns run (whole-address match only, so look-alikes such as xsupport@keep-cook.com or support@keep-cook.com.evil.io still fail). Reopening a page that needs a forbidden string is an owner decision: change this list in the same PR.",
   "allowed": [
     {
-      "value": "clipocor@gmail.com",
-      "reason": "public contact e-mail confirmed by the owner on 2026-12-02 (intro page contact section)"
+      "value": "support@keep-cook.com",
+      "reason": "public company contact e-mail set by the owner on 2026-12-02 (intro page contact section); replaces the personal address"
     }
   ],
   "patterns": [
@@ -15,12 +15,17 @@
     {
       "pattern": "clipocor",
       "flags": "i",
-      "reason": "legacy contact e-mail outside the one allowed exact address"
+      "reason": "personal contact e-mail (clipocor@gmail.com) and anything else with that name: no longer allowed anywhere in the public build"
     },
     {
       "pattern": "[A-Za-z0-9._%+-]+@gmail\\.com",
       "flags": "i",
-      "reason": "any other gmail address"
+      "reason": "any gmail address"
+    },
+    {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}",
+      "flags": "",
+      "reason": "any other e-mail address, including look-alikes of the allowed one (checked after the allowed address is blanked)"
     },
     {
       "pattern": "010[-. ]?4233[-. ]?7306",
