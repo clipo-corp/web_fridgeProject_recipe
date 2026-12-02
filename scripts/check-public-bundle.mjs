@@ -8,9 +8,27 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const textExtensions = /\.(html|js|mjs|cjs|css|json|txt|svg|map|webmanifest|xml)$|(^|\/)_redirects$|(^|\/)_headers$/;
 
+function loadConfig() {
+  return JSON.parse(readFileSync(join(here, "public-bundle-forbidden.json"), "utf8"));
+}
+
 export function loadForbiddenPatterns() {
-  const config = JSON.parse(readFileSync(join(here, "public-bundle-forbidden.json"), "utf8"));
-  return config.patterns.map((entry) => ({ ...entry, regex: new RegExp(entry.pattern, entry.flags) }));
+  return loadConfig().patterns.map((entry) => ({ ...entry, regex: new RegExp(entry.pattern, entry.flags) }));
+}
+
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Exact allowed strings, matched as a whole address: no address characters directly before
+// it, and nothing that would extend the domain after it.
+export function loadAllowedMatchers() {
+  return (loadConfig().allowed ?? []).map((entry) => ({
+    ...entry,
+    regex: new RegExp(`(?<![A-Za-z0-9._%+-])${escapeRegExp(entry.value)}(?![A-Za-z0-9_-]|\\.[A-Za-z0-9])`, "g"),
+  }));
+}
+
+export function maskAllowed(text, allowed = loadAllowedMatchers()) {
+  return allowed.reduce((masked, { regex }) => masked.replace(regex, "[allowed]"), text);
 }
 
 function listFiles(dir) {
@@ -22,10 +40,11 @@ function listFiles(dir) {
 
 export function findForbidden(distDir) {
   const patterns = loadForbiddenPatterns();
+  const allowed = loadAllowedMatchers();
   const hits = [];
   const files = listFiles(distDir).filter((file) => textExtensions.test(file));
   for (const file of files) {
-    const text = readFileSync(file, "utf8");
+    const text = maskAllowed(readFileSync(file, "utf8"), allowed);
     for (const { pattern, reason, regex } of patterns) {
       const match = regex.exec(text);
       if (match) {

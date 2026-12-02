@@ -75,8 +75,8 @@ describe("landing copy", () => {
     }
   });
 
-  it("does not ship an invented contact address", () => {
-    // Only a confirmed address may be set here; until then the page shows a placeholder.
-    expect(LANDING_CONTACT_EMAIL).toBeNull();
+  it("uses only the owner-confirmed contact address", () => {
+    // Confirmed 2026-12-02. The bundle guard allows exactly this address and no other.
+    expect(LANDING_CONTACT_EMAIL).toBe("clipocor@gmail.com");
   });
 });

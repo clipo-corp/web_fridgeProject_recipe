@@ -94,8 +94,9 @@ All spacing is a multiple of 4px: `--space-xs` (4px), `--space-sm` (8px), `--spa
   pages follow. `?theme=light|dark` opens a fixed theme.
 - **Motion**: hero fades in with opacity + 0.985 → 1 scale, 240ms ease-out; controls use
   180ms opacity/scale feedback. No springs. Reduced motion removes all of it.
-- **Contact**: `LANDING_CONTACT_EMAIL` stays `null` (placeholder shown) until the owner
-  confirms an address.
+- **Contact**: `LANDING_CONTACT_EMAIL` is the owner-confirmed `clipocor@gmail.com`
+  (2026-12-02), shown in both languages as a `mailto:` link; `null` falls back to a
+  placeholder. It is the only address the bundle guard allows.
 - **Public scope before launch**: only `/` is open. Catalog, recipe detail, install, privacy
   and support render the pre-launch card (with a link back to `/`) and are not imported by
   `App.tsx`, so their code is not in the bundle. The footer lists privacy and support as

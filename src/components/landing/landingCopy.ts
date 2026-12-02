@@ -115,11 +115,12 @@ export type LandingCopy = {
 };
 
 /**
- * Public contact e-mail. Left empty on purpose: the live site shows no address yet, and the
- * domain address is still to be confirmed by the owner. Fill this in only with a confirmed
- * address; while it is null the page shows a "being prepared" placeholder.
+ * Public contact e-mail, shown in Korean and English as a `mailto:` link.
+ * Confirmed by the owner on 2026-12-02. It is also the only address the public-bundle guard
+ * allows (`scripts/public-bundle-forbidden.json` → `allowed`): change both together.
+ * Set to null to fall back to the "being prepared" placeholder.
  */
-export const LANDING_CONTACT_EMAIL: string | null = null;
+export const LANDING_CONTACT_EMAIL: string | null = "clipocor@gmail.com";
 
 const ko: LandingCopy = {
   meta: {
@@ -331,7 +332,7 @@ const ko: LandingCopy = {
   contact: {
     eyebrow: "연락",
     title: "Palmeir Lab 에 문의하기",
-    body: "제품·제휴 문의 주소는 곧 이곳에 안내합니다.",
+    body: "제품·제휴 문의는 아래 이메일로 보내 주세요.",
     companyLabel: "회사",
     company: "Palmeir Lab",
     emailLabel: "이메일",
@@ -555,7 +556,7 @@ const en: LandingCopy = {
   contact: {
     eyebrow: "Contact",
     title: "Contact Palmeir Lab",
-    body: "A contact address for product and partnership questions will be listed here shortly.",
+    body: "For product or partnership questions, email us.",
     companyLabel: "Company",
     company: "Palmeir Lab",
     emailLabel: "Email",
