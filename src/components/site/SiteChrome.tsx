@@ -123,10 +123,13 @@ export function SiteTopBar({
   lang,
   onSwitchLanguage,
   nav,
+  progress = false,
 }: {
   readonly lang: UiLanguage;
   readonly onSwitchLanguage: () => void;
   readonly nav?: readonly { readonly href: string; readonly label: string }[];
+  /** Thin reading-progress line along the header's bottom edge (shown only with scroll motion). */
+  readonly progress?: boolean;
 }): JSX.Element {
   const header = landingCopy[lang].header;
   const { resolved, toggle } = useTheme();
@@ -171,6 +174,11 @@ export function SiteTopBar({
             </button>
           </div>
         </div>
+        {progress ? (
+          <span className="lp-progress" aria-hidden="true">
+            <span className="lp-progress__bar" />
+          </span>
+        ) : null}
       </header>
     </>
   );

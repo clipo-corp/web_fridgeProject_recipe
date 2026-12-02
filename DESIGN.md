@@ -85,15 +85,36 @@ All spacing is a multiple of 4px: `--space-xs` (4px), `--space-sm` (8px), `--spa
 - **Look**: follows the app's Photo Glass / PRO screen rather than the catalog tokens above:
   black page in dark, white page in light, `#1c1c1e` / `#f2f2f7` cards with hairline borders,
   inverse pill for the primary action, app brand green `#2bb665` (light text uses `#1e7f47`
-  for contrast) for links and emphasis only. No shadows, gradients or colour fills.
+  for contrast) for links and emphasis only. No gradients or colour fills; the only shadow is
+  the hero phone's depth shadow, and the page tint shifts (flat `--lp-tone-soft` /
+  `--lp-tone-green`) are motion-only.
 - **Structure**: value line → problem/solution → five key features → real app screens →
   seven languages → safety principles → launch status (numbered-circle timeline, same states
   as the app `StepList`: done / now / todo) → contact. Food and ingredients use emoji.
 - **Language**: `?lang=ko|en` link wins, then the stored site language, then the browser
   (anything not Korean → English). Switching writes the shared `language` key so the recipe
   pages follow. `?theme=light|dark` opens a fixed theme.
-- **Motion**: hero fades in with opacity + 0.985 → 1 scale, 240ms ease-out; controls use
-  180ms opacity/scale feedback. No springs. Reduced motion removes all of it.
+- **Motion** (owner request 2026-12-03 — calm, detailed scroll motion; `useLandingMotion.ts`,
+  pure maths in `src/lib/scrollMotion.ts`): only `transform` and `opacity`, expo-out easing
+  that never overshoots, no bounce or rotation, nothing that changes layout (CLS 0).
+  - Hero: kicker → headline lines → body → actions → stores fade up 14px, 70–80ms apart
+    (CSS keyframes, 760ms); the phone rises in, the "My fridge" card follows.
+  - Scroll depth: while the hero scrolls away the phone sinks 48px and scales to 0.955, its
+    shadow layer fades, the card in front drifts up 28px.
+  - Reveal: every section's kicker → title → lead, then its items, fade up 18px (14px on
+    phones), 820ms, 80ms apart (capped at 480ms) — the same rhythm in every section.
+  - Facts count up once (1.4s, ease-out); the real value stays in the text, the count is an
+    `aria-hidden` layer over it, so width and screen readers are unaffected.
+  - App screens: as a carousel (≤1080px) the snapped capture is full size and the others step
+    back (scale 0.96, dimmed), with a small position track; as a row (wide screens) the focus
+    moves across the captures with the page scroll.
+  - Launch timeline: the rail fills and the done / current circles light up as it passes the
+    screen; the rail into the future step stays grey.
+  - Page tint cross-fades (900ms) to a soft grey under App screens and a faint green under
+    Launch status; a 2px reading-progress line runs along the header's bottom edge.
+  - Controls keep their 180ms opacity/scale feedback. Without the script, under reduced
+    motion, or in print the page is the finished static page (all content visible, timeline
+    filled). Motion measures layout only after the first paint (no forced layout at load).
 - **Contact**: `LANDING_CONTACT_EMAIL` is the company address `support@keep-cook.com`
   (set by the owner 2026-12-02), shown in both languages as a `mailto:` link; `null` falls
   back to a placeholder. It is the only e-mail address the bundle guard allows; any other

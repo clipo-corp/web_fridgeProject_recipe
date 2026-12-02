@@ -68,4 +68,42 @@ describe("introduction page, release A", () => {
       expect(html).not.toMatch(/href="\/(privacy|terms)/);
     });
   }
+
+  for (const [lang, search] of [
+    ["ko", "?lang=ko"],
+    ["en", "?lang=en"],
+  ] as const) {
+    it(`renders finished and readable before any scroll motion runs (${lang})`, () => {
+      const html = render(search);
+      // Motion is switched on in the browser only; the server markup is the static page.
+      expect(html).not.toMatch(/data-motion|data-in=|data-count-state|style="[^"]*opacity/);
+      // Fact values are real text; the count-up layer is empty and hidden from screen readers.
+      const values = [...html.matchAll(/<span class="lp-count__final">([^<]+)<\/span>/g)].map((m) => m[1]);
+      expect(values).toHaveLength(4);
+      expect(html.match(/<span class="lp-count__live" aria-hidden="true"><\/span>/g)).toHaveLength(4);
+      // Decorative motion pieces stay out of the accessibility tree.
+      expect(html).toMatch(/<div class="lp-backdrop" aria-hidden="true">/);
+      expect(html).toMatch(/<span class="lp-progress" aria-hidden="true">/);
+      expect(html).toMatch(/<div class="lp-screens__track" aria-hidden="true"/);
+      // Reading order is unchanged: h1, then the section headings in page order.
+      const headings = [...html.matchAll(/<h([12]) id="(lp-[a-z]+-title)"/g)].map((m) => m[2]);
+      expect(headings).toEqual([
+        "lp-hero-title",
+        "lp-problem-title",
+        "lp-features-title",
+        "lp-screens-title",
+        "lp-languages-title",
+        "lp-safety-title",
+        "lp-status-title",
+        "lp-about-title",
+      ]);
+    });
+
+    it(`fills the timeline only up to the current step (${lang})`, () => {
+      const html = render(search);
+      expect(html.match(/lp-step__face--on/g)).toHaveLength(3);
+      // Rails into steps 2 and 3 fill; the rail into the future step does not.
+      expect(html.match(/class="lp-step__fill"/g)).toHaveLength(2);
+    });
+  }
 });

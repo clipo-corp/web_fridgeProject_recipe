@@ -3,8 +3,10 @@
  * Tokens mirror the app's Photo Glass / PRO screen (smart-fridge-native
  * client/constants/colorSystem.ts PhotoGlassTokens): black page in dark, white page in light,
  * very dark grey cards, hairline borders, inverse pill for the primary action, and brand green
- * (#2BB665) only for links and emphasis. No shadows, gradients or colour fills.
- * Motion: 180-240ms ease-out opacity / scale only.
+ * (#2BB665) only for links and emphasis. No gradients or colour fills; the one shadow is the
+ * hero phone's depth shadow.
+ * Motion (2026-12-03, owner request): calm scroll choreography — see "Scroll motion" at the end.
+ * transform / opacity only, no overshoot, nothing that moves layout; reduced motion = static.
  */
 .lp {
   --lp-bg: #ffffff;
@@ -27,6 +29,17 @@
   --lp-phone-edge: rgba(0, 0, 0, 0.16);
 
   --lp-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* Long, soft landing for scroll reveals (expo-out shape, never past 1). */
+  --lp-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-reveal: 820ms;
+  /* Carousel captures out of focus (black phones read heavier on white, so dim less). */
+  --lp-screen-dim: 0.72;
+  --lp-rise: 18px;
+  /* Section tints the page cross-fades to (scroll motion only). */
+  --lp-tone-soft: #f5f5f7;
+  --lp-tone-green: #f1f7f3;
+  --lp-device-shadow:
+    0 44px 80px -36px rgba(0, 0, 0, 0.42), 0 18px 36px -20px rgba(0, 0, 0, 0.22);
   --lp-fast: 180ms;
   --lp-slow: 240ms;
   --lp-radius-card: 22px;
@@ -62,6 +75,11 @@
   --lp-inverse-label: #000000;
   --lp-green: #2bb665;
   --lp-phone-edge: rgba(255, 255, 255, 0.18);
+  --lp-screen-dim: 0.55;
+  --lp-tone-soft: #0d0d0f;
+  --lp-tone-green: #04100a;
+  --lp-device-shadow:
+    0 40px 90px -40px rgba(255, 255, 255, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 
 html[data-page="landing"],
@@ -448,8 +466,22 @@ html[data-page="landing"] {
   padding-bottom: 40px;
 }
 
-.lp-phone--hero {
+.lp-hero__device {
+  position: relative;
   width: min(300px, 100%);
+}
+
+.lp-hero__shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: 38px;
+  box-shadow: var(--lp-device-shadow);
+  pointer-events: none;
+}
+
+.lp-phone--hero {
+  position: relative;
+  width: 100%;
 }
 
 .lp-fridge {
@@ -787,31 +819,50 @@ html[data-page="landing"] {
 }
 
 .lp-step__circle {
-  display: inline-flex;
+  position: relative;
+  display: block;
   width: 36px;
   height: 36px;
   flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--lp-soft);
-  color: var(--lp-soft-label);
   font-size: 15px;
   font-weight: 700;
 }
 
-.lp-step--done .lp-step__circle,
-.lp-step--now .lp-step__circle {
+.lp-step__face {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.lp-step__face--off {
+  background: var(--lp-soft);
+  color: var(--lp-soft-label);
+}
+
+.lp-step__face--on {
   background: var(--lp-inverse-bg);
   color: var(--lp-inverse-label);
 }
 
 .lp-step__line {
+  position: relative;
+  overflow: hidden;
   width: 2px;
   flex: 1 1 auto;
   margin: 6px 0 4px;
   border-radius: 2px;
   background: var(--lp-soft-line);
+}
+
+/* The stretch of rail already travelled (into a done or current step). */
+.lp-step__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--lp-label);
+  transform-origin: 50% 0;
 }
 
 .lp-step__copy {
@@ -942,12 +993,23 @@ html[data-page="landing"] {
   font-size: 13px;
 }
 
-/* ----- Entrance (hero only): short opacity + scale, no springs ----- */
+/* ----- Hero entrance: fade + small rise, line by line (CSS only, no script needed) ----- */
 
 @keyframes lp-enter {
   from {
     opacity: 0;
-    transform: scale(0.985);
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lp-enter-visual {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
   }
   to {
     opacity: 1;
@@ -956,15 +1018,63 @@ html[data-page="landing"] {
 }
 
 .lp-enter {
-  animation: lp-enter var(--lp-slow) var(--lp-ease) both;
+  animation: lp-enter 760ms var(--lp-ease-out) both;
 }
 
+/* Kicker → headline lines → body → actions → stores, one steady beat apart. */
 .lp-enter--2 {
-  animation-delay: 60ms;
+  animation-delay: 70ms;
 }
 
 .lp-enter--3 {
-  animation-delay: 120ms;
+  animation-delay: 140ms;
+}
+
+.lp-enter--4 {
+  animation-delay: 210ms;
+}
+
+.lp-enter--5 {
+  animation-delay: 280ms;
+}
+
+.lp-enter--6 {
+  animation-delay: 350ms;
+}
+
+.lp-enter--visual {
+  animation: lp-enter-visual 960ms var(--lp-ease-out) 120ms both;
+}
+
+/* The card also follows the scroll (inline transform), so it only holds the start state. */
+.lp-enter--card {
+  animation: lp-enter 760ms var(--lp-ease-out) 440ms backwards;
+}
+
+/* Live status dot: a slow, soft ring. */
+.lp-status-dot {
+  position: relative;
+}
+
+.lp-status-dot::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--lp-green-dot);
+  content: "";
+  animation: lp-breathe 2800ms var(--lp-ease-out) infinite;
+}
+
+@keyframes lp-breathe {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -977,6 +1087,10 @@ html[data-page="landing"] {
   .lp *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .lp-status-dot::after {
+    display: none;
   }
 }
 
@@ -1547,4 +1661,205 @@ html[data-page="landing"] {
   color: var(--lp-label-2);
   font-size: 16px;
   font-weight: 600;
+}
+
+/* ===== Scroll motion (2026-12-03) =====
+ * Everything below `.lp[data-motion]` is switched on by useLandingMotion only when motion is
+ * allowed, so without it (reduced motion, no IntersectionObserver, print) the page is the
+ * finished, static page. transform / opacity only; nothing here changes layout (CLS 0).
+ */
+
+/* Fact values: the real text reserves the width; the count-up is drawn on top of it. */
+.lp-count {
+  display: inline-grid;
+}
+
+.lp-count > * {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+.lp-count__live {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.lp-count[data-count-state="pending"] .lp-count__final,
+.lp-count[data-count-state="run"] .lp-count__final {
+  opacity: 0;
+}
+
+.lp-count[data-count-state="pending"] .lp-count__live,
+.lp-count[data-count-state="run"] .lp-count__live {
+  opacity: 1;
+}
+
+/* Page tint layers (fixed, behind the content). */
+.lp-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+.lp-backdrop__tone {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms var(--lp-ease);
+}
+
+.lp-backdrop__tone--soft {
+  background: var(--lp-tone-soft);
+}
+
+.lp-backdrop__tone--green {
+  background: var(--lp-tone-green);
+}
+
+.lp[data-tone="soft"] .lp-backdrop__tone--soft,
+.lp[data-tone="green"] .lp-backdrop__tone--green {
+  opacity: 1;
+}
+
+.lp > main,
+.lp > .lp-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Reading progress along the header's bottom hairline. */
+.lp-progress {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  display: none;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lp[data-motion] .lp-progress {
+  display: block;
+}
+
+.lp-progress__bar {
+  display: block;
+  height: 100%;
+  background: var(--lp-green-dot);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Reveal: fade + small rise; items arriving together are staggered by the script. */
+.lp[data-motion] [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--lp-rise), 0);
+  transition:
+    opacity var(--lp-reveal) var(--lp-ease-out) var(--lp-delay, 0ms),
+    transform var(--lp-reveal) var(--lp-ease-out) var(--lp-delay, 0ms),
+    border-color var(--lp-slow) var(--lp-ease);
+}
+
+.lp[data-motion] [data-reveal][data-in],
+.lp[data-motion] [data-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+.lp[data-motion] [data-reveal][data-instant] {
+  transition: none;
+}
+
+/* Hero device depth is written inline per frame; keep it on the compositor. */
+.lp[data-motion] [data-depth] {
+  will-change: transform;
+}
+
+/* Screens: the active capture is full size, the others step back slightly. */
+.lp[data-motion] .lp-screen .lp-phone {
+  transition:
+    opacity 640ms var(--lp-ease-out),
+    transform 640ms var(--lp-ease-out);
+}
+
+.lp[data-motion] .lp-screens[data-gallery] .lp-screen:not([data-active]) .lp-phone {
+  opacity: var(--lp-screen-dim);
+  transform: scale(0.96);
+}
+
+.lp-screens__track {
+  display: none;
+}
+
+/* Launch timeline: grey numbers first; filled faces and rail follow the scroll. */
+.lp-step__face--on {
+  transition:
+    opacity 520ms var(--lp-ease-out),
+    transform 520ms var(--lp-ease-out);
+}
+
+.lp[data-motion] .lp-step__fill {
+  transform: scaleY(0);
+}
+
+.lp[data-motion] .lp-step__circle:not([data-lit]) .lp-step__face--on {
+  opacity: 0;
+  transform: scale(0.82);
+}
+
+@media (max-width: 1080px) {
+  .lp-screens {
+    scroll-behavior: smooth;
+  }
+
+  .lp[data-motion] .lp-screens__track {
+    position: relative;
+    display: block;
+    width: 120px;
+    height: 3px;
+    overflow: hidden;
+    margin: 20px auto 0;
+    border-radius: 3px;
+    background: var(--lp-hairline);
+  }
+
+  .lp-screens__thumb {
+    display: block;
+    width: calc(100% / var(--lp-screen-count, 4));
+    height: 100%;
+    border-radius: 3px;
+    background: var(--lp-label);
+    transition: transform 160ms linear;
+  }
+}
+
+@media (max-width: 640px) {
+  .lp {
+    --lp-rise: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-screens {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .lp [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .lp-backdrop,
+  .lp-progress {
+    display: none !important;
+  }
 }
