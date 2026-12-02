@@ -43,8 +43,10 @@ describe("introduction page, release A", () => {
       if (lang === "ko") {
         expect(html).toContain("유현우");
       } else {
-        // No English spelling yet: the representative row is hidden, never romanized.
-        expect(html).not.toMatch(/유현우|Representative/);
+        // Owner-given English spelling; the Korean form is not used on the English page.
+        expect(html).toContain("Representative");
+        expect(html).toContain("Hyunwoo Yu");
+        expect(html).not.toContain("유현우");
         expect(html).toContain("Palmier Lab (팔미에랩)");
         expect(html).toContain("Songpa-gu, Seoul, Republic of Korea");
       }

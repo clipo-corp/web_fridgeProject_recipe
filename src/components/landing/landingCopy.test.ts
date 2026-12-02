@@ -92,9 +92,9 @@ describe("landing copy", () => {
     expect(text).not.toMatch(/［|TO CONFIRM|확정 필요/);
   });
 
-  it("never guesses the representative's English spelling", () => {
-    // English page: hidden until representativeEn is set. Korean page: the name as written.
-    expect(landingCopy.en.company.representative).toBeNull();
+  it("uses the owner-given English spelling of the representative, Korean as written", () => {
+    // Owner, 2026-12-03: passport YU / HYUNWOO, shown as "Hyunwoo Yu" on the English page.
+    expect(landingCopy.en.company.representative).toBe("Hyunwoo Yu");
     expect(landingCopy.ko.company.representative).toBe("유현우");
     expect(landingCopy.ko.company.address).toBe("서울특별시 송파구");
     expect(landingCopy.en.company.address).toBe("Songpa-gu, Seoul, Republic of Korea");

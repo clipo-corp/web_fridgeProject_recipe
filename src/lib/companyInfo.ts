@@ -10,8 +10,8 @@ export const company = {
   nameKo: "팔미에랩",
   nameEn: "Palmier Lab",
   representativeKo: "유현우",
-  /** English spelling of the representative's name: not given yet. */
-  representativeEn: null as string | null,
+  /** English spelling given by the owner on 2026-12-03 (passport: surname YU, given name HYUNWOO). */
+  representativeEn: "Hyunwoo Yu" as string | null,
   businessRegistrationNumber: null as string | null,
   addressKo: { district: "서울특별시 송파구", detail: null as string | null },
   addressEn: { district: "Songpa-gu, Seoul, Republic of Korea", detail: null as string | null },
