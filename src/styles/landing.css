@@ -1156,3 +1156,380 @@ html[data-page="landing"] {
     font-size: 32px;
   }
 }
+
+/* ----- 2026-12-03: company, launch and legal additions ----- */
+
+/* "Coming to" store labels: plain text pills, no store logos until the app is live. */
+.lp-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lp-store {
+  padding: 6px 14px;
+  border: 1px solid var(--lp-hairline-strong);
+  border-radius: 999px;
+  color: var(--lp-label-2);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* A visible "to be confirmed" blank. */
+.lp-tbc {
+  padding: 0 6px;
+  border: 1px dashed var(--lp-hairline-strong);
+  border-radius: 6px;
+  color: var(--lp-label-2);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Screenshot still being taken. */
+.lp-phone--placeholder {
+  display: grid;
+  aspect-ratio: 540 / 1174;
+  place-items: center;
+  background: var(--lp-surface);
+  border-style: dashed;
+}
+
+.lp-phone__placeholder {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 16px;
+  color: var(--lp-label-3);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.lp-phone__placeholder-emoji {
+  font-size: 40px;
+  line-height: 1;
+}
+
+/* Launch-news sign-up (Netlify Forms). */
+.lp-status__waitlist {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.lp-waitlist {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 20px 40px;
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.lp-waitlist .lp-h3 {
+  margin-bottom: 6px;
+}
+
+.lp-waitlist > * {
+  min-width: 0;
+}
+
+.lp-waitlist__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.lp-waitlist__row {
+  display: flex;
+  gap: 10px;
+}
+
+.lp-input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--lp-hairline-strong);
+  border-radius: 999px;
+  background: var(--lp-bg);
+  color: var(--lp-label);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color var(--lp-fast) var(--lp-ease);
+}
+
+.lp-input::placeholder {
+  color: var(--lp-label-3);
+}
+
+.lp-input:focus-visible {
+  border-color: var(--lp-label);
+  outline-offset: 2px;
+}
+
+.lp-input[aria-invalid="true"] {
+  border-color: #ff453a;
+}
+
+.lp-waitlist .lp-button {
+  flex: 0 0 auto;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.lp-waitlist .lp-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.lp-consent {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  color: var(--lp-label-2);
+  font-size: 14px;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.lp-consent input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--lp-green-dot);
+}
+
+.lp-waitlist__msg {
+  min-height: 1.4em;
+  color: var(--lp-label-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lp-waitlist__done {
+  align-self: center;
+  color: var(--lp-label);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lp-waitlist__honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Company details list (About): room for the longest English label. */
+.lp-contact__list div {
+  grid-template-columns: minmax(120px, 0.42fr) minmax(0, 1fr);
+}
+
+/* About */
+.lp-about__github {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* Footer company line and policy links */
+.lp-footer__links a {
+  color: var(--lp-label-2);
+  font-weight: 700;
+  transition: color var(--lp-fast) var(--lp-ease);
+}
+
+.lp-footer__links a:hover {
+  color: var(--lp-label);
+}
+
+.lp-footer__company {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 4px 16px;
+  color: var(--lp-label-3);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lp-footer__company a {
+  color: var(--lp-label-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Legal pages */
+.lp-legal {
+  max-width: 860px;
+  padding: clamp(28px, 5vw, 56px) 0 clamp(56px, 8vw, 96px);
+}
+
+.lp-legal__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.lp-legal__draft {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 28px;
+  padding: 16px 20px;
+  border: 1px dashed var(--lp-hairline-strong);
+  border-radius: 16px;
+  background: var(--lp-surface);
+  color: var(--lp-label-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.lp-legal__draft strong {
+  color: var(--lp-label);
+  font-size: 15px;
+}
+
+.lp-legal__title {
+  margin-bottom: 20px;
+}
+
+.lp-legal__toc {
+  margin-bottom: 36px;
+  padding: 18px 22px;
+  border: 1px solid var(--lp-hairline);
+  border-radius: 16px;
+}
+
+.lp-legal__toc ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.lp-legal__toc a {
+  color: var(--lp-label-2);
+}
+
+.lp-legal__toc a:hover {
+  color: var(--lp-label);
+}
+
+.lp-legal__body {
+  color: var(--lp-label-2);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.lp-legal__body :where(p, ul, ol) {
+  margin: 0 0 14px;
+}
+
+.lp-legal__body :where(ul, ol) {
+  padding-left: 22px;
+}
+
+.lp-legal__body ul {
+  list-style: disc;
+}
+
+.lp-legal__body ol {
+  list-style: decimal;
+}
+
+.lp-legal__body li + li {
+  margin-top: 4px;
+}
+
+.lp-legal__body strong {
+  color: var(--lp-label);
+}
+
+.lp-legal__h2 {
+  margin: 40px 0 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--lp-hairline);
+  color: var(--lp-label);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.35;
+  scroll-margin-top: 80px;
+}
+
+.lp-legal__h3 {
+  margin: 24px 0 10px;
+  color: var(--lp-label);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.lp-legal__table {
+  margin: 0 0 18px;
+  overflow-x: auto;
+  border: 1px solid var(--lp-hairline);
+  border-radius: 14px;
+}
+
+.lp-legal__table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.lp-legal__table th,
+.lp-legal__table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--lp-hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.lp-legal__table th {
+  background: var(--lp-surface);
+  color: var(--lp-label);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lp-legal__table tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .lp-waitlist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .lp-waitlist__row {
+    flex-direction: column;
+  }
+
+  .lp-waitlist .lp-button {
+    width: 100%;
+  }
+
+  .lp-legal__toc ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-legal__table th {
+    white-space: normal;
+  }
+
+  .lp-contact__list div {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+}

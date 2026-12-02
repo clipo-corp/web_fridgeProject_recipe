@@ -18,6 +18,8 @@ describe("appRouteForPath", () => {
     expect(appRouteForPath("/app-download")).toEqual({ kind: "install" });
     expect(appRouteForPath("/privacy")).toEqual({ kind: "privacy" });
     expect(appRouteForPath("/privacy-policy")).toEqual({ kind: "privacy" });
+    expect(appRouteForPath("/terms")).toEqual({ kind: "terms" });
+    expect(appRouteForPath("/terms-of-service")).toEqual({ kind: "terms" });
     expect(appRouteForPath("/support")).toEqual({ kind: "support" });
     expect(appRouteForPath("/help")).toEqual({ kind: "support" });
   });

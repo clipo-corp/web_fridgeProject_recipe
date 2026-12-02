@@ -1,6 +1,8 @@
-// Builds the public site into a temp folder and checks the static link-preview setup:
-// English tags in index.html, Korean tags in index.ko.html, the /?lang=ko rewrite above the
-// SPA fallback, 1200×630 preview images, preview bots allowed while search engines stay out.
+// Builds the public site into a temp folder and checks the static link-preview and search
+// setup: English tags in index.html, Korean tags in index.ko.html, the /?lang=ko rewrite above
+// the SPA fallback, 1200×630 preview images, indexing allowed for the public pages with a
+// sitemap and per-language canonical, noindex only for pages behind the pre-launch card, and
+// the hidden Netlify Forms copy of the launch-news form.
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -39,7 +41,9 @@ describe("static link-preview tags in the build", () => {
     for (const html of [en, ko]) {
       expect(metaContent(html, "name", "twitter:card")).toBe("summary_large_image");
       expect(metaContent(html, "property", "og:type")).toBe("website");
-      expect(metaContent(html, "name", "robots")).toBe("noindex, nofollow, noarchive");
+      // Public pages may be indexed now: no robots meta in the static HTML.
+      expect(metaContent(html, "name", "robots")).toBeNull();
+      expect(html).not.toMatch(/Palmeir/i);
       // Both pages load the same built app.
       expect(html).toMatch(/<script type="module" crossorigin src="\/assets\/index-[^"]+\.js"><\/script>/);
     }
@@ -63,15 +67,45 @@ describe("static link-preview tags in the build", () => {
     expect(rules.at(-1)?.split(/\s+/)).toEqual(["/*", "/index.html", "200"]);
   });
 
-  it("lets link-preview bots in but keeps every other crawler out", () => {
-    const robots = read("robots.txt");
-    const groups = robots.split(/\n\s*\n/).map((group) => group.replace(/^#.*$/gm, "").trim());
-    const previewGroup = groups.find((group) => /User-agent: Twitterbot/.test(group));
-    expect(previewGroup).toMatch(/Allow: \/$/m);
-    for (const bot of ["Twitterbot", "facebookexternalhit", "LinkedInBot", "Slackbot", "kakaotalk-scrap"]) {
-      expect(previewGroup).toContain(`User-agent: ${bot}`);
+  it("gives each language its own canonical URL", () => {
+    expect(read("index.html")).toContain('<link rel="canonical" href="https://keep-cook.com/" />');
+    expect(read("index.ko.html")).toContain('<link rel="canonical" href="https://keep-cook.com/?lang=ko" />');
+    for (const html of [read("index.html"), read("index.ko.html")]) {
+      expect(html.match(/rel="canonical"/g)).toHaveLength(1);
     }
-    expect(previewGroup).not.toMatch(/Googlebot|Bingbot|\*/);
-    expect(groups.at(-1)).toBe("User-agent: *\nDisallow: /");
+  });
+
+  it("allows crawling and points to the sitemap", () => {
+    const robots = read("robots.txt").replace(/^#.*$/gm, "").trim();
+    expect(robots).toBe("User-agent: *\nAllow: /\n\nSitemap: https://keep-cook.com/sitemap.xml");
+    const sitemap = read("sitemap.xml");
+    const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+    expect(locs).toEqual([
+      "https://keep-cook.com/",
+      "https://keep-cook.com/?lang=ko",
+      "https://keep-cook.com/privacy",
+      "https://keep-cook.com/terms",
+    ]);
+    expect(sitemap).not.toMatch(/recipe-catalog|install|support/);
+  });
+
+  it("sends noindex only for pages still behind the pre-launch card", () => {
+    const toml = readFileSync(join(root, "netlify.toml"), "utf8");
+    const headerPaths = [...toml.matchAll(/for = "([^"]+)"\s*\n\s*\[headers\.values\]\s*\n\s*X-Robots-Tag = "noindex, nofollow"/g)].map(
+      (match) => match[1],
+    );
+    expect(headerPaths.sort()).toEqual(
+      ["/app-download", "/help", "/install", "/recipe-catalog", "/recipe-catalog/*", "/support"].sort(),
+    );
+    expect(toml).not.toMatch(/for = "\/\*"[\s\S]*?X-Robots-Tag/);
+  });
+
+  it("ships the hidden Netlify Forms copy of the launch-news form", () => {
+    for (const html of [read("index.html"), read("index.ko.html")]) {
+      const form = /<form name="launch-waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden>([\s\S]*?)<\/form>/.exec(html);
+      expect(form).not.toBeNull();
+      const names = [...(form?.[1] ?? "").matchAll(/name="([^"]+)"/g)].map((match) => match[1]).sort();
+      expect(names).toEqual(["bot-field", "consent", "consent-version", "email", "lang"]);
+    }
   });
 });

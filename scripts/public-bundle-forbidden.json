@@ -8,6 +8,11 @@
   ],
   "patterns": [
     {
+      "pattern": "Palmeir",
+      "flags": "i",
+      "reason": "misspelled company name: it is Palmier Lab (팔미에랩)"
+    },
+    {
       "pattern": "\\bClipo\\b",
       "flags": "",
       "reason": "legacy company name on the unconfirmed privacy/support pages"

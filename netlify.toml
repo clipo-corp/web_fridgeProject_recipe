@@ -2,10 +2,37 @@
   command = "npm run build"
   publish = "dist"
 
+# Search indexing is allowed for the public pages (introduction, privacy, terms).
+# Pages still behind the pre-launch card stay out of search results.
 [[headers]]
-  for = "/*"
+  for = "/recipe-catalog"
   [headers.values]
-    X-Robots-Tag = "noindex, nofollow, noarchive"
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/recipe-catalog/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/install"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/app-download"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/support"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/help"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
 
 [[redirects]]
   from = "/*"

@@ -102,12 +102,24 @@ All spacing is a multiple of 4px: `--space-xs` (4px), `--space-sm` (8px), `--spa
   and are written into the static HTML at build time (crawlers do not run JS):
   `index.html` = English (default, for credit reviewers), `index.ko.html` = Korean, served
   for `/?lang=ko` by `public/_redirects`. Preview cards (1200×630, same dark tokens) are
-  rendered from `scripts/og/og-card.html` with `scripts/og/render-og.sh`. `robots.txt` lets
-  link-preview bots in and keeps every other crawler out; `noindex` is unchanged.
-- **Public scope before launch**: only `/` is open. Catalog, recipe detail, install, privacy
-  and support render the pre-launch card (with a link back to `/`) and are not imported by
-  `App.tsx`, so their code is not in the bundle. The footer lists privacy and support as
-  "준비 중 / coming soon" text, not links. `npm run build` runs
+  rendered from `scripts/og/og-card.html` with `scripts/og/render-og.sh`.
+- **Search (2026-12-03)**: public pages (`/`, `/privacy`, `/terms`) may be indexed:
+  `robots.txt` allows all and points to `sitemap.xml`; each language has its own canonical.
+  Pages behind the pre-launch card get `X-Robots-Tag: noindex` from `netlify.toml` and a
+  robots meta from `PrelaunchPage`.
+- **Company facts**: `src/lib/companyInfo.ts` (팔미에랩 / Palmier Lab, representative,
+  address, e-mail). `null` values render as a visible dashed ［확정 필요］ / ［TO CONFIRM］
+  mark (`.lp-tbc`), never a guess. The guard also bans the misspelling "Palmeir".
+- **Launch-news form**: Netlify Forms (`launch-waitlist`), required consent checkbox,
+  honeypot; a hidden static copy in `index.html` lets Netlify detect it. Field names live in
+  `src/lib/waitlistForm.ts`.
+- **Legal pages**: `/privacy`, `/terms` render `src/content/legal/*.md` (Korean and English)
+  with a small safe Markdown subset (`src/components/legal/legalMarkdown.tsx`) under a
+  "시행 전 초안 / Draft, not yet in effect" banner.
+- **Public scope before launch**: `/`, `/privacy` and `/terms` are open. Catalog, recipe
+  detail, install and support render the pre-launch card (with a link back to `/`) and are
+  not imported by `App.tsx`, so their code (and the legacy privacy page) is not in the
+  bundle. `npm run build` runs
   `scripts/check-public-bundle.mjs`, which fails on legacy contact details, the unconfirmed
   store link, the Render API host or API paths (`scripts/public-bundle-forbidden.json`).
   The introduction reads language through `src/lib/languageStorage.ts` only, never the API

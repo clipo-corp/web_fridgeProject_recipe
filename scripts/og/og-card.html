@@ -37,7 +37,7 @@
   <div class="copy">
     <div class="brand">
       <img src="../../public/app-logo.png" alt="">
-      <span><strong>Keep Cook</strong><small id="by">by Palmeir Lab · keep-cook.com</small></span>
+      <span><strong>Keep Cook</strong><small id="by">by Palmier Lab · keep-cook.com</small></span>
     </div>
     <h1 id="title"></h1>
     <p class="sub" id="sub"></p>
@@ -48,10 +48,12 @@
   const copy = {
     en: { title: ["Turn what's in your fridge", "into tonight's recipe"],
           sub: "7 languages · Allergy & diet aware · AI cooking companion",
-          status: "Preparing for launch · iOS · Android", shot: "../../public/landing/recipe-en.webp" },
+          status: "Coming to the App Store and Google Play", by: "by Palmier Lab · keep-cook.com",
+          shot: "../../public/landing/recipe-en.webp" },
     ko: { title: ["냉장고 속 재료가", "오늘의 레시피가 됩니다"],
           sub: "7개 언어 · 알레르기·식단 안전 · AI 요리 도우미",
-          status: "출시 준비 중 · iOS · Android", shot: "../../public/landing/recipe-ko.webp" },
+          status: "App Store · Google Play 출시 예정", by: "by 팔미에랩 (Palmier Lab) · keep-cook.com",
+          shot: "../../public/landing/recipe-ko.webp" },
   };
   const lang = new URLSearchParams(location.search).get("lang") === "ko" ? "ko" : "en";
   const c = copy[lang];
@@ -59,6 +61,7 @@
   document.getElementById("title").innerHTML = c.title.map((l) => `<span>${l}</span>`).join("");
   document.getElementById("sub").textContent = c.sub;
   document.getElementById("status").textContent = c.status;
+  document.getElementById("by").textContent = c.by;
   document.getElementById("shot").src = c.shot;
 </script>
 </body>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://keep-cook.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keep-cook.com/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://keep-cook.com/?lang=ko" />
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://keep-cook.com/?lang=ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keep-cook.com/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://keep-cook.com/?lang=ko" />
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://keep-cook.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keep-cook.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://keep-cook.com/privacy?lang=ko" />
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://keep-cook.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keep-cook.com/terms" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://keep-cook.com/terms?lang=ko" />
+    <lastmod>2026-12-03</lastmod>
+  </url>
+</urlset>

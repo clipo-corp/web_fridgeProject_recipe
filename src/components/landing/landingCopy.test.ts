@@ -38,7 +38,11 @@ describe("landing copy", () => {
       ko.languages.items.map((item) => item.lang),
     );
     expect(en.status.steps.map((step) => step.state)).toEqual(ko.status.steps.map((step) => step.state));
-    expect(en.footer.pending).toHaveLength(ko.footer.pending.length);
+    expect(en.footer.legalLinks.map((link) => link.href.split("?")[0])).toEqual(
+      ko.footer.legalLinks.map((link) => link.href.split("?")[0]),
+    );
+    expect(en.screens.items.map((item) => item.src === null)).toEqual(ko.screens.items.map((item) => item.src === null));
+    expect(en.hero.storeBadges).toHaveLength(ko.hero.storeBadges.length);
   });
 
   it("lists exactly the seven supported languages", () => {
@@ -54,11 +58,43 @@ describe("landing copy", () => {
   });
 
   it("does not link to pages that are closed until launch", () => {
-    // Catalog, install, privacy and support stay behind the pre-launch card for now.
+    // Catalog, install and support stay behind the pre-launch card for now.
     const text = allStrings(landingCopy).join("\n");
-    expect(text).not.toMatch(/\/(recipe-catalog|install|app-download|privacy|support|help)\b/);
+    expect(text).not.toMatch(/\/(recipe-catalog|install|app-download|support|help)\b/);
+  });
+
+  it("links the privacy policy and terms in both languages", () => {
+    expect(landingCopy.ko.footer.legalLinks.map((link) => link.href)).toEqual(["/privacy?lang=ko", "/terms?lang=ko"]);
+    expect(landingCopy.en.footer.legalLinks.map((link) => link.href)).toEqual(["/privacy?lang=en", "/terms?lang=en"]);
+  });
+
+  it("spells the company Palmier Lab (팔미에랩) and names the representative", () => {
+    const text = allStrings(landingCopy).join("\n");
+    expect(text).not.toMatch(/Palmeir/i);
+    expect(landingCopy.ko.company.name).toBe("팔미에랩 (Palmier Lab)");
+    expect(landingCopy.en.company.name).toBe("Palmier Lab (팔미에랩)");
+    expect(landingCopy.ko.company.representative).toBe("유현우");
+  });
+
+  it("shows store plans without store links or a launch date", () => {
+    const text = allStrings(landingCopy).join("\n");
+    expect(text).not.toMatch(/apps\.apple\.com|play\.google\.com/);
+    expect(landingCopy.ko.hero.storeBadges).toEqual(["App Store 출시 예정", "Google Play 출시 예정"]);
+    // Launch timing is not decided: it stays a visible blank.
+    expect(landingCopy.ko.status.steps.at(-1)?.detail).toContain("［확정 필요］");
+    expect(landingCopy.en.status.steps.at(-1)?.detail).toContain("［TO CONFIRM］");
+  });
+
+  it("asks for explicit consent in the launch-news form, in both languages", () => {
+    expect(landingCopy.ko.status.waitlist.consentBefore).toContain("출시 소식을 받기 위한 이메일 수집·이용에 동의합니다");
+    expect(landingCopy.ko.status.waitlist.consentAfter).toContain("필수");
+    expect(landingCopy.en.status.waitlist.consentAfter).toContain("Required");
+  });
+
+  it("keeps a placeholder slot for the fridge screenshot until it arrives", () => {
     for (const copy of Object.values(landingCopy)) {
-      expect(copy.footer.pending.length).toBeGreaterThan(0);
+      expect(copy.screens.items[0]?.src ?? null).toBeNull();
+      expect(copy.screens.items.filter((item) => item.src !== null).length).toBeGreaterThanOrEqual(3);
     }
   });
 

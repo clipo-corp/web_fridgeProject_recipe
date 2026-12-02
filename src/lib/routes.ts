@@ -3,6 +3,7 @@ export type AppRoute =
   | { readonly kind: "catalog" }
   | { readonly kind: "install" }
   | { readonly kind: "privacy" }
+  | { readonly kind: "terms" }
   | { readonly kind: "support" }
   | { readonly kind: "recipe-detail"; readonly recipeId: string };
 
@@ -12,6 +13,10 @@ const catalogPrefix = `${catalogPath}/`;
 export function appRouteForPath(pathname: string): AppRoute {
   if (pathname === "/privacy" || pathname === "/privacy-policy") {
     return { kind: "privacy" };
+  }
+
+  if (pathname === "/terms" || pathname === "/terms-of-service") {
+    return { kind: "terms" };
   }
 
   if (pathname === "/support" || pathname === "/help") {

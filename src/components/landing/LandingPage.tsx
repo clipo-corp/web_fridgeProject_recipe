@@ -1,31 +1,9 @@
-import { useEffect, useState } from "react";
-import { Check, Moon, Sun } from "lucide-react";
-import { AppLogo } from "../AppLogo";
-import {
-  initialLandingLanguage,
-  searchWithLandingLanguage,
-} from "../../lib/landingLanguage";
-import {
-  displayLanguageToUiLanguage,
-  readStoredDisplayLanguage,
-  uiLanguageToDisplayLanguage,
-  writeDisplayLanguage,
-  type UiLanguage,
-} from "../../lib/languageStorage";
-import { useTheme } from "../../lib/theme";
-import { LANDING_CONTACT_EMAIL, landingCopy, type LandingCopy } from "./landingCopy";
-
-function readInitialLanguage(): UiLanguage {
-  if (typeof window === "undefined") {
-    return "en";
-  }
-  const stored = readStoredDisplayLanguage();
-  return initialLandingLanguage(
-    window.location.search,
-    stored === null ? null : displayLanguageToUiLanguage(stored),
-    typeof navigator === "undefined" ? null : navigator.language,
-  );
-}
+import { Check, Github } from "lucide-react";
+import { company } from "../../lib/companyInfo";
+import { siteMeta, siteUrl } from "../../lib/siteMeta";
+import { CompanyDetails, SiteFooter, SiteTopBar, useSitePage } from "../site/SiteChrome";
+import { landingCopy, type LandingCopy } from "./landingCopy";
+import { WaitlistForm } from "./WaitlistForm";
 
 /**
  * Company and product introduction (the site's front door).
@@ -33,78 +11,16 @@ function readInitialLanguage(): UiLanguage {
  * cards, thin hairlines, white pill primary action, green only for links and emphasis.
  */
 export function LandingPage(): JSX.Element {
-  const [lang, setLang] = useState<UiLanguage>(readInitialLanguage);
-  const { resolved, toggle } = useTheme();
+  const { lang, switchLanguage } = useSitePage((language) => ({
+    title: landingCopy[language].meta.title,
+    description: landingCopy[language].meta.description,
+    canonical: language === "ko" ? siteMeta.ko.url : `${siteUrl}/`,
+  }));
   const copy = landingCopy[lang];
-  const dark = resolved === "dark";
-
-  useEffect(() => {
-    document.documentElement.setAttribute("lang", lang);
-    document.documentElement.setAttribute("data-page", "landing");
-    document.title = copy.meta.title;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", copy.meta.description);
-  }, [lang, copy]);
-
-  useEffect(
-    () => () => {
-      document.documentElement.removeAttribute("data-page");
-    },
-    [],
-  );
-
-  const switchLanguage = (): void => {
-    const next: UiLanguage = lang === "ko" ? "en" : "ko";
-    setLang(next);
-    // Remember the choice for the recipe pages too, and keep the URL shareable.
-    writeDisplayLanguage(uiLanguageToDisplayLanguage(next), "manual");
-    const search = searchWithLandingLanguage(window.location.search, next);
-    window.history.replaceState(null, "", `${window.location.pathname}${search}${window.location.hash}`);
-  };
 
   return (
     <div className="lp" lang={lang}>
-      <a className="lp-skip" href="#lp-main">
-        {lang === "ko" ? "본문으로 건너뛰기" : "Skip to content"}
-      </a>
-      <header className="lp-header">
-        <div className="lp-header__inner lp-wrap">
-          <a className="lp-brand" href="/" aria-label="Keep Cook by Palmeir Lab">
-            <AppLogo className="lp-brand__logo" size={32} />
-            <span className="lp-brand__text">
-              <strong>Keep Cook</strong>
-              <small>{copy.header.byline}</small>
-            </span>
-          </a>
-          <nav className="lp-nav" aria-label={lang === "ko" ? "페이지 구역" : "Page sections"}>
-            {copy.header.nav.map((item) => (
-              <a key={item.href} href={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </nav>
-          <div className="lp-header__controls">
-            <button
-              type="button"
-              className="lp-chip-button"
-              onClick={switchLanguage}
-              aria-label={copy.header.langAria}
-            >
-              {copy.header.langButton}
-            </button>
-            <button
-              type="button"
-              className="lp-chip-button lp-chip-button--icon"
-              onClick={toggle}
-              aria-label={dark ? copy.header.themeToLight : copy.header.themeToDark}
-            >
-              {dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
-            </button>
-          </div>
-        </div>
-      </header>
-
+      <SiteTopBar lang={lang} onSwitchLanguage={switchLanguage} nav={copy.header.nav} />
       <main id="lp-main">
         <Hero copy={copy} />
         <Facts copy={copy} />
@@ -113,30 +29,10 @@ export function LandingPage(): JSX.Element {
         <Screens copy={copy} />
         <Languages copy={copy} />
         <Safety copy={copy} />
-        <LaunchStatus copy={copy} />
-        <Contact copy={copy} />
+        <LaunchStatus copy={copy} lang={lang} />
+        <About copy={copy} lang={lang} />
       </main>
-
-      <footer className="lp-footer">
-        <div className="lp-wrap lp-footer__inner">
-          <div className="lp-footer__brand">
-            <AppLogo className="lp-brand__logo" size={28} />
-            <span>
-              <strong>Keep Cook</strong> · Palmeir Lab
-            </span>
-          </div>
-          <ul className="lp-footer__links" aria-label={lang === "ko" ? "준비 중인 페이지" : "Pages coming soon"}>
-            {copy.footer.pending.map((label) => (
-              <li key={label}>
-                {label} <span className="lp-footer__tag">{copy.footer.pendingTag}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="lp-footer__note">
-            {copy.footer.note} © 2026 Palmeir Lab
-          </p>
-        </div>
-      </footer>
+      <SiteFooter lang={lang} />
     </div>
   );
 }
@@ -190,11 +86,18 @@ function Hero({ copy }: { readonly copy: LandingCopy }): JSX.Element {
               {hero.secondary} <span aria-hidden="true">→</span>
             </a>
           </div>
+          <ul className="lp-stores lp-enter lp-enter--3">
+            {hero.storeBadges.map((badge) => (
+              <li key={badge} className="lp-store">
+                {badge}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="lp-hero__visual lp-enter lp-enter--2">
           <figure className="lp-phone lp-phone--hero">
             <img
-              src={copy.screens.items[0]?.src}
+              src={copy.screens.items.find((item) => item.src?.includes("/recipe-"))?.src ?? undefined}
               alt={hero.phoneAlt}
               width={540}
               height={1174}
@@ -315,10 +218,19 @@ function Screens({ copy }: { readonly copy: LandingCopy }): JSX.Element {
       </div>
       <ul className="lp-screens" tabIndex={0} aria-label={screens.title}>
         {screens.items.map((item) => (
-          <li key={item.src + item.title} className="lp-screen">
-            <figure className="lp-phone">
-              <img src={item.src} alt={item.alt} width={540} height={1174} decoding="async" />
-            </figure>
+          <li key={item.title} className="lp-screen">
+            {item.src ? (
+              <figure className="lp-phone">
+                <img src={item.src} alt={item.alt} width={540} height={1174} decoding="async" />
+              </figure>
+            ) : (
+              <figure className="lp-phone lp-phone--placeholder" role="img" aria-label={item.alt}>
+                <span className="lp-phone__placeholder" aria-hidden="true">
+                  <span className="lp-phone__placeholder-emoji">{item.placeholderEmoji ?? "📱"}</span>
+                  {screens.placeholderText}
+                </span>
+              </figure>
+            )}
             <p className="lp-screen__title">{item.title}</p>
             <p className="lp-screen__caption">{item.caption}</p>
           </li>
@@ -383,7 +295,7 @@ function Safety({ copy }: { readonly copy: LandingCopy }): JSX.Element {
   );
 }
 
-function LaunchStatus({ copy }: { readonly copy: LandingCopy }): JSX.Element {
+function LaunchStatus({ copy, lang }: { readonly copy: LandingCopy; readonly lang: LandingLang }): JSX.Element {
   const status = copy.status;
   return (
     <section id="status" className="lp-section" aria-labelledby="lp-status-title">
@@ -425,47 +337,37 @@ function LaunchStatus({ copy }: { readonly copy: LandingCopy }): JSX.Element {
           ))}
         </ol>
       </div>
+      <div className="lp-wrap lp-status__waitlist">
+        <WaitlistForm lang={lang} />
+      </div>
     </section>
   );
 }
 
-function Contact({ copy }: { readonly copy: LandingCopy }): JSX.Element {
-  const contact = copy.contact;
+type LandingLang = "ko" | "en";
+
+function About({ copy, lang }: { readonly copy: LandingCopy; readonly lang: LandingLang }): JSX.Element {
+  const about = copy.about;
   return (
-    <section id="contact" className="lp-section lp-section--last" aria-labelledby="lp-contact-title">
+    <section id="about" className="lp-section lp-section--last" aria-labelledby="lp-about-title">
       <div className="lp-wrap">
         <div className="lp-card lp-contact">
           <div>
-            <p className="lp-eyebrow">{contact.eyebrow}</p>
-            <h2 id="lp-contact-title" className="lp-h2">
-              {contact.title}
+            <p className="lp-eyebrow">{about.eyebrow}</p>
+            <h2 id="lp-about-title" className="lp-h2">
+              {about.title}
             </h2>
-            <p className="lp-lead">{contact.body}</p>
+            {about.body.map((line) => (
+              <p key={line} className="lp-lead">
+                {line}
+              </p>
+            ))}
+            <a className="lp-button lp-button--secondary lp-about__github" href={company.github} rel="noreferrer">
+              <Github size={18} aria-hidden="true" />
+              {about.githubLabel} · {company.github.replace("https://github.com/", "")}
+            </a>
           </div>
-          <dl className="lp-contact__list">
-            <div>
-              <dt>{contact.companyLabel}</dt>
-              <dd>{contact.company}</dd>
-            </div>
-            <div>
-              <dt>{contact.emailLabel}</dt>
-              <dd>
-                {LANDING_CONTACT_EMAIL ? (
-                  <a className="lp-link" href={`mailto:${LANDING_CONTACT_EMAIL}`}>
-                    {LANDING_CONTACT_EMAIL}
-                  </a>
-                ) : (
-                  <span className="lp-placeholder" data-placeholder="contact-email">
-                    {contact.emailPending}
-                  </span>
-                )}
-              </dd>
-            </div>
-            <div>
-              <dt>{contact.websiteLabel}</dt>
-              <dd>keep-cook.com</dd>
-            </div>
-          </dl>
+          <CompanyDetails lang={lang} className="lp-contact__list" />
         </div>
       </div>
     </section>

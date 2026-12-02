@@ -1,4 +1,5 @@
 import type { UiLanguage } from "../../lib/languageStorage";
+import { company, toConfirmMark } from "../../lib/companyInfo";
 import { siteMeta } from "../../lib/siteMeta";
 
 /**
@@ -32,6 +33,8 @@ export type LandingCopy = {
     readonly fridgeResult: string;
     readonly fridgeResultTitle: string;
     readonly phoneAlt: string;
+    /** "Coming to" store labels. Plain text, no store logos or links until the app is live. */
+    readonly storeBadges: readonly string[];
   };
   readonly factsLabel: string;
   readonly facts: readonly { readonly value: string; readonly label: string }[];
@@ -61,11 +64,14 @@ export type LandingCopy = {
     readonly title: string;
     readonly body: string;
     readonly items: readonly {
-      readonly src: string;
+      /** null = the screenshot is still being taken; a placeholder frame is shown. */
+      readonly src: string | null;
       readonly alt: string;
       readonly title: string;
       readonly caption: string;
+      readonly placeholderEmoji?: string;
     }[];
+    readonly placeholderText: string;
   };
   readonly languages: {
     readonly eyebrow: string;
@@ -93,24 +99,44 @@ export type LandingCopy = {
       readonly state: StepState;
     }[];
     readonly stateLabels: Readonly<Record<StepState, string>>;
+    readonly waitlist: {
+      readonly title: string;
+      readonly body: string;
+      readonly emailLabel: string;
+      readonly emailPlaceholder: string;
+      readonly consentBefore: string;
+      readonly consentLink: string;
+      readonly consentAfter: string;
+      readonly submit: string;
+      readonly submitting: string;
+      readonly sent: string;
+      readonly failed: string;
+      readonly invalidEmail: string;
+      readonly needConsent: string;
+      readonly honeypotLabel: string;
+    };
   };
-  readonly contact: {
+  readonly about: {
     readonly eyebrow: string;
     readonly title: string;
-    readonly body: string;
-    readonly companyLabel: string;
-    readonly company: string;
+    /** Draft founder lines; the owner edits them. */
+    readonly body: readonly string[];
+    readonly githubLabel: string;
+  };
+  readonly company: {
+    readonly name: string;
+    readonly nameLabel: string;
+    readonly representativeLabel: string;
+    readonly representative: string;
+    readonly businessNumberLabel: string;
+    readonly addressLabel: string;
+    readonly address: string;
     readonly emailLabel: string;
-    readonly emailPending: string;
-    readonly websiteLabel: string;
+    readonly toConfirm: string;
   };
   readonly footer: {
-    /**
-     * Pages that exist but are not public yet. Shown as plain text with a "being prepared"
-     * tag, never as links, until their content is confirmed.
-     */
-    readonly pending: readonly string[];
-    readonly pendingTag: string;
+    readonly legalLinks: readonly { readonly href: string; readonly label: string }[];
+    readonly draftTag: string;
     readonly note: string;
   };
 };
@@ -120,24 +146,24 @@ export type LandingCopy = {
  * The company domain address, set by the owner on 2026-12-02 (late evening) to replace the
  * personal address used earlier that day. It is also the only address the public-bundle guard
  * allows (`scripts/public-bundle-forbidden.json` → `allowed`): change both together.
- * Set to null to fall back to the "being prepared" placeholder.
+ * The value lives in `src/lib/companyInfo.ts` with the other company facts.
  */
-export const LANDING_CONTACT_EMAIL: string | null = "support@keep-cook.com";
+export const LANDING_CONTACT_EMAIL: string = company.email;
 
 const ko: LandingCopy = {
   meta: {
-    title: "Keep Cook | Palmeir Lab",
+    title: "Keep Cook | Palmier Lab",
     // Same text as the static link-preview tags (src/lib/siteMeta.ts).
     description: siteMeta.ko.description,
   },
   header: {
-    byline: "by Palmeir Lab",
+    byline: "by Palmier Lab",
     nav: [
       { href: "#features", label: "기능" },
       { href: "#screens", label: "앱 화면" },
       { href: "#safety", label: "안전 원칙" },
       { href: "#status", label: "출시 상태" },
-      { href: "#contact", label: "연락" },
+      { href: "#about", label: "회사" },
     ],
     langButton: "EN",
     langAria: "Switch to English",
@@ -145,7 +171,7 @@ const ko: LandingCopy = {
     themeToLight: "라이트 모드로 보기",
   },
   hero: {
-    status: "출시 준비 중 · iOS · Android",
+    status: "출시 준비 중",
     titleLines: ["냉장고 속 재료가", "오늘의 레시피가 됩니다"],
     body:
       "Keep Cook 은 냉장고에 있는 재료로 무엇을 만들지 알려 주는 7개 언어 요리 앱입니다. 알레르기·식단에 맞지 않는 레시피는 거르고, AI 요리 도우미가 단계마다 함께합니다.",
@@ -162,6 +188,7 @@ const ko: LandingCopy = {
     fridgeResult: "이 재료로 만들 수 있어요",
     fridgeResultTitle: "집에서 만드는 캐슈넛 닭고기 볶음",
     phoneAlt: "Keep Cook 앱의 레시피 상세 화면: 집에서 만드는 캐슈넛 닭고기 볶음",
+    storeBadges: ["App Store 출시 예정", "Google Play 출시 예정"],
   },
   factsLabel: "Keep Cook 한눈에",
   facts: [
@@ -234,10 +261,23 @@ const ko: LandingCopy = {
     body: "개발 환경의 레시피 데이터로 찍은 iOS 화면입니다. 출시 전이라 바뀔 수 있습니다.",
     items: [
       {
+        src: null,
+        placeholderEmoji: "🧊",
+        alt: "냉장고 재료 화면(새로 찍는 중)",
+        title: "냉장고 재료",
+        caption: "가진 재료와 유통기한을 한눈에 봅니다",
+      },
+      {
         src: "/landing/recipe-ko.webp",
         alt: "레시피 상세 화면. 원본 표시, 저탄수·고단백 식단 표시, 재료 보기와 요리 시작 버튼",
         title: "레시피 상세",
         caption: "원 출처와 식단 표시를 함께 보여 줍니다",
+      },
+      {
+        src: "/landing/allergy-ko.webp",
+        alt: "알레르기 필터 화면. 셀러리 알레르기로 확인 안 된 레시피 1개를 빼 두고 이번만 보일지 묻는 화면",
+        title: "알레르기 경고",
+        caption: "확인할 수 없는 레시피는 빼 두고 묻습니다",
       },
       {
         src: "/landing/assistant-ko.webp",
@@ -246,24 +286,13 @@ const ko: LandingCopy = {
         caption: "대화로 찾은 레시피를 카드로 보여 줍니다",
       },
       {
-        src: "/landing/allergy-ko.webp",
-        alt: "알레르기 필터 화면. 셀러리 알레르기로 확인 안 된 레시피 1개를 빼 두고 이번만 보일지 묻는 화면",
-        title: "알레르기 필터",
-        caption: "확인할 수 없는 레시피는 빼 두고 묻습니다",
-      },
-      {
         src: "/landing/cooking-ko.webp",
         alt: "요리 모드 화면. 큰 단계 번호와 문장, 아래에 이전·마이크·다음 버튼",
         title: "음성 요리 모드",
         caption: "단계를 크게 보여 주고 말로 묻습니다",
       },
-      {
-        src: "/landing/steps-ko.webp",
-        alt: "요리 모드 6/8 단계 화면. 진행 막대, 단계 문장, 그 단계의 재료 마늘·말린 붉은 고추",
-        title: "단계별 진행",
-        caption: "지금 몇 번째 단계인지와 그 단계의 재료를 함께 봅니다",
-      },
     ],
+    placeholderText: "새 화면 준비 중",
   },
   languages: {
     eyebrow: "7개 언어",
@@ -324,44 +353,73 @@ const ko: LandingCopy = {
         state: "now",
       },
       {
-        title: "정식 출시",
-        detail: "시기는 확정되면 이 페이지에 알립니다",
+        title: "App Store · Google Play 정식 출시",
+        detail: `출시 시기: ${company.launchTiming ?? toConfirmMark.ko}`,
         state: "todo",
       },
     ],
     stateLabels: { done: "완료", now: "진행 중", todo: "예정" },
+    waitlist: {
+      title: "출시 소식 받기",
+      body: "App Store·Google Play 에 나오면 이메일로 알려 드립니다.",
+      emailLabel: "이메일",
+      emailPlaceholder: "이메일 주소",
+      consentBefore: "출시 소식을 받기 위한 이메일 수집·이용에 동의합니다(",
+      consentLink: "개인정보 처리방침",
+      consentAfter: "). (필수)",
+      submit: "알림 받기",
+      submitting: "보내는 중…",
+      sent: "등록했습니다. 출시되면 알려 드릴게요.",
+      failed: "지금은 등록하지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
+      invalidEmail: "이메일 주소를 확인해 주세요.",
+      needConsent: "이메일 수집·이용 동의가 필요합니다.",
+      honeypotLabel: "이 칸은 비워 두세요",
+    },
   },
-  contact: {
-    eyebrow: "연락",
-    title: "Palmeir Lab 에 문의하기",
-    body: "제품·제휴 문의는 아래 이메일로 보내 주세요.",
-    companyLabel: "회사",
-    company: "Palmeir Lab",
+  about: {
+    eyebrow: "회사",
+    title: "팔미에랩 (Palmier Lab)",
+    body: [
+      "Keep Cook 은 팔미에랩이 만듭니다.",
+      "대표 유현우가 1인 창업자로 제품 기획부터 앱·서버 개발까지 직접 맡고 있습니다.",
+    ],
+    githubLabel: "GitHub",
+  },
+  company: {
+    name: "팔미에랩 (Palmier Lab)",
+    nameLabel: "상호",
+    representativeLabel: "대표",
+    representative: company.representativeKo,
+    businessNumberLabel: "사업자등록번호",
+    addressLabel: "주소",
+    address: `${company.addressKo.district} ${company.addressKo.detail ?? toConfirmMark.ko}`,
     emailLabel: "이메일",
-    emailPending: "문의 주소 준비 중",
-    websiteLabel: "웹사이트",
+    toConfirm: toConfirmMark.ko,
   },
   footer: {
-    pending: ["개인정보 처리방침", "고객 지원"],
-    pendingTag: "준비 중",
-    note: "Keep Cook 은 Palmeir Lab 이 만드는 요리 앱입니다.",
+    legalLinks: [
+      { href: "/privacy?lang=ko", label: "개인정보 처리방침" },
+      { href: "/terms?lang=ko", label: "이용약관" },
+    ],
+    draftTag: "시행 전 초안",
+    note: "Keep Cook 은 팔미에랩(Palmier Lab)이 만드는 요리 앱입니다.",
   },
 };
 
 const en: LandingCopy = {
   meta: {
-    title: "Keep Cook | Palmeir Lab",
+    title: "Keep Cook | Palmier Lab",
     description: siteMeta.en.description,
   },
 
   header: {
-    byline: "by Palmeir Lab",
+    byline: "by Palmier Lab",
     nav: [
       { href: "#features", label: "Features" },
       { href: "#screens", label: "Screens" },
       { href: "#safety", label: "Principles" },
       { href: "#status", label: "Status" },
-      { href: "#contact", label: "Contact" },
+      { href: "#about", label: "Company" },
     ],
     langButton: "KO",
     langAria: "한국어로 보기",
@@ -369,7 +427,7 @@ const en: LandingCopy = {
     themeToLight: "Switch to light mode",
   },
   hero: {
-    status: "Preparing for launch · iOS · Android",
+    status: "Preparing for launch",
     titleLines: ["Turn what's in your fridge", "into tonight's recipe"],
     body:
       "Keep Cook is a cooking app in 7 languages that turns the ingredients you already have into recipes — filtering for allergies and diets — with an AI cooking companion that guides you step by step.",
@@ -386,6 +444,7 @@ const en: LandingCopy = {
     fridgeResult: "You can cook",
     fridgeResultTitle: "Homestyle Cashew Chicken",
     phoneAlt: "Keep Cook recipe detail screen: Homestyle Cashew Chicken",
+    storeBadges: ["Coming to the App Store", "Coming to Google Play"],
   },
   factsLabel: "Keep Cook at a glance",
   facts: [
@@ -458,10 +517,23 @@ const en: LandingCopy = {
     body: "iOS screens captured with recipe data from our development environment. Some are shown in Korean; details may change before launch.",
     items: [
       {
+        src: null,
+        placeholderEmoji: "🧊",
+        alt: "Fridge screen (new screenshot being taken)",
+        title: "Your fridge",
+        caption: "What you have and when it expires, at a glance",
+      },
+      {
         src: "/landing/recipe-en.webp",
         alt: "Recipe detail screen with original-source mark, low-carb and high-protein labels, and Ingredients and Start cooking buttons",
         title: "Recipe detail",
         caption: "Original source and diet labels, side by side",
+      },
+      {
+        src: "/landing/allergy-en.webp",
+        alt: "Allergy filter screen: with a celery allergy, one unchecked recipe is left out and the app asks whether to show it just once",
+        title: "Allergy warning",
+        caption: "Recipes it can't verify are left out — and it asks",
       },
       {
         src: "/landing/assistant-ko.webp",
@@ -470,24 +542,13 @@ const en: LandingCopy = {
         caption: "Recipes found in chat come back as cards",
       },
       {
-        src: "/landing/allergy-en.webp",
-        alt: "Allergy filter screen: with a celery allergy, one unchecked recipe is left out and the app asks whether to show it just once",
-        title: "Allergy filter",
-        caption: "Recipes it can't verify are left out — and it asks",
-      },
-      {
         src: "/landing/cooking-ko.webp",
         alt: "Cooking mode (Korean): a large step number and sentence, with Previous, microphone and Next buttons",
         title: "Voice cooking mode",
         caption: "Large steps, and you can ask by voice",
       },
-      {
-        src: "/landing/steps-ko.webp",
-        alt: "Cooking mode (Korean), step 6 of 8: a progress bar, the step sentence and that step's ingredients, garlic and dried red chili",
-        title: "Step by step",
-        caption: "See which step you're on and what it needs",
-      },
     ],
+    placeholderText: "New screenshot coming",
   },
   languages: {
     eyebrow: "7 languages",
@@ -548,27 +609,56 @@ const en: LandingCopy = {
         state: "now",
       },
       {
-        title: "Public launch",
-        detail: "We'll announce the date here once it is set",
+        title: "Launch on the App Store and Google Play",
+        detail: `Launch timing: ${company.launchTiming ?? toConfirmMark.en}`,
         state: "todo",
       },
     ],
     stateLabels: { done: "Done", now: "In progress", todo: "Next" },
+    waitlist: {
+      title: "Get the launch news",
+      body: "We'll e-mail you when Keep Cook is on the App Store and Google Play.",
+      emailLabel: "Email",
+      emailPlaceholder: "Email address",
+      consentBefore: "I agree to the collection and use of my email address to receive launch news (",
+      consentLink: "Privacy Policy",
+      consentAfter: "). (Required)",
+      submit: "Notify me",
+      submitting: "Sending…",
+      sent: "You're on the list. We'll let you know at launch.",
+      failed: "We couldn't sign you up just now. Please try again shortly.",
+      invalidEmail: "Please check your email address.",
+      needConsent: "Please agree to the collection and use of your email address.",
+      honeypotLabel: "Leave this field empty",
+    },
   },
-  contact: {
-    eyebrow: "Contact",
-    title: "Contact Palmeir Lab",
-    body: "For product or partnership questions, email us.",
-    companyLabel: "Company",
-    company: "Palmeir Lab",
+  about: {
+    eyebrow: "Company",
+    title: "Palmier Lab (팔미에랩)",
+    body: [
+      "Keep Cook is made by Palmier Lab, a company based in Seoul.",
+      "It is a one-person company: the founder runs Keep Cook end to end, from product planning to the app and server.",
+    ],
+    githubLabel: "GitHub",
+  },
+  company: {
+    name: "Palmier Lab (팔미에랩)",
+    nameLabel: "Company",
+    representativeLabel: "Representative",
+    representative: company.representativeEn ?? `${company.representativeKo} ${toConfirmMark.en}`,
+    businessNumberLabel: "Business registration no.",
+    addressLabel: "Address",
+    address: `${company.addressEn.detail ?? toConfirmMark.en}, ${company.addressEn.district}`,
     emailLabel: "Email",
-    emailPending: "Contact address coming soon",
-    websiteLabel: "Website",
+    toConfirm: toConfirmMark.en,
   },
   footer: {
-    pending: ["Privacy policy", "Support"],
-    pendingTag: "coming soon",
-    note: "Keep Cook is a cooking app made by Palmeir Lab.",
+    legalLinks: [
+      { href: "/privacy?lang=en", label: "Privacy Policy" },
+      { href: "/terms?lang=en", label: "Terms of Service" },
+    ],
+    draftTag: "Draft, not yet in effect",
+    note: "Keep Cook is a cooking app made by Palmier Lab.",
   },
 };
 

@@ -85,6 +85,7 @@ describe("public bundle guard", () => {
   it("keeps every other ban even right next to the allowed address", () => {
     const planted = {
       "010[-. ]?4233[-. ]?7306": "tel:01042337306",
+      Palmeir: "by Palmeir Lab",
       "\\bClipo\\b": "Clipo",
       "webfridgerecipe\\.netlify\\.app": "https://webfridgerecipe.netlify.app/",
       "keepcook\\.app": "https://keepcook.app",

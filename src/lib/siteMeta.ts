@@ -33,12 +33,12 @@ export const siteMeta: Readonly<Record<UiLanguage, SiteMeta>> = {
     url: `${siteUrl}/`,
     title: "Keep Cook · Turn what's in your fridge into tonight's recipe",
     description:
-      "Keep Cook by Palmeir Lab is a cooking app in 7 languages that turns what's in your fridge into recipes, filtering for allergies and diets, with an AI cooking companion. Preparing for launch.",
+      "Keep Cook by Palmier Lab is a cooking app in 7 languages that turns what's in your fridge into recipes, filtering for allergies and diets, with an AI cooking companion. Preparing for launch.",
     locale: "en_US",
     alternateLocale: "ko_KR",
     image: `${siteUrl}/og/keepcook-og-en.png`,
     imageAlt:
-      "Keep Cook by Palmeir Lab: Turn what's in your fridge into tonight's recipe. 7 languages, allergy and diet aware, AI cooking companion. Preparing for launch.",
+      "Keep Cook by Palmier Lab: Turn what's in your fridge into tonight's recipe. 7 languages, allergy and diet aware, AI cooking companion. Preparing for launch.",
   },
   ko: {
     htmlLang: "ko",
@@ -50,7 +50,7 @@ export const siteMeta: Readonly<Record<UiLanguage, SiteMeta>> = {
     alternateLocale: "en_US",
     image: `${siteUrl}/og/keepcook-og-ko.png`,
     imageAlt:
-      "Keep Cook by Palmeir Lab: 냉장고 속 재료가 오늘의 레시피가 됩니다. 7개 언어, 알레르기·식단 안전, AI 요리 도우미. 출시 준비 중.",
+      "Keep Cook by 팔미에랩 (Palmier Lab): 냉장고 속 재료가 오늘의 레시피가 됩니다. 7개 언어, 알레르기·식단 안전, AI 요리 도우미. 출시 준비 중.",
   },
 };
 
@@ -92,6 +92,7 @@ export function renderSiteMetaTags(language: UiLanguage): string {
     tag("name", "twitter:description", meta.description),
     tag("name", "twitter:image", meta.image),
     tag("name", "twitter:image:alt", meta.imageAlt),
+    `<link rel="canonical" href="${meta.url}" />`,
     `<link rel="alternate" hreflang="en" href="${siteMeta.en.url}" />`,
     `<link rel="alternate" hreflang="ko" href="${siteMeta.ko.url}" />`,
     metaEnd,
