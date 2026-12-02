@@ -268,16 +268,16 @@ const ko: LandingCopy = {
         caption: "가진 재료와 유통기한을 한눈에 봅니다",
       },
       {
-        src: "/landing/recipe-ko.webp",
-        alt: "레시피 상세 화면. 원본 표시, 저탄수·고단백 식단 표시, 재료 보기와 요리 시작 버튼",
+        src: "/landing/recipe-source-ko.webp",
+        alt: "레시피 상세 화면. 집에서 만드는 캐슈넛 닭고기 볶음, 저탄수·고단백 1인분 기준 표시, 원문 표시, 재료 보기와 요리 시작 버튼",
         title: "레시피 상세",
         caption: "원 출처와 식단 표시를 함께 보여 줍니다",
       },
       {
-        src: "/landing/allergy-ko.webp",
-        alt: "알레르기 필터 화면. 셀러리 알레르기로 확인 안 된 레시피 1개를 빼 두고 이번만 보일지 묻는 화면",
+        src: "/landing/allergy-warning-ko.webp",
+        alt: "레시피 상세 화면의 알레르기 경고. '내 알레르기 재료가 3개 있어요'(김밥·튀김가루·치즈의 우유)와 대체 재료 묻기 버튼, 재료 줄의 '내 알레르기: 우유' 표시",
         title: "알레르기 경고",
-        caption: "확인할 수 없는 레시피는 빼 두고 묻습니다",
+        caption: "레시피 속 내 알레르기 재료를 바로 알려 줍니다",
       },
       {
         src: "/landing/assistant-ko.webp",
@@ -530,10 +530,10 @@ const en: LandingCopy = {
         caption: "Original source and diet labels, side by side",
       },
       {
-        src: "/landing/allergy-en.webp",
-        alt: "Allergy filter screen: with a celery allergy, one unchecked recipe is left out and the app asks whether to show it just once",
+        src: "/landing/allergy-warning-ko.webp",
+        alt: "Allergy warning on a recipe screen (Korean): 'three of your allergy ingredients are here' (milk in the gimbap, batter mix and cheese), an 'ask for substitutes' button, and the ingredient row marked 'my allergy: milk'",
         title: "Allergy warning",
-        caption: "Recipes it can't verify are left out — and it asks",
+        caption: "Flags your allergens right inside the recipe",
       },
       {
         src: "/landing/assistant-ko.webp",
