@@ -66,7 +66,8 @@ describe("introduction page, release A", () => {
 
     it(`shows only real app screenshots, no empty slot (${lang})`, () => {
       const html = render(search);
-      expect(html.match(/class="lp-screen"/g)).toHaveLength(4);
+      expect(html.match(/class="lp-screen"/g)).toHaveLength(5);
+      expect(html).toContain('src="/landing/fridge-ko.webp"');
       expect(html).not.toContain("lp-phone--placeholder");
     });
 

@@ -118,10 +118,12 @@ describe("landing copy", () => {
     expect(landingCopy.en.status.waitlist.consentAfter).toContain("Required");
   });
 
-  it("keeps a placeholder slot for the fridge screenshot until it arrives", () => {
+  it("shows the re-shot fridge screen first, then the other real captures", () => {
+    // Fridge screen re-shot 2026-12-03 (r2); the AI chat capture stays the earlier one.
     for (const copy of Object.values(landingCopy)) {
-      expect(copy.screens.items[0]?.src ?? null).toBeNull();
-      expect(copy.screens.items.filter((item) => item.src !== null).length).toBeGreaterThanOrEqual(3);
+      expect(copy.screens.items[0]?.src).toBe("/landing/fridge-ko.webp");
+      expect(copy.screens.items.every((item) => item.src !== null)).toBe(true);
+      expect(copy.screens.items.some((item) => item.src === "/landing/assistant-ko.webp")).toBe(true);
     }
   });
 

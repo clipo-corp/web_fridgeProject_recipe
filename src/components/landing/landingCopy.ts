@@ -263,9 +263,10 @@ const ko: LandingCopy = {
     body: "개발 환경의 레시피 데이터로 찍은 iOS 화면입니다. 출시 전이라 바뀔 수 있습니다.",
     items: [
       {
-        src: null,
+        // Re-shot 2026-12-03 (r2, app 2956c0f2): storage "우리 집 냉장고", icons match the items.
+        src: "/landing/fridge-ko.webp",
         placeholderEmoji: "🧊",
-        alt: "냉장고 재료 화면(새로 찍는 중)",
+        alt: "냉장고 재료 화면. 우리 집 냉장고, 재료 7개(달걀·배추김치·양파·우유·사과·대파·두부)와 남은 보관 기간",
         title: "냉장고 재료",
         caption: "가진 재료와 유통기한을 한눈에 봅니다",
       },
@@ -524,9 +525,9 @@ const en: LandingCopy = {
     body: "iOS screenshots taken with recipe data from our development environment. Some screens are in Korean, and details may change before launch.",
     items: [
       {
-        src: null,
+        src: "/landing/fridge-ko.webp",
         placeholderEmoji: "🧊",
-        alt: "Fridge screen (new screenshot being taken)",
+        alt: "Fridge screen in Korean: a home fridge with 7 ingredients (egg, napa cabbage kimchi, onion, milk, apple, green onion, tofu) and the days left for each",
         title: "Your fridge",
         caption: "What you have and when it expires, at a glance",
       },
