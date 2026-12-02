@@ -48,11 +48,20 @@ describe("introduction page, release A", () => {
         expect(html).toContain("Hyunwoo Yu");
         expect(html).not.toContain("유현우");
         expect(html).toContain("Palmier Lab (팔미에랩)");
-        expect(html).toContain("Songpa-gu, Seoul, Republic of Korea");
+        expect(html).toContain("302-ho, 9 Macheon-ro 21-gil, Songpa-gu, Seoul, Republic of Korea");
+        expect(html).toContain("Business registration no.");
+        expect(html).toContain("founded by Hyunwoo Yu");
+      }
+      if (lang === "ko") {
+        expect(html).toContain("서울특별시 송파구 마천로21길 9, 302호 (오금동)");
+        expect(html).toContain("사업자등록번호");
+        expect(html).toContain("유현우가 혼자 세운 회사");
       }
       expect(html).toContain('href="mailto:support@keep-cook.com"');
-      // No business number row while it is unknown.
-      expect(html).not.toMatch(/사업자등록번호|Business registration/);
+      // Owner-given business registration number, in the About card and the footer.
+      expect(html.match(/816-06-03345/g)).toHaveLength(2);
+      // No postal code was given, and there is no mail-order sales report number yet.
+      expect(html).not.toMatch(/우편번호|Postal code|통신판매업|Mail-order/);
     });
 
     it(`shows only real app screenshots, no empty slot (${lang})`, () => {

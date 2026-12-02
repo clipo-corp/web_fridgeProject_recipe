@@ -5,9 +5,9 @@ Palmier Lab (팔미에랩, the "Company") protects the personal information of u
 | Item | Details |
 |---|---|
 | Company | Palmier Lab (팔미에랩) |
-| Representative | 유현우 ［TO CONFIRM: English spelling］ |
-| Business registration no. | ［TO CONFIRM］ |
-| Address | ［TO CONFIRM］, Songpa-gu, Seoul, Republic of Korea |
+| Representative | Hyunwoo Yu (유현우) |
+| Business registration no. | 816-06-03345 |
+| Address | 302-ho, 9 Macheon-ro 21-gil, Songpa-gu, Seoul, Republic of Korea |
 | Privacy contact | [support@keep-cook.com](mailto:support@keep-cook.com) |
 | Effective date | ［TO CONFIRM］ |
 

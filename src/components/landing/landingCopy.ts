@@ -122,7 +122,7 @@ export type LandingCopy = {
   readonly about: {
     readonly eyebrow: string;
     readonly title: string;
-    /** Confirmed lines only (the draft founder line waits for the owner, see CONFIRM-1203). */
+    /** Founder note, one paragraph per line. */
     readonly body: readonly string[];
     readonly githubLabel: string;
   };
@@ -384,7 +384,11 @@ const ko: LandingCopy = {
   about: {
     eyebrow: "회사",
     title: "팔미에랩 (Palmier Lab)",
-    body: ["Keep Cook 은 서울의 팔미에랩이 만듭니다."],
+    // Founder note approved for publishing by the owner (2026-12-03, via the coordinator).
+    body: [
+      "팔미에랩(Palmier Lab)은 유현우가 혼자 세운 회사입니다. 작더라도 분명한 가치를 세상에 더하는 일에 관심을 두고, 제품 기획부터 앱과 서버 개발까지 직접 합니다.",
+      "Keep Cook 은 팔미에랩의 프로젝트로, 집에 있는 재료로 매일의 식사를 덜 고민하게 하자는 데서 출발했습니다.",
+    ],
     githubLabel: "GitHub",
   },
   company: {
@@ -640,7 +644,11 @@ const en: LandingCopy = {
   about: {
     eyebrow: "Company",
     title: "Palmier Lab (팔미에랩)",
-    body: ["Palmier Lab is a Seoul-based company building Keep Cook."],
+    // Founder note approved for publishing by the owner (2026-12-03, via the coordinator).
+    body: [
+      "Palmier Lab is a one-person company in Seoul, founded by Hyunwoo Yu to build things that create real value. Everything from product design to the app and the server is built by the founder.",
+      "Keep Cook is a Palmier Lab project. It started from an everyday question: what can I cook with what I already have?",
+    ],
     githubLabel: "GitHub",
   },
   company: {
