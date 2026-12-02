@@ -284,9 +284,10 @@ const ko: LandingCopy = {
       },
       {
         src: "/landing/assistant-ko.webp",
-        alt: "AI 요리 도우미 대화 화면. 김치찌개 레시피를 찾아 달라는 요청에 레시피 카드 세 개로 답함",
+        // Re-shot 2026-12-03 (r3, app 2956c0f2).
+        alt: "AI 요리 도우미 대화 화면. 김치찌개 레시피를 알려 달라는 요청에 알레르기로 맞지 않는 4개를 빼고 레시피 카드 세 개로 답하며, 우유 성분이 들어 있을 수 있다고 알림",
         title: "AI 요리 도우미",
-        caption: "대화로 찾은 레시피를 카드로 보여 줍니다",
+        caption: "대화로 찾은 레시피를 알레르기에 맞춰 카드로 보여 줍니다",
       },
       {
         src: "/landing/cooking-ko.webp",
@@ -547,9 +548,9 @@ const en: LandingCopy = {
       },
       {
         src: "/landing/assistant-ko.webp",
-        alt: "AI assistant chat (Korean): asked for kimchi stew recipes, it answers with three recipe cards",
+        alt: "AI assistant chat (Korean): asked for kimchi stew recipes, it leaves out 4 that don't fit the user's allergies, answers with three recipe cards and notes that some may contain milk",
         title: "AI cooking assistant",
-        caption: "Recipes you find in chat appear as cards",
+        caption: "Recipes you find in chat appear as cards, with your allergies applied",
       },
       {
         src: "/landing/cooking-ko.webp",
