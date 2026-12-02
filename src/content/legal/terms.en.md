@@ -5,106 +5,105 @@
 | Company | Palmier Lab (팔미에랩) |
 | Representative | Hyunwoo Yu (유현우) |
 | Business registration no. | 816-06-03345 |
-| Mail-order sales report no. | ［TO CONFIRM］ |
 | Address | 302-ho, 9 Macheon-ro 21-gil, Songpa-gu, Seoul, Republic of Korea |
 | Contact | [support@keep-cook.com](mailto:support@keep-cook.com) |
 | Effective date | ［TO CONFIRM］ |
 
-The Korean version of these Terms prevails.
-
 ## 1. Purpose
 
-These Terms set out the conditions for using the Keep Cook mobile app, the website (keep-cook.com) and related services (the "Service") provided by Palmier Lab (팔미에랩, the "Company"), and the rights and duties of the Company and users.
+These Terms set out the conditions and procedures for using the Keep Cook mobile app, the website (keep-cook.com) and related services (the "Service") provided by Palmier Lab (팔미에랩, the "Company"), and the rights, duties and responsibilities of the Company and users. The Korean version of these Terms prevails.
 
 ## 2. Definitions
 
-1. "User" means anyone using the Service under these Terms; a "Member" is a User with an account.
-2. "Fridge data" means the ingredients, quantities and units, expiry dates, storage places, notes and photos a User records.
-3. "Allergy and diet settings" means the allergies and religious or dietary preferences (halal, vegan, high-protein, …) a User registers.
-4. "AI features" means features using external AI models: the AI cooking assistant (chat), voice transcription, photo recognition and recipe import from a URL.
-5. "Paid services" means subscriptions (PRO monthly and annual) and tickets sold through app-store billing.
-6. "Posts" means recipes, photos, text, reports and inquiries a User submits.
+1. A "user" is anyone using the Service under these Terms; a "member" is a user with an account.
+2. "Fridge information" means the ingredients, quantities and units, expiry dates, storage places, notes and photos a user records.
+3. "Allergy and diet settings" means the allergies and religious or dietary preferences (halal, vegan, high-protein and others) a user registers.
+4. "AI features" means features that use external AI models: the AI cooking assistant (chat), voice-question transcription, photo recognition, and recipe import from links and videos.
+5. "Paid services" means subscriptions (PRO monthly and yearly) and tickets sold through app-store payments.
+6. "Posts" means recipes, photos, text, reports and inquiries users submit.
 
 ## 3. Posting and changes
 
 1. The Company posts these Terms where they are easy to find in the app and on the website.
-2. The Company may change these Terms within the law, announcing the effective date and reason at least 7 days in advance (30 days for changes unfavourable to Users).
-3. If you do not accept the changes, you may stop using the Service and delete your account.
+2. The Company may change these Terms within the law, announcing the effective date and reason 7 days in advance (30 days for changes unfavourable to users).
+3. If you don't agree to the changed Terms, you can stop using the Service and delete your account.
 
-## 4. Accounts
+## 4. Eligibility and accounts
 
-1. Users sign up by the methods the Company offers (［TO CONFIRM: sign-in methods actually offered］).
-2. Members keep their account details accurate and do not transfer or lend their account.
-3. Users under 14 ［TO CONFIRM: may not sign up / need guardian consent］.
+1. The Service is for people **aged 14 or older**. You confirm your age when you sign up; if the Company learns that a user is under 14, it deletes the account without delay.
+2. Users sign up by the methods the Company offers (［TO CONFIRM: sign-in methods actually offered］). Signing up with a social account also requires agreeing to these Terms and the Privacy Policy.
+3. Members keep their account details accurate and do not transfer or lend their account to anyone else.
 
 ## 5. The Service
 
-The Company provides the following; details may change before launch.
+The Company provides the following. Details may change before launch.
 
-1. Fridge management (standard ingredients, expiry tracking, shared spaces)
+1. Fridge ingredient management (expiry tracking, shared spaces)
 2. Finding and recommending recipes you can make with what you have
-3. Allergy and diet filtering (28 allergen codes: block or warn; diet labels; per-serving nutrition)
+3. Allergy and diet filters (blocking and warnings for 28 common food allergens, diet labels) and per-serving nutrition
 4. AI cooking assistant and voice cooking mode
-5. Step-by-step scene playback for YouTube recipes; recipe import from a URL
+5. Step-by-step scene playback for video-based recipes; recipe import from links
 6. Seven languages
-7. Other services the Company designates
+7. Other services the Company decides to offer
 
-## 6. Limits of allergy, diet and nutrition information
+## 6. Notice about the allergy and diet filters {#allergy}
 
-1. Allergy and diet decisions and nutrition figures are **for reference**, based on recipe and ingredient data. The Service is designed to block, warn or ask when unsure, but accuracy is not guaranteed in every case.
-2. The Service cannot know a product's actual ingredients, cross-contact or your kitchen. Check product labels and your own health before eating, and consult a medical professional if you have severe allergies or conditions. The Service is not medical advice.
-3. Nutrition is an estimate per serving.
-4. Processing allergy and diet information requires the separate consent for sensitive information described in the Privacy Policy.
+1. The allergy and diet filters are **a reference tool based on recipe and ingredient data, not medical advice or a safety guarantee.** The Company designs them to block, warn or ask for confirmation when a result is uncertain, but cannot guarantee accuracy in every case.
+2. The Service cannot fully reflect changes in packaged-food ingredients, manufacturing conditions or cross-contamination. **Before buying, cooking or eating, always check the ingredients and allergen labelling on the product package yourself.** If you have severe allergies or a medical condition, talk to a healthcare professional.
+3. The Company also shows this notice on the screen before you save allergy settings and on recipe detail screens.
+4. Nutrition information is a per-serving estimate.
+5. Processing allergy and diet information requires the separate consent for sensitive information described in the Privacy Policy.
 
-## 7. AI features
+## 7. Notice about AI-generated content
 
-1. Answers from AI features are generated by external AI models and may be inaccurate or incomplete. Check anything important, such as allergies and food safety, yourself.
-2. Your input (chat, voice, photos, URLs) may be sent to external AI processors, as described in the Privacy Policy sections on processors and international transfers.
-3. The Company may limit AI usage by plan.
+1. Recipes, cooking methods and per-serving nutrition generated by AI are estimates and may contain errors. You make the final judgement on cooking safety, hygiene, the condition of ingredients and nutrition.
+2. To provide AI features, what you enter (chat, voice, photos, links and so on) may be sent to external AI processors, as described under processors and international transfers in the Privacy Policy.
+3. The Company may set usage limits on AI features by plan.
 
 ## 8. Paid services
 
-1. Paid services are bought through the Apple App Store or Google Play at the price shown in the store.
-2. Subscriptions renew automatically for the same period unless cancelled in the store's subscription settings.
-3. Free trial: ［TO CONFIRM: length and conditions］
-4. Refunds follow each store's policy and applicable law. ［TO CONFIRM: refunds or ticket expiry handled by the Company］
-5. Ticket use and validity: ［TO CONFIRM］
+1. Paid services are bought through in-app purchase on the Apple App Store or Google Play. Product names, prices and billing periods (monthly, yearly) are as shown on the purchase screen and in each store.
+2. **Subscriptions renew automatically.** Unless you cancel in your Apple App Store or Google Play account's subscription settings at least 24 hours before the next billing date, the subscription renews for the same period and you are charged.
+3. If a free trial is offered, you are told before purchase when it ends, when it turns into a paid subscription and how much will be charged; cancelling during the trial means you are not charged. Length and conditions of free trials: ［TO CONFIRM］
+4. Cancellations and refunds of subscriptions bought by in-app purchase follow the refund policies and procedures of each app store (Apple App Store, Google Play). This does not limit your rights to withdraw from a purchase under Korea's Act on Consumer Protection in Electronic Commerce.
+5. Where tickets can be used and how long they are valid: ［TO CONFIRM］
 
 ## 9. Posts and rights
 
 1. Users keep the copyright in their Posts and grant the Company a free licence to use them (including reproduction, display and translation) as needed to provide and improve the Service. ［TO CONFIRM: promotional use, handling after account deletion］
-2. Users must not post content that infringes others' rights; on a valid notice the Company may restrict or remove it as the law provides.
+2. Posts must not infringe anyone's rights. On receiving a report of infringement, the Company may take temporary measures or remove the Post as the law provides.
 
-## 10. Third-party content and respect for creators
+## 10. Video-based recipes and respect for creators {#video}
 
-1. Recipes based on external sources such as YouTube show the original creator's name and a link to the original.
-2. YouTube videos play the relevant step scene of the original video; YouTube's Terms of Service also apply.
-3. If an original creator asks for a correction or removal, the Company checks and acts without delay. Requests: [support@keep-cook.com](mailto:support@keep-cook.com)
+1. Videos in video-based recipes are played **only through the platform's official embedded player**. The Company does not download or re-upload video files, and the platform's own terms (for example YouTube's) also apply to watching them.
+2. Video-based recipes show the original creator's name and a link to the original video. Ingredients and steps are written up as facts in new sentences, not copied from the original captions or script.
+3. Rights holders can ask for a recipe to be taken down at [support@keep-cook.com](mailto:support@keep-cook.com); after checking, the Company stops showing it without delay.
 
 ## 11. Prohibited conduct
 
-Users must not use others' accounts or enter false information; access the Service or servers abnormally, send automated bulk requests or reverse-engineer it; infringe others' rights or post illegal or harmful content; use AI features for illegal purposes; or otherwise break the law.
+Users must not use another person's account or enter false information, access the Service or its servers abnormally or send automated bulk requests or reverse-engineer it, infringe others' rights or post illegal or harmful content, use AI features for illegal purposes, or otherwise break the law.
 
 ## 12. Changes and interruptions
 
-1. The Company may change or temporarily suspend the Service for operational or technical reasons, with prior notice (or notice afterwards in an emergency).
+1. The Company may change or temporarily suspend the Service for operational or technical reasons and will announce it in advance, or afterwards in an emergency.
 2. Before launch, features may change without notice.
 
 ## 13. Account deletion and restrictions
 
 1. Members can delete their account at any time in the app's account settings; personal information is then handled under the Privacy Policy.
-2. The Company may restrict use or terminate the agreement after notice if a User breaches these Terms.
+2. If a user breaks these Terms, the Company may, after notice, restrict use or terminate the agreement.
 
 ## 14. Limitation of liability
 
-1. Unless the Company acted intentionally or with gross negligence, it is not liable for loss caused by force majeure, the User's own fault, or failures of third-party services (app stores, AI processors, video platforms).
-2. This section does not apply where the law does not allow the Company's liability to be limited.
+1. Unless the Company acts intentionally or with gross negligence, its liability is limited for damage caused by: natural disasters; reasons attributable to the user; outages of external services (app stores, AI processors, video platforms and others); changes in third-party data or in packaged-food ingredients; or the user not checking product labelling (section 6).
+2. To the extent the law allows, the Company's liability to users of paid services is capped at the subscription fees the user paid in the ［TO CONFIRM: N］ months before the damage occurred.
+3. These limits do not apply to damage caused by the Company's intent or gross negligence, or where the law does not allow liability to be limited or excluded.
 
-## 15. Governing law and disputes
+## 15. Governing law and jurisdiction
 
-1. These Terms are governed by the laws of the Republic of Korea.
-2. Competent court: ［TO CONFIRM］
+1. These Terms and the use of the Service are governed by the laws of the Republic of Korea. If you live outside Korea, the mandatory laws of your country of residence (such as consumer protection laws) take precedence to the extent they apply to you.
+2. Disputes about the use of the Service go to the Seoul Central District Court, unless the law provides otherwise.
 
 ## Effective date
 
-These Terms take effect on ［TO CONFIRM］.
+These Terms take effect on ［TO CONFIRM: effective date］.

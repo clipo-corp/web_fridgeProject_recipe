@@ -7,7 +7,7 @@
 export const waitlistFormName = "launch-waitlist";
 export const waitlistHoneypotField = "bot-field";
 /** Bumped whenever the consent sentence changes, so each submission records what was shown. */
-export const waitlistConsentVersion = "2026-12-03-draft";
+export const waitlistConsentVersion = "2026-12-03-q5";
 
 export type WaitlistInput = {
   readonly email: string;

@@ -113,7 +113,15 @@ describe("landing copy", () => {
   });
 
   it("asks for explicit consent in the launch-news form, in both languages", () => {
-    expect(landingCopy.ko.status.waitlist.consentBefore).toContain("출시 소식을 받기 위한 이메일 수집·이용에 동의합니다");
+    // Legal answers Q5: purpose, item, retention, the right to refuse and its effect, Netlify (US).
+    const ko = landingCopy.ko.status.waitlist.consentBefore;
+    for (const part of ["출시 알림", "이메일 주소", "바로 파기", "철회", "미국의 Netlify", "거부할 수 있으며", "받을 수 없습니다"]) {
+      expect(ko).toContain(part);
+    }
+    const en = landingCopy.en.status.waitlist.consentBefore;
+    for (const part of ["launch notice", "email address", "delete it right after", "withdraw", "Netlify in the United States", "You may refuse", "won't get"]) {
+      expect(en).toContain(part);
+    }
     expect(landingCopy.ko.status.waitlist.consentAfter).toContain("필수");
     expect(landingCopy.en.status.waitlist.consentAfter).toContain("Required");
   });

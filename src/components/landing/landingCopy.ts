@@ -368,7 +368,9 @@ const ko: LandingCopy = {
       body: "App Store·Google Play 에 나오면 이메일로 알려 드립니다.",
       emailLabel: "이메일",
       emailPlaceholder: "이메일 주소",
-      consentBefore: "출시 소식을 받기 위한 이메일 수집·이용에 동의합니다(",
+      // Legal answers Q5 (2026-12-03): purpose, item, retention, right to refuse, Netlify (US).
+      consentBefore:
+        "출시 알림을 보내기 위해 이메일 주소를 수집·이용하며, 알림을 보낸 뒤 바로 파기합니다(그 전에 철회하면 그때 파기). 신청 내용은 미국의 Netlify 에 보관됩니다. 동의를 거부할 수 있으며, 거부하면 출시 알림을 받을 수 없습니다. 위 내용에 동의합니다(",
       consentLink: "개인정보 처리방침",
       consentAfter: "). (필수)",
       submit: "알림 받기",
@@ -628,7 +630,8 @@ const en: LandingCopy = {
       body: "We'll e-mail you when Keep Cook is on the App Store and Google Play.",
       emailLabel: "Email",
       emailPlaceholder: "Email address",
-      consentBefore: "I agree to the collection and use of my email address to receive launch news (",
+      consentBefore:
+        "We use your email address only to send the launch notice, and delete it right after sending (or earlier, if you withdraw). Sign-ups are stored with Netlify in the United States. You may refuse, but then you won't get the launch notice. I agree to the above (",
       consentLink: "Privacy Policy",
       consentAfter: "). (Required)",
       submit: "Notify me",
