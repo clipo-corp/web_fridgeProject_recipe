@@ -6,22 +6,20 @@ import {
 } from "./landingLanguage";
 
 describe("initialLandingLanguage", () => {
-  it("prefers an explicit lang link over everything else", () => {
-    expect(initialLandingLanguage("?lang=en", "ko", "ko-KR")).toBe("en");
-    expect(initialLandingLanguage("?lang=ko", "en", "en-US")).toBe("ko");
-    expect(initialLandingLanguage("?lang=EN-us", null, "ko-KR")).toBe("en");
+  it("prefers an explicit lang link over a remembered choice", () => {
+    expect(initialLandingLanguage("?lang=en", "ko")).toBe("en");
+    expect(initialLandingLanguage("?lang=ko", "en")).toBe("ko");
+    expect(initialLandingLanguage("?lang=EN-us", null)).toBe("en");
   });
 
-  it("uses the stored site language when the link has none", () => {
-    expect(initialLandingLanguage("", "ko", "en-US")).toBe("ko");
-    expect(initialLandingLanguage("?lang=fr", "en", "ko-KR")).toBe("en");
+  it("keeps the visitor's own earlier choice", () => {
+    expect(initialLandingLanguage("", "ko")).toBe("ko");
+    expect(initialLandingLanguage("?lang=fr", "ko")).toBe("ko");
   });
 
-  it("falls back to English for any non-Korean browser", () => {
-    expect(initialLandingLanguage("", null, "ko-KR")).toBe("ko");
-    expect(initialLandingLanguage("", null, "en-GB")).toBe("en");
-    expect(initialLandingLanguage("", null, "de-DE")).toBe("en");
-    expect(initialLandingLanguage("", null, null)).toBe("en");
+  it("defaults to English for a first-time visitor, whatever the browser language", () => {
+    expect(initialLandingLanguage("", null)).toBe("en");
+    expect(initialLandingLanguage("?lang=ja", null)).toBe("en");
   });
 });
 

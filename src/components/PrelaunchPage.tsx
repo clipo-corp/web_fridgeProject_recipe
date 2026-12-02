@@ -34,16 +34,16 @@ export function PrelaunchPage(): JSX.Element {
         </div>
         <p className="prelaunch-status">
           <Clock3 size={16} aria-hidden="true" />
-          서비스 준비 중
+          Coming soon · 준비 중
         </p>
-        <h1 id="prelaunch-title">Keep Cook 웹사이트를 준비하고 있습니다.</h1>
+        <h1 id="prelaunch-title">This page isn&apos;t available yet.</h1>
         <p className="prelaunch-copy">
-          Keep Cook은 팔미에랩(Palmier Lab)이 만드는 요리 앱입니다.
+          Keep Cook is a cooking app made by Palmier Lab.
           <br />
-          현재 웹 기능은 공개하지 않고 있으며, 곧 새로운 모습으로 찾아뵙겠습니다.
+          <span lang="ko">이 페이지는 아직 준비 중입니다. Keep Cook 은 팔미에랩(Palmier Lab)이 만드는 요리 앱입니다.</span>
         </p>
         <a className="prelaunch-home-link" href="/">
-          Keep Cook 소개 보기 · About Keep Cook <span aria-hidden="true">→</span>
+          About Keep Cook · Keep Cook 소개 <span aria-hidden="true">→</span>
         </a>
         <footer className="prelaunch-footer">Palmier Lab | Keep Cook Service</footer>
       </section>

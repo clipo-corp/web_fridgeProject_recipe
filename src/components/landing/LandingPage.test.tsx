@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ThemeProvider } from "../../lib/theme";
 import { LandingPage } from "./LandingPage";
 
-function render(search: string): string {
-  const storage = new Map<string, string>();
+function render(search: string, stored: Record<string, string> = {}): string {
+  const storage = new Map<string, string>(Object.entries(stored));
   vi.stubGlobal("window", {
     location: { search, pathname: "/", hash: "" },
     localStorage: {
@@ -22,6 +22,17 @@ function render(search: string): string {
 describe("introduction page, release A", () => {
   afterEach(() => vi.unstubAllGlobals());
 
+  it("opens in English for a first-time visitor", () => {
+    const html = render("");
+    expect(html).toContain('lang="en"');
+    expect(html).toContain("Turn what&#x27;s in your fridge");
+  });
+
+  it("ignores an auto-detected Korean value but keeps a chosen one", () => {
+    expect(render("", { language: "ko-KR", languageSource: "auto" })).toContain('<div class="lp" lang="en"');
+    expect(render("", { language: "ko-KR", languageSource: "manual" })).toContain('<div class="lp" lang="ko"');
+  });
+
   for (const [lang, search] of [
     ["ko", "?lang=ko"],
     ["en", "?lang=en"],
@@ -29,7 +40,14 @@ describe("introduction page, release A", () => {
     it(`shows confirmed facts only (${lang})`, () => {
       const html = render(search);
       expect(html).not.toMatch(/［|TO CONFIRM|확정 필요/);
-      expect(html).toContain("유현우");
+      if (lang === "ko") {
+        expect(html).toContain("유현우");
+      } else {
+        // No English spelling yet: the representative row is hidden, never romanized.
+        expect(html).not.toMatch(/유현우|Representative/);
+        expect(html).toContain("Palmier Lab (팔미에랩)");
+        expect(html).toContain("Songpa-gu, Seoul, Republic of Korea");
+      }
       expect(html).toContain('href="mailto:support@keep-cook.com"');
       // No business number row while it is unknown.
       expect(html).not.toMatch(/사업자등록번호|Business registration/);

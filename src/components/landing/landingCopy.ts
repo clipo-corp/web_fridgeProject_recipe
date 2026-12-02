@@ -130,7 +130,8 @@ export type LandingCopy = {
     readonly name: string;
     readonly nameLabel: string;
     readonly representativeLabel: string;
-    readonly representative: string;
+    /** null = not shown (English page until representativeEn is set). */
+    readonly representative: string | null;
     readonly businessNumberLabel: string;
     readonly addressLabel: string;
     readonly address: string;
@@ -434,9 +435,9 @@ const en: LandingCopy = {
     status: "Preparing for launch",
     titleLines: ["Turn what's in your fridge", "into tonight's recipe"],
     body:
-      "Keep Cook is a cooking app in 7 languages that turns the ingredients you already have into recipes — filtering for allergies and diets — with an AI cooking companion that guides you step by step.",
-    primary: "See the product",
-    secondary: "See the app screens",
+      "Keep Cook is a cooking app in seven languages that turns the ingredients you already have into recipes. It filters out recipes that don't fit your allergies or diet, and an AI cooking assistant walks you through every step.",
+    primary: "Explore the product",
+    secondary: "View app screens",
     fridgeTitle: "My fridge",
     fridgeItems: [
       { emoji: "🍗", name: "Chicken breast" },
@@ -465,21 +466,21 @@ const en: LandingCopy = {
     rows: [
       {
         emoji: "🥬",
-        problem: "Ingredients at home go to waste, and deciding what to cook means searching every time.",
+        problem: "Food at home goes to waste, and deciding what to cook means searching all over again, every time.",
         solution:
-          "Keep Cook stores your fridge as standard “master ingredients” and finds recipes you can make with what you have.",
+          "Keep Cook records your fridge as standardized “master ingredients” and finds recipes you can make with what you have.",
       },
       {
         emoji: "🥜",
         problem:
-          "Allergies, religious and dietary needs mean checking every ingredient by hand — and every recipe names ingredients differently.",
+          "People with allergies or religious and dietary restrictions have to check every ingredient by hand — and every recipe names ingredients differently.",
         solution:
-          "Ingredients are handled by standard ID, not by name, so allergy and diet checks follow the same rule in every language and source.",
+          "Keep Cook identifies ingredients by a standard ID rather than by name, so allergy and diet checks apply the same rules whatever the language or source.",
       },
       {
         emoji: "🎬",
-        problem: "Cooking videos are hard to follow, and language gets in the way.",
-        solution: "Each step plays just its scene from the video, and recipes are translated into 7 languages.",
+        problem: "Cooking videos are hard to follow, especially in a language you don't speak.",
+        solution: "Each step plays only its matching scene from the video, and recipes are translated into seven languages.",
       },
     ],
   },
@@ -489,36 +490,36 @@ const en: LandingCopy = {
     items: [
       {
         emoji: "🧊",
-        title: "Fridge ingredients → recipes",
-        body: "Ingredients you own are linked to standard master ingredients (each with a unique ID), so Keep Cook can show the recipes you can make with them.",
+        title: "From your fridge to recipes",
+        body: "Your ingredients are linked to standardized master ingredients, each with a unique ID, so Keep Cook can show you what you can cook with them.",
       },
       {
         emoji: "🧩",
         title: "Ingredient matching engine",
-        body: "Links ingredients written in recipes, URLs and AI-generated text to standard ingredients across 7 languages — and holds back rather than guess wrong. Built in-house.",
-        note: "Release gate: ≥98% accuracy per language · zero allergen mismatches — in final validation",
+        body: "Our in-house engine maps the ingredients in recipes, imported links and AI-generated text to standard ingredients across seven languages. When it isn't sure, it holds back instead of guessing.",
+        note: "Release criteria: at least 98% accuracy per language and zero allergen mismatches — now in final validation",
       },
       {
         emoji: "🛡️",
         title: "Allergy & diet safety",
-        body: "28 allergen codes: certain matches are blocked, possible ones carry a warning. Diet labels such as halal, vegan and high-protein, plus per-serving nutrition.",
+        body: "Recipes are checked against 28 allergen codes: definite matches are blocked and possible ones are flagged with a warning. Diet labels such as halal, vegan and high-protein, plus nutrition per serving.",
       },
       {
         emoji: "🎙️",
-        title: "AI cooking assistant · voice mode",
-        body: "Find and adapt recipes in conversation, with results shown as recipe cards. While cooking, ask by voice and hear each step read aloud.",
+        title: "AI cooking assistant & voice mode",
+        body: "Find and adapt recipes by chatting, with results shown as recipe cards. While you cook, ask questions by voice and have each step read aloud.",
       },
       {
         emoji: "▶️",
-        title: "YouTube step scenes",
-        body: "For YouTube recipes, each step plays only its scene. Paste a video URL and Keep Cook turns it into a recipe.",
+        title: "YouTube scenes, step by step",
+        body: "For recipes based on YouTube videos, each step plays only its matching scene. Paste a video link and Keep Cook turns it into a recipe.",
       },
     ],
   },
   screens: {
     eyebrow: "App screens",
     title: "Real screens from the app",
-    body: "iOS screens captured with recipe data from our development environment. Some are shown in Korean; details may change before launch.",
+    body: "iOS screenshots taken with recipe data from our development environment. Some screens are in Korean, and details may change before launch.",
     items: [
       {
         src: null,
@@ -531,25 +532,25 @@ const en: LandingCopy = {
         src: "/landing/recipe-en.webp",
         alt: "Recipe detail screen with original-source mark, low-carb and high-protein labels, and Ingredients and Start cooking buttons",
         title: "Recipe detail",
-        caption: "Original source and diet labels, side by side",
+        caption: "Original source and diet labels at a glance",
       },
       {
         src: "/landing/allergy-warning-ko.webp",
         alt: "Allergy warning on a recipe screen (Korean): 'three of your allergy ingredients are here' (milk in the gimbap, batter mix and cheese), an 'ask for substitutes' button, and the ingredient row marked 'my allergy: milk'",
         title: "Allergy warning",
-        caption: "Flags your allergens right inside the recipe",
+        caption: "Flags your allergens inside the recipe itself",
       },
       {
         src: "/landing/assistant-ko.webp",
         alt: "AI assistant chat (Korean): asked for kimchi stew recipes, it answers with three recipe cards",
         title: "AI cooking assistant",
-        caption: "Recipes found in chat come back as cards",
+        caption: "Recipes you find in chat appear as cards",
       },
       {
         src: "/landing/cooking-ko.webp",
         alt: "Cooking mode (Korean): a large step number and sentence, with Previous, microphone and Next buttons",
         title: "Voice cooking mode",
-        caption: "Large steps, and you can ask by voice",
+        caption: "Large, clear steps — and you can ask by voice",
       },
     ],
     placeholderText: "New screenshot coming",
@@ -557,7 +558,7 @@ const en: LandingCopy = {
   languages: {
     eyebrow: "7 languages",
     title: "One recipe, seven languages",
-    body: "Recipes are translated into 7 languages, with English voice for about 47,000 cooking steps.",
+    body: "Recipes are translated into seven languages, with English audio for about 47,000 cooking steps.",
     items: [
       { native: "한국어", label: "Korean", lang: "ko" },
       { native: "English", label: "English", lang: "en" },
@@ -570,22 +571,22 @@ const en: LandingCopy = {
   },
   safety: {
     eyebrow: "Our principles",
-    title: "When unsure, we block or ask",
+    title: "When in doubt, we block or ask",
     cards: [
       {
         emoji: "🛡️",
         title: "Allergies & diets",
         points: [
-          "28 allergen codes. Certain matches are blocked; possible ones carry a warning.",
-          "Ingredients are handled by standard ID, so in-house, URL and AI recipes all follow the same rule.",
-          "Any change that loosens an allergy decision needs human approval.",
+          "We check 28 allergen codes. Definite matches are blocked; possible ones get a warning.",
+          "Ingredients are identified by standard ID, so the same rules apply to our own recipes, imported links and AI-generated recipes.",
+          "Any change that relaxes an allergy decision requires human approval.",
         ],
       },
       {
         emoji: "🎬",
         title: "Respect for creators",
         points: [
-          "Every recipe credits its original creator and links to the original.",
+          "Every recipe credits its original creator and links to the source.",
           "For YouTube recipes, each step plays only its scene from the original video.",
         ],
       },
@@ -594,22 +595,22 @@ const en: LandingCopy = {
   status: {
     eyebrow: "Launch status",
     title: "Preparing for launch",
-    body: "Keep Cook has not had its public launch (marketing and operations) yet. The ingredient matching engine is in final validation.",
+    body: "Keep Cook is preparing for its public launch, and our ingredient matching engine is in final validation.",
     badge: "Preparing for launch",
     steps: [
       {
-        title: "iOS & Android app",
-        detail: "React Native (Expo) app · July 2026 build",
+        title: "iOS and Android app",
+        detail: "Built with React Native (Expo) · July 2026 build",
         state: "done",
       },
       {
-        title: "Recipes in 7 languages",
-        detail: "About 7,063 in-house recipes, 666+ YouTube-based recipes, translated into 7 languages",
+        title: "Recipes in seven languages",
+        detail: "About 7,063 in-house recipes and 666+ YouTube-based recipes, translated into seven languages",
         state: "done",
       },
       {
         title: "Final validation of the matching engine",
-        detail: "Gate: ≥98% accuracy per language, zero allergen mismatches",
+        detail: "Release criteria: at least 98% accuracy per language, zero allergen mismatches",
         state: "now",
       },
       {
@@ -634,22 +635,23 @@ const en: LandingCopy = {
       invalidEmail: "Please check your email address.",
       needConsent: "Please agree to the collection and use of your email address.",
       honeypotLabel: "Leave this field empty",
-      fallbackBefore: "For launch news, email ",
+      fallbackBefore: "For launch updates, email ",
       fallbackAfter: ".",
     },
   },
   about: {
     eyebrow: "Company",
     title: "Palmier Lab (팔미에랩)",
-    body: ["Keep Cook is made by Palmier Lab, a company based in Seoul."],
+    body: ["Palmier Lab is a Seoul-based company building Keep Cook."],
     githubLabel: "GitHub",
   },
   company: {
     name: "Palmier Lab (팔미에랩)",
     nameLabel: "Company",
     representativeLabel: "Representative",
-    // Korean as written until an English spelling is given; never a guessed romanization.
-    representative: company.representativeEn ?? company.representativeKo,
+    // Hidden on the English page until an English spelling is given (never a guessed
+    // romanization); the Korean page shows the name as written.
+    representative: company.representativeEn,
     businessNumberLabel: "Business registration no.",
     addressLabel: "Address",
     address:

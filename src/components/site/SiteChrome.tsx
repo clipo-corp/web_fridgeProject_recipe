@@ -5,6 +5,7 @@ import { company } from "../../lib/companyInfo";
 import { initialLandingLanguage, landingLanguageFromQuery, searchWithLandingLanguage } from "../../lib/landingLanguage";
 import {
   displayLanguageToUiLanguage,
+  languageSourceStorageKey,
   readStoredDisplayLanguage,
   uiLanguageToDisplayLanguage,
   writeDisplayLanguage,
@@ -23,12 +24,14 @@ function readInitialLanguage(): UiLanguage {
     // A shared ?lang= link is an explicit choice: remember it so plain internal links keep it.
     writeDisplayLanguage(uiLanguageToDisplayLanguage(fromLink), "manual");
   }
+  // Only a language the visitor chose counts; an auto-detected value (older site versions
+  // stored one from the browser) does not override English.
   const stored = readStoredDisplayLanguage();
-  return initialLandingLanguage(
-    window.location.search,
-    stored === null ? null : displayLanguageToUiLanguage(stored),
-    typeof navigator === "undefined" ? null : navigator.language,
-  );
+  const chosen =
+    stored !== null && window.localStorage.getItem(languageSourceStorageKey) === "manual"
+      ? displayLanguageToUiLanguage(stored)
+      : null;
+  return initialLandingLanguage(window.location.search, chosen);
 }
 
 /** Canonical form of an internal link: English has no lang parameter, Korean has ?lang=ko. */
@@ -182,10 +185,10 @@ type CompanyRow = { readonly label: string; readonly value: string; readonly ema
  */
 export function companyRows(lang: UiLanguage): readonly CompanyRow[] {
   const c = landingCopy[lang].company;
-  const rows: CompanyRow[] = [
-    { label: c.nameLabel, value: c.name },
-    { label: c.representativeLabel, value: c.representative },
-  ];
+  const rows: CompanyRow[] = [{ label: c.nameLabel, value: c.name }];
+  if (c.representative !== null) {
+    rows.push({ label: c.representativeLabel, value: c.representative });
+  }
   if (company.businessRegistrationNumber !== null) {
     rows.push({ label: c.businessNumberLabel, value: company.businessRegistrationNumber });
   }

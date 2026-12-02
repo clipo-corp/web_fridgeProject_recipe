@@ -92,8 +92,10 @@ describe("landing copy", () => {
     expect(text).not.toMatch(/［|TO CONFIRM|확정 필요/);
   });
 
-  it("shows the representative in Korean in both languages, never a guessed spelling", () => {
-    expect(landingCopy.en.company.representative).toBe("유현우");
+  it("never guesses the representative's English spelling", () => {
+    // English page: hidden until representativeEn is set. Korean page: the name as written.
+    expect(landingCopy.en.company.representative).toBeNull();
+    expect(landingCopy.ko.company.representative).toBe("유현우");
     expect(landingCopy.ko.company.address).toBe("서울특별시 송파구");
     expect(landingCopy.en.company.address).toBe("Songpa-gu, Seoul, Republic of Korea");
   });

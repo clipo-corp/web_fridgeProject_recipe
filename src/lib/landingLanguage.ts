@@ -1,26 +1,13 @@
 import type { UiLanguage } from "./languageStorage";
 
 /**
- * Picks the introduction page language.
- * Order: explicit `?lang=` link (so reviewers can be sent the English page directly),
- * then the language the visitor chose earlier on this site, then the browser language.
- * Anything that is not Korean falls back to English: credit reviewers are mostly non-Korean.
+ * Picks the site language. English is the primary language (startup-credit reviewers read
+ * English; owner decision 2026-12-03): a first-time visitor sees English whatever the browser
+ * language. Korean comes from an explicit `?lang=ko` link or from the visitor's own earlier
+ * choice (the language switch), which is remembered.
  */
-export function initialLandingLanguage(
-  search: string,
-  storedUiLanguage: UiLanguage | null,
-  browserLanguage: string | null,
-): UiLanguage {
-  const fromQuery = landingLanguageFromQuery(search);
-  if (fromQuery !== null) {
-    return fromQuery;
-  }
-
-  if (storedUiLanguage !== null) {
-    return storedUiLanguage;
-  }
-
-  return browserLanguage?.trim().toLowerCase().startsWith("ko") ? "ko" : "en";
+export function initialLandingLanguage(search: string, rememberedChoice: UiLanguage | null): UiLanguage {
+  return landingLanguageFromQuery(search) ?? rememberedChoice ?? "en";
 }
 
 export function landingLanguageFromQuery(search: string): UiLanguage | null {
