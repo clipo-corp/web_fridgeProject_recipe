@@ -196,7 +196,7 @@ const ko: LandingCopy = {
   factsLabel: "Keep Cook 한눈에",
   facts: [
     { value: "7개", label: "언어" },
-    { value: "28개", label: "알레르기 코드" },
+    { value: "28가지", label: "알레르기 유발 식품" },
     { value: "약 7,063편", label: "자체 레시피" },
     { value: "666편+", label: "유튜브 기반 레시피" },
   ],
@@ -210,14 +210,14 @@ const ko: LandingCopy = {
         emoji: "🥬",
         problem: "집에 있는 재료는 남아서 버려지고, 무엇을 만들지 매번 검색해야 합니다.",
         solution:
-          "냉장고 재료를 표준 ‘마스터 재료’로 저장하고, 가진 재료로 만들 수 있는 레시피를 찾아 줍니다.",
+          "냉장고에 있는 재료를 정확히 알아보고, 그 재료로 만들 수 있는 레시피를 찾아 줍니다.",
       },
       {
         emoji: "🥜",
         problem:
           "알레르기·종교·식단이 있으면 재료를 하나하나 확인해야 합니다. 레시피마다 재료 이름도 제각각입니다.",
         solution:
-          "재료를 이름이 아니라 표준 ID 로 다뤄, 언어와 출처에 상관없이 같은 기준으로 알레르기·식단을 판정합니다.",
+          "어떤 나라 말로 쓴 레시피든, 유튜브에서 가져온 레시피든 같은 기준으로 알레르기와 식단을 확인합니다.",
       },
       {
         emoji: "🎬",
@@ -233,18 +233,17 @@ const ko: LandingCopy = {
       {
         emoji: "🧊",
         title: "냉장고 재료 → 레시피",
-        body: "가진 재료를 표준 ‘마스터 재료’(고유 ID)에 연결해 저장하고, 그 재료로 만들 수 있는 레시피를 보여 줍니다.",
+        body: "가진 재료를 기록해 두면, 그 재료로 지금 만들 수 있는 레시피를 보여 줍니다.",
       },
       {
-        emoji: "🧩",
-        title: "재료 맞추기 엔진",
-        body: "레시피·URL·AI 가 쓴 자유 문장의 재료를 표준 재료에 연결합니다. 7개 언어를 지원하고, 틀리게 붙이느니 보류합니다. 자체 개발했습니다.",
-        note: "출시 관문: 언어별 정확도 98% 이상 · 알레르기 오연결 0건 — 최종 검증 중",
+        emoji: "🌍",
+        title: "어디서 온 레시피든 같은 기준",
+        body: "7개 언어 중 어느 말로 쓴 레시피든, 유튜브나 링크에서 가져온 레시피든, AI 가 만든 레시피든 같은 기준으로 재료를 읽고 확인합니다.",
       },
       {
         emoji: "🛡️",
         title: "알레르기·식단 안전",
-        body: "28개 알레르기 코드로 판정해 확실하면 막고, 가능성이 있으면 경고합니다. 할랄·비건·고단백 같은 식단 표시와 1인분 기준 영양도 보여 줍니다.",
+        body: "28가지 알레르기 유발 식품을 확인해, 확실하면 걸러 내고 가능성이 있으면 미리 알려 줍니다. 할랄·비건·고단백 같은 식단 표시와 1인분 기준 영양도 보여 줍니다.",
       },
       {
         emoji: "🎙️",
@@ -319,9 +318,9 @@ const ko: LandingCopy = {
         emoji: "🛡️",
         title: "알레르기·식단",
         points: [
-          "28개 알레르기 코드로 판정합니다. 확실하면 차단하고, 가능성이 있으면 경고 문구를 붙입니다.",
-          "재료를 표준 ID 로 다뤄 자체 레시피·URL·AI 어디서 온 레시피든 같은 기준을 씁니다.",
-          "알레르기 판정을 푸는 변경은 사람이 승인합니다.",
+          "28가지 알레르기 유발 식품을 확인합니다. 확실하면 걸러 내고, 가능성이 있으면 미리 알려 줍니다.",
+          "우리 레시피든, 링크에서 가져온 레시피든, AI 가 만든 레시피든 같은 기준으로 확인합니다.",
+          "알레르기 확인 기준은 사람이 직접 검토한 뒤에만 바꿉니다.",
         ],
       },
       {
@@ -337,7 +336,7 @@ const ko: LandingCopy = {
   status: {
     eyebrow: "출시 상태",
     title: "출시 준비 중입니다",
-    body: "정식 출시(마케팅·운영 전환) 전입니다. 지금은 재료 맞추기 엔진을 최종 검증하고 있습니다.",
+    body: "정식 출시 전입니다. 지금은 레시피 품질을 마지막으로 점검하고 있습니다.",
     badge: "출시 준비 중",
     steps: [
       {
@@ -351,8 +350,8 @@ const ko: LandingCopy = {
         state: "done",
       },
       {
-        title: "재료 맞추기 엔진 최종 검증",
-        detail: "관문: 언어별 정확도 98% 이상, 알레르기 오연결 0건",
+        title: "레시피 품질 최종 점검",
+        detail: "알레르기·식단 확인과 레시피 정보가 정확한지 마지막으로 점검하고 있습니다",
         state: "now",
       },
       {
@@ -454,7 +453,7 @@ const en: LandingCopy = {
   factsLabel: "Keep Cook at a glance",
   facts: [
     { value: "7", label: "languages" },
-    { value: "28", label: "allergen codes" },
+    { value: "28", label: "common food allergens" },
     { value: "~7,063", label: "in-house recipes" },
     { value: "666+", label: "YouTube-based recipes" },
   ],
@@ -468,14 +467,14 @@ const en: LandingCopy = {
         emoji: "🥬",
         problem: "Food at home goes to waste, and deciding what to cook means searching all over again, every time.",
         solution:
-          "Keep Cook records your fridge as standardized “master ingredients” and finds recipes you can make with what you have.",
+          "Keep Cook recognizes what's in your fridge and finds recipes you can make with it.",
       },
       {
         emoji: "🥜",
         problem:
           "People with allergies or religious and dietary restrictions have to check every ingredient by hand — and every recipe names ingredients differently.",
         solution:
-          "Keep Cook identifies ingredients by a standard ID rather than by name, so allergy and diet checks apply the same rules whatever the language or source.",
+          "Whatever language a recipe is written in, and wherever it comes from — including YouTube — Keep Cook checks it for allergies and diets the same way.",
       },
       {
         emoji: "🎬",
@@ -491,18 +490,17 @@ const en: LandingCopy = {
       {
         emoji: "🧊",
         title: "From your fridge to recipes",
-        body: "Your ingredients are linked to standardized master ingredients, each with a unique ID, so Keep Cook can show you what you can cook with them.",
+        body: "Keep track of what you have, and Keep Cook shows you what you can cook with it right now.",
       },
       {
-        emoji: "🧩",
-        title: "Ingredient matching engine",
-        body: "Our in-house engine maps the ingredients in recipes, imported links and AI-generated text to standard ingredients across seven languages. When it isn't sure, it holds back instead of guessing.",
-        note: "Release criteria: at least 98% accuracy per language and zero allergen mismatches — now in final validation",
+        emoji: "🌍",
+        title: "One standard for every recipe",
+        body: "Recipes written in any of our seven languages, imported from YouTube or the web, or created with AI are all read and checked the same way.",
       },
       {
         emoji: "🛡️",
         title: "Allergy & diet safety",
-        body: "Recipes are checked against 28 allergen codes: definite matches are blocked and possible ones are flagged with a warning. Diet labels such as halal, vegan and high-protein, plus nutrition per serving.",
+        body: "Keep Cook checks for 28 common food allergens: it filters out recipes that definitely contain them and warns you when one might. Diet labels such as halal, vegan and high-protein, plus nutrition per serving.",
       },
       {
         emoji: "🎙️",
@@ -577,9 +575,9 @@ const en: LandingCopy = {
         emoji: "🛡️",
         title: "Allergies & diets",
         points: [
-          "We check 28 allergen codes. Definite matches are blocked; possible ones get a warning.",
-          "Ingredients are identified by standard ID, so the same rules apply to our own recipes, imported links and AI-generated recipes.",
-          "Any change that relaxes an allergy decision requires human approval.",
+          "We check for 28 common food allergens. If a recipe definitely contains one, we filter it out; if it might, we warn you first.",
+          "Our own recipes, recipes imported from links and AI-generated recipes are all checked the same way.",
+          "Allergy-check rules only change after a person has reviewed them.",
         ],
       },
       {
@@ -595,7 +593,7 @@ const en: LandingCopy = {
   status: {
     eyebrow: "Launch status",
     title: "Preparing for launch",
-    body: "Keep Cook is preparing for its public launch, and our ingredient matching engine is in final validation.",
+    body: "Keep Cook is preparing for its public launch, and we're doing a final review of recipe quality.",
     badge: "Preparing for launch",
     steps: [
       {
@@ -609,8 +607,8 @@ const en: LandingCopy = {
         state: "done",
       },
       {
-        title: "Final validation of the matching engine",
-        detail: "Release criteria: at least 98% accuracy per language, zero allergen mismatches",
+        title: "Final review of recipe quality",
+        detail: "Making sure allergy and diet checks and recipe details are accurate",
         state: "now",
       },
       {

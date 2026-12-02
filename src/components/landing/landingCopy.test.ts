@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { siteMeta } from "../../lib/siteMeta";
 import { LANDING_CONTACT_EMAIL, landingCopy } from "./landingCopy";
 
 function allStrings(value: unknown): string[] {
@@ -85,6 +86,16 @@ describe("landing copy", () => {
     expect(landingCopy.ko.status.steps.at(-1)?.title).toBe("App Store · Google Play 출시 예정");
     expect(landingCopy.ko.status.steps.at(-1)?.detail).toBe("");
     expect(landingCopy.en.status.steps.at(-1)?.detail).toBe("");
+  });
+
+  it("describes what users get, not internal logic (owner, 2026-12-03)", () => {
+    const text = [allStrings(landingCopy), allStrings(siteMeta)].flat().join("\n");
+    expect(text).not.toMatch(
+      /마스터|고유 ID|표준 ID|표준 재료|엔진|보류|알레르기 코드|자체 개발|맞추기|관문|오연결|master ingredient|unique ID|standard ID|matching engine|in-house engine|holds back|allergen code|mismatch|release criteria/i,
+    );
+    // The allergen count stays as in the fact sheet, in user words.
+    expect(landingCopy.ko.facts).toContainEqual({ value: "28가지", label: "알레르기 유발 식품" });
+    expect(landingCopy.en.facts).toContainEqual({ value: "28", label: "common food allergens" });
   });
 
   it("never shows an unfilled blank (release A shows confirmed facts only)", () => {
