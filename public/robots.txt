@@ -1,2 +1,17 @@
+# Pre-launch: search engines stay out (every response also sends X-Robots-Tag: noindex).
+# Link-preview bots may read pages so a shared link shows its title, description and image.
+# They build previews; they are not search indexers.
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: LinkedInBot
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: Discordbot
+User-agent: TelegramBot
+User-agent: WhatsApp
+User-agent: kakaotalk-scrap
+Allow: /
+
 User-agent: *
 Disallow: /

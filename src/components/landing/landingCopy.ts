@@ -1,4 +1,5 @@
 import type { UiLanguage } from "../../lib/languageStorage";
+import { siteMeta } from "../../lib/siteMeta";
 
 /**
  * Company and product introduction copy.
@@ -125,8 +126,8 @@ export const LANDING_CONTACT_EMAIL: string | null = "clipocor@gmail.com";
 const ko: LandingCopy = {
   meta: {
     title: "Keep Cook | Palmeir Lab",
-    description:
-      "Keep Cook 은 냉장고에 있는 재료로 무엇을 만들지 알려 주는 7개 언어 요리 앱입니다. 출시 준비 중.",
+    // Same text as the static link-preview tags (src/lib/siteMeta.ts).
+    description: siteMeta.ko.description,
   },
   header: {
     byline: "by Palmeir Lab",
@@ -349,9 +350,9 @@ const ko: LandingCopy = {
 const en: LandingCopy = {
   meta: {
     title: "Keep Cook | Palmeir Lab",
-    description:
-      "Keep Cook is a cooking app in 7 languages that turns what's in your fridge into safe, personalized recipes. Preparing for launch.",
+    description: siteMeta.en.description,
   },
+
   header: {
     byline: "by Palmeir Lab",
     nav: [

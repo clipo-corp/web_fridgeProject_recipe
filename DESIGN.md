@@ -97,6 +97,12 @@ All spacing is a multiple of 4px: `--space-xs` (4px), `--space-sm` (8px), `--spa
 - **Contact**: `LANDING_CONTACT_EMAIL` is the owner-confirmed `clipocor@gmail.com`
   (2026-12-02), shown in both languages as a `mailto:` link; `null` falls back to a
   placeholder. It is the only address the bundle guard allows.
+- **Link previews**: description, Open Graph and Twitter tags come from `src/lib/siteMeta.ts`
+  and are written into the static HTML at build time (crawlers do not run JS):
+  `index.html` = English (default, for credit reviewers), `index.ko.html` = Korean, served
+  for `/?lang=ko` by `public/_redirects`. Preview cards (1200×630, same dark tokens) are
+  rendered from `scripts/og/og-card.html` with `scripts/og/render-og.sh`. `robots.txt` lets
+  link-preview bots in and keeps every other crawler out; `noindex` is unchanged.
 - **Public scope before launch**: only `/` is open. Catalog, recipe detail, install, privacy
   and support render the pre-launch card (with a link back to `/`) and are not imported by
   `App.tsx`, so their code is not in the bundle. The footer lists privacy and support as
