@@ -1,0 +1,14 @@
+{
+  "$comment": "Strings that must never appear in the public build (dist). Checked by scripts/check-public-bundle.mjs after every build and by scripts/public-bundle.test.mjs. Reopening a page that needs one of these is an owner decision: change this list in the same PR.",
+  "patterns": [
+    { "pattern": "\\bClipo\\b", "flags": "", "reason": "legacy company name on the unconfirmed privacy/support pages" },
+    { "pattern": "clipocor", "flags": "i", "reason": "legacy contact e-mail (clipocor@gmail.com)" },
+    { "pattern": "010[-. ]?4233[-. ]?7306", "flags": "", "reason": "personal mobile number on the legacy privacy page" },
+    { "pattern": "webfridgerecipe\\.netlify\\.app", "flags": "i", "reason": "legacy site address on the privacy/support pages" },
+    { "pattern": "keepcook\\.app", "flags": "i", "reason": "unconfirmed store link on the install page" },
+    { "pattern": "onrender\\.com", "flags": "i", "reason": "Render API host: visitors' browsers must not call the server before launch" },
+    { "pattern": "smart-fridge-server", "flags": "i", "reason": "Render API service name" },
+    { "pattern": "/api/(recipe|support|public|auth|recipes)\\b", "flags": "", "reason": "server API paths (catalog, detail, support, localization bootstrap, guest auth)" },
+    { "pattern": "keepcook\\.guestAccessToken", "flags": "", "reason": "guest-auth code that registers visitors on the server" }
+  ]
+}

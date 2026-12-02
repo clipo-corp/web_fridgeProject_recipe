@@ -96,6 +96,14 @@ All spacing is a multiple of 4px: `--space-xs` (4px), `--space-sm` (8px), `--spa
   180ms opacity/scale feedback. No springs. Reduced motion removes all of it.
 - **Contact**: `LANDING_CONTACT_EMAIL` stays `null` (placeholder shown) until the owner
   confirms an address.
+- **Public scope before launch**: only `/` is open. Catalog, recipe detail, install, privacy
+  and support render the pre-launch card (with a link back to `/`) and are not imported by
+  `App.tsx`, so their code is not in the bundle. The footer lists privacy and support as
+  "준비 중 / coming soon" text, not links. `npm run build` runs
+  `scripts/check-public-bundle.mjs`, which fails on legacy contact details, the unconfirmed
+  store link, the Render API host or API paths (`scripts/public-bundle-forbidden.json`).
+  The introduction reads language through `src/lib/languageStorage.ts` only, never the API
+  client.
 
 ## 6. Motion & Interaction
 

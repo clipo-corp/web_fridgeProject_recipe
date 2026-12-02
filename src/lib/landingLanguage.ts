@@ -1,4 +1,4 @@
-import type { UiLanguage } from "./languagePreference";
+import type { UiLanguage } from "./languageStorage";
 
 /**
  * Picks the introduction page language.

@@ -191,6 +191,12 @@ const screenCopy: Record<Lang, ScreenCopy> = {
   },
 };
 
+/**
+ * Store link for the install button. Hidden while null: the earlier `https://keepcook.app`
+ * target was never confirmed as ours. Set it only to a confirmed App Store / Play Store URL.
+ */
+const confirmedStoreUrl: string | null = null;
+
 export function InstallPage(): JSX.Element {
   const { lang } = useI18n();
   const copy = installCopy[lang];
@@ -213,10 +219,12 @@ export function InstallPage(): JSX.Element {
               {copy.bodyLines[1]}
             </p>
             <div className="install-clean-actions">
-              <a className="btn btn--primary" href="https://keepcook.app" target="_blank" rel="noreferrer">
-                <Download size={18} aria-hidden="true" />
-                {copy.primary}
-              </a>
+              {confirmedStoreUrl ? (
+                <a className="btn btn--primary" href={confirmedStoreUrl} target="_blank" rel="noreferrer">
+                  <Download size={18} aria-hidden="true" />
+                  {copy.primary}
+                </a>
+              ) : null}
               <a className="btn btn--ghost" href="/recipe-catalog">
                 <Monitor size={18} aria-hidden="true" />
                 {copy.secondary}

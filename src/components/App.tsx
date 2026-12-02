@@ -1,93 +1,23 @@
-import { useEffect, useState } from "react";
-import { I18nProvider, useI18n } from "../lib/i18n";
-import { loadCatalogFilterOptions } from "../lib/recipeApi";
-import type { CatalogFilterOptions } from "../lib/recipeCatalogMock";
-import { DesignImprovementProvider } from "../lib/designImprovementSteps";
-import { appRouteForPath, type AppRoute } from "../lib/routes";
+import { appRouteForPath } from "../lib/routes";
 import { ThemeProvider } from "../lib/theme";
-import { InstallPage } from "./InstallPage";
 import { LandingPage } from "./landing/LandingPage";
-import { PrivacyPolicyPage } from "./PrivacyPolicyPage";
-import { RecipeCatalogPage } from "./RecipeCatalogPage";
-import { RecipeDetailPage } from "./RecipeDetailPage";
-import { SiteHeader } from "./SiteHeader";
-import { SupportPage } from "./SupportPage";
+import { PrelaunchPage } from "./PrelaunchPage";
 
-const emptyCatalogFilterOptions: CatalogFilterOptions = {
-  region: { countries: [], cities: [], districts: [] },
-  writtenLang: [],
-  recipeType: [],
-  cookingMethod: [],
-  technique: [],
-  dietaryGoal: [],
-  dietaryRestriction: [],
-  primaryIngredient: [],
-  category: [],
-  occasion: [],
-  difficulty: [],
-  cookingTime: [],
-  cuisineRegion: [],
-  servings: [],
-  requiredTool: [],
-};
-
+/**
+ * Public site: only the company and product introduction is open.
+ *
+ * The recipe catalog, recipe detail, install, privacy and support pages stay behind the
+ * pre-launch card and are deliberately not imported here, so none of their code ships in the
+ * public bundle:
+ * - privacy/support still carry legacy company and personal contact details that the owner
+ *   has to confirm first;
+ * - catalog/detail/install call the Render API from the visitor's browser;
+ * - install links to an unconfirmed store address.
+ * `scripts/check-public-bundle.mjs` fails the build if any of that comes back.
+ * The routes stay recognised in `routes.ts` so reopening a page is a one-line change here.
+ */
 export function App(): JSX.Element {
   const route = appRouteForPath(window.location.pathname);
 
-  return (
-    <ThemeProvider>
-      {route.kind === "home" ? (
-        <LandingPage />
-      ) : route.kind === "privacy" ? (
-        <PrivacyPolicyPage />
-      ) : route.kind === "support" ? (
-        <SupportPage />
-      ) : (
-        <DesignImprovementProvider>
-          <I18nProvider>
-            <RecipeApp route={route} />
-          </I18nProvider>
-        </DesignImprovementProvider>
-      )}
-    </ThemeProvider>
-  );
-}
-
-type RecipeAppRoute = Exclude<
-  AppRoute,
-  { readonly kind: "home" } | { readonly kind: "privacy" } | { readonly kind: "support" }
->;
-
-function RecipeApp({ route }: { readonly route: RecipeAppRoute }): JSX.Element {
-  const { displayLang } = useI18n();
-  const [filterOptions, setFilterOptions] =
-    useState<CatalogFilterOptions>(emptyCatalogFilterOptions);
-
-  useEffect(() => {
-    // Only the catalog needs filter options; the install page should not call the API.
-    if (route.kind !== "catalog") {
-      return;
-    }
-
-    let cancelled = false;
-
-    void loadCatalogFilterOptions(displayLang).then((nextFilterOptions) => {
-      if (!cancelled) {
-        setFilterOptions(nextFilterOptions);
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [displayLang, route.kind]);
-
-  return (
-    <>
-      <SiteHeader />
-      {route.kind === "install" ? <InstallPage /> : null}
-      {route.kind === "catalog" ? <RecipeCatalogPage filterOptions={filterOptions} /> : null}
-      {route.kind === "recipe-detail" ? <RecipeDetailPage recipeId={route.recipeId} /> : null}
-    </>
-  );
+  return <ThemeProvider>{route.kind === "home" ? <LandingPage /> : <PrelaunchPage />}</ThemeProvider>;
 }

@@ -11,7 +11,7 @@ import {
   uiLanguageToDisplayLanguage,
   writeDisplayLanguage,
   type UiLanguage,
-} from "../../lib/languagePreference";
+} from "../../lib/languageStorage";
 import { useTheme } from "../../lib/theme";
 import { LANDING_CONTACT_EMAIL, landingCopy, type LandingCopy } from "./landingCopy";
 
@@ -125,13 +125,13 @@ export function LandingPage(): JSX.Element {
               <strong>Keep Cook</strong> · Palmeir Lab
             </span>
           </div>
-          <nav className="lp-footer__links" aria-label={lang === "ko" ? "다른 페이지" : "More pages"}>
-            {copy.footer.links.map((link) => (
-              <a key={link.href} href={link.href}>
-                {link.label}
-              </a>
+          <ul className="lp-footer__links" aria-label={lang === "ko" ? "준비 중인 페이지" : "Pages coming soon"}>
+            {copy.footer.pending.map((label) => (
+              <li key={label}>
+                {label} <span className="lp-footer__tag">{copy.footer.pendingTag}</span>
+              </li>
             ))}
-          </nav>
+          </ul>
           <p className="lp-footer__note">
             {copy.footer.note} © 2026 Palmeir Lab
           </p>
@@ -186,7 +186,7 @@ function Hero({ copy }: { readonly copy: LandingCopy }): JSX.Element {
             <a className="lp-button" href="#features">
               {hero.primary}
             </a>
-            <a className="lp-link" href="/recipe-catalog">
+            <a className="lp-link" href="#screens">
               {hero.secondary} <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -466,9 +466,6 @@ function Contact({ copy }: { readonly copy: LandingCopy }): JSX.Element {
               <dd>keep-cook.com</dd>
             </div>
           </dl>
-          <a className="lp-button lp-button--secondary" href="/support">
-            {contact.support}
-          </a>
         </div>
       </div>
     </section>

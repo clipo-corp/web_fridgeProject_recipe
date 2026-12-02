@@ -38,7 +38,7 @@ describe("landing copy", () => {
       ko.languages.items.map((item) => item.lang),
     );
     expect(en.status.steps.map((step) => step.state)).toEqual(ko.status.steps.map((step) => step.state));
-    expect(en.footer.links.map((link) => link.href)).toEqual(ko.footer.links.map((link) => link.href));
+    expect(en.footer.pending).toHaveLength(ko.footer.pending.length);
   });
 
   it("lists exactly the seven supported languages", () => {
@@ -53,14 +53,18 @@ describe("landing copy", () => {
     ]);
   });
 
-  it("keeps the existing recipe, install, support and privacy pages linked", () => {
+  it("does not link to pages that are closed until launch", () => {
+    // Catalog, install, privacy and support stay behind the pre-launch card for now.
+    const text = allStrings(landingCopy).join("\n");
+    expect(text).not.toMatch(/\/(recipe-catalog|install|app-download|privacy|support|help)\b/);
     for (const copy of Object.values(landingCopy)) {
-      expect(copy.footer.links.map((link) => link.href)).toEqual([
-        "/recipe-catalog",
-        "/install",
-        "/support",
-        "/privacy",
-      ]);
+      expect(copy.footer.pending.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("uses no YouTube creator frame among the app screens", () => {
+    for (const copy of Object.values(landingCopy)) {
+      expect(copy.screens.items.map((item) => item.src)).not.toContain("/landing/scene-ko.webp");
     }
   });
 

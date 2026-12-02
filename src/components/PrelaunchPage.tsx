@@ -24,6 +24,9 @@ export function PrelaunchPage(): JSX.Element {
           <br />
           현재 웹 기능은 공개하지 않고 있으며, 곧 새로운 모습으로 찾아뵙겠습니다.
         </p>
+        <a className="prelaunch-home-link" href="/">
+          Keep Cook 소개 보기 · About Keep Cook <span aria-hidden="true">→</span>
+        </a>
         <footer className="prelaunch-footer">Palmeir Lab | Keep Cook Service</footer>
       </section>
     </main>

@@ -1,4 +1,4 @@
-import type { UiLanguage } from "../../lib/languagePreference";
+import type { UiLanguage } from "../../lib/languageStorage";
 
 /**
  * Company and product introduction copy.
@@ -24,6 +24,7 @@ export type LandingCopy = {
     readonly titleLines: readonly string[];
     readonly body: string;
     readonly primary: string;
+    /** In-page link to the app screens (recipe pages stay closed until launch). */
     readonly secondary: string;
     readonly fridgeTitle: string;
     readonly fridgeItems: readonly { readonly emoji: string; readonly name: string }[];
@@ -101,10 +102,14 @@ export type LandingCopy = {
     readonly emailLabel: string;
     readonly emailPending: string;
     readonly websiteLabel: string;
-    readonly support: string;
   };
   readonly footer: {
-    readonly links: readonly { readonly href: string; readonly label: string }[];
+    /**
+     * Pages that exist but are not public yet. Shown as plain text with a "being prepared"
+     * tag, never as links, until their content is confirmed.
+     */
+    readonly pending: readonly string[];
+    readonly pendingTag: string;
     readonly note: string;
   };
 };
@@ -142,7 +147,7 @@ const ko: LandingCopy = {
     body:
       "Keep Cook 은 냉장고에 있는 재료로 무엇을 만들지 알려 주는 7개 언어 요리 앱입니다. 알레르기·식단에 맞지 않는 레시피는 거르고, AI 요리 도우미가 단계마다 함께합니다.",
     primary: "제품 살펴보기",
-    secondary: "레시피 둘러보기",
+    secondary: "앱 화면 보기",
     fridgeTitle: "내 냉장고",
     fridgeItems: [
       { emoji: "🍗", name: "닭가슴살" },
@@ -250,10 +255,10 @@ const ko: LandingCopy = {
         caption: "단계를 크게 보여 주고 말로 묻습니다",
       },
       {
-        src: "/landing/scene-ko.webp",
-        alt: "요리 모드에서 유튜브 영상의 해당 단계 장면을 재생하는 화면과 이 장면 다시 버튼",
-        title: "유튜브 단계 장면",
-        caption: "단계마다 해당 장면만 재생합니다",
+        src: "/landing/steps-ko.webp",
+        alt: "요리 모드 6/8 단계 화면. 진행 막대, 단계 문장, 그 단계의 재료 마늘·말린 붉은 고추",
+        title: "단계별 진행",
+        caption: "지금 몇 번째 단계인지와 그 단계의 재료를 함께 봅니다",
       },
     ],
   },
@@ -326,21 +331,16 @@ const ko: LandingCopy = {
   contact: {
     eyebrow: "연락",
     title: "Palmeir Lab 에 문의하기",
-    body: "제품·제휴 문의는 아래로 연락해 주세요.",
+    body: "제품·제휴 문의 주소는 곧 이곳에 안내합니다.",
     companyLabel: "회사",
     company: "Palmeir Lab",
     emailLabel: "이메일",
     emailPending: "문의 주소 준비 중",
     websiteLabel: "웹사이트",
-    support: "고객 지원 페이지",
   },
   footer: {
-    links: [
-      { href: "/recipe-catalog", label: "레시피 둘러보기" },
-      { href: "/install", label: "앱 설치" },
-      { href: "/support", label: "고객 지원" },
-      { href: "/privacy", label: "개인정보 처리방침" },
-    ],
+    pending: ["개인정보 처리방침", "고객 지원"],
+    pendingTag: "준비 중",
     note: "Keep Cook 은 Palmeir Lab 이 만드는 요리 앱입니다.",
   },
 };
@@ -371,7 +371,7 @@ const en: LandingCopy = {
     body:
       "Keep Cook is a cooking app in 7 languages that turns the ingredients you already have into recipes — filtering for allergies and diets — with an AI cooking companion that guides you step by step.",
     primary: "See the product",
-    secondary: "Browse recipes",
+    secondary: "See the app screens",
     fridgeTitle: "My fridge",
     fridgeItems: [
       { emoji: "🍗", name: "Chicken breast" },
@@ -479,10 +479,10 @@ const en: LandingCopy = {
         caption: "Large steps, and you can ask by voice",
       },
       {
-        src: "/landing/scene-ko.webp",
-        alt: "Cooking mode (Korean) playing the matching scene of a YouTube video for the current step, with a replay-this-scene button",
-        title: "YouTube step scenes",
-        caption: "Each step plays only its scene",
+        src: "/landing/steps-ko.webp",
+        alt: "Cooking mode (Korean), step 6 of 8: a progress bar, the step sentence and that step's ingredients, garlic and dried red chili",
+        title: "Step by step",
+        caption: "See which step you're on and what it needs",
       },
     ],
   },
@@ -555,21 +555,16 @@ const en: LandingCopy = {
   contact: {
     eyebrow: "Contact",
     title: "Contact Palmeir Lab",
-    body: "For product or partnership questions, reach us here.",
+    body: "A contact address for product and partnership questions will be listed here shortly.",
     companyLabel: "Company",
     company: "Palmeir Lab",
     emailLabel: "Email",
     emailPending: "Contact address coming soon",
     websiteLabel: "Website",
-    support: "Support page",
   },
   footer: {
-    links: [
-      { href: "/recipe-catalog", label: "Browse recipes" },
-      { href: "/install", label: "Get the app" },
-      { href: "/support", label: "Support" },
-      { href: "/privacy", label: "Privacy policy" },
-    ],
+    pending: ["Privacy policy", "Support"],
+    pendingTag: "coming soon",
     note: "Keep Cook is a cooking app made by Palmeir Lab.",
   },
 };
