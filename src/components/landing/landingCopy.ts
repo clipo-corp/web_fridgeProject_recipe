@@ -1,5 +1,5 @@
 import type { UiLanguage } from "../../lib/languageStorage";
-import { company, toConfirmMark } from "../../lib/companyInfo";
+import { company } from "../../lib/companyInfo";
 import { siteMeta } from "../../lib/siteMeta";
 
 /**
@@ -114,12 +114,15 @@ export type LandingCopy = {
       readonly invalidEmail: string;
       readonly needConsent: string;
       readonly honeypotLabel: string;
+      /** Shown instead of the form while the sign-up is off (release A). */
+      readonly fallbackBefore: string;
+      readonly fallbackAfter: string;
     };
   };
   readonly about: {
     readonly eyebrow: string;
     readonly title: string;
-    /** Draft founder lines; the owner edits them. */
+    /** Confirmed lines only (the draft founder line waits for the owner, see CONFIRM-1203). */
     readonly body: readonly string[];
     readonly githubLabel: string;
   };
@@ -132,7 +135,6 @@ export type LandingCopy = {
     readonly addressLabel: string;
     readonly address: string;
     readonly emailLabel: string;
-    readonly toConfirm: string;
   };
   readonly footer: {
     readonly legalLinks: readonly { readonly href: string; readonly label: string }[];
@@ -353,8 +355,9 @@ const ko: LandingCopy = {
         state: "now",
       },
       {
-        title: "App Store · Google Play 정식 출시",
-        detail: `출시 시기: ${company.launchTiming ?? toConfirmMark.ko}`,
+        title: "App Store · Google Play 출시 예정",
+        // The launch timing line appears only once companyInfo.launchTiming has a value.
+        detail: company.launchTiming === null ? "" : `출시 시기: ${company.launchTiming}`,
         state: "todo",
       },
     ],
@@ -374,15 +377,14 @@ const ko: LandingCopy = {
       invalidEmail: "이메일 주소를 확인해 주세요.",
       needConsent: "이메일 수집·이용 동의가 필요합니다.",
       honeypotLabel: "이 칸은 비워 두세요",
+      fallbackBefore: "출시 소식은 ",
+      fallbackAfter: " 으로 문의해 주세요.",
     },
   },
   about: {
     eyebrow: "회사",
     title: "팔미에랩 (Palmier Lab)",
-    body: [
-      "Keep Cook 은 팔미에랩이 만듭니다.",
-      "대표 유현우가 1인 창업자로 제품 기획부터 앱·서버 개발까지 직접 맡고 있습니다.",
-    ],
+    body: ["Keep Cook 은 서울의 팔미에랩이 만듭니다."],
     githubLabel: "GitHub",
   },
   company: {
@@ -392,9 +394,11 @@ const ko: LandingCopy = {
     representative: company.representativeKo,
     businessNumberLabel: "사업자등록번호",
     addressLabel: "주소",
-    address: `${company.addressKo.district} ${company.addressKo.detail ?? toConfirmMark.ko}`,
+    address:
+      company.addressKo.detail === null
+        ? company.addressKo.district
+        : `${company.addressKo.district} ${company.addressKo.detail}`,
     emailLabel: "이메일",
-    toConfirm: toConfirmMark.ko,
   },
   footer: {
     legalLinks: [
@@ -609,8 +613,8 @@ const en: LandingCopy = {
         state: "now",
       },
       {
-        title: "Launch on the App Store and Google Play",
-        detail: `Launch timing: ${company.launchTiming ?? toConfirmMark.en}`,
+        title: "Coming to the App Store and Google Play",
+        detail: company.launchTiming === null ? "" : `Launch timing: ${company.launchTiming}`,
         state: "todo",
       },
     ],
@@ -630,32 +634,34 @@ const en: LandingCopy = {
       invalidEmail: "Please check your email address.",
       needConsent: "Please agree to the collection and use of your email address.",
       honeypotLabel: "Leave this field empty",
+      fallbackBefore: "For launch news, email ",
+      fallbackAfter: ".",
     },
   },
   about: {
     eyebrow: "Company",
     title: "Palmier Lab (팔미에랩)",
-    body: [
-      "Keep Cook is made by Palmier Lab, a company based in Seoul.",
-      "It is a one-person company: the founder runs Keep Cook end to end, from product planning to the app and server.",
-    ],
+    body: ["Keep Cook is made by Palmier Lab, a company based in Seoul."],
     githubLabel: "GitHub",
   },
   company: {
     name: "Palmier Lab (팔미에랩)",
     nameLabel: "Company",
     representativeLabel: "Representative",
-    representative: company.representativeEn ?? `${company.representativeKo} ${toConfirmMark.en}`,
+    // Korean as written until an English spelling is given; never a guessed romanization.
+    representative: company.representativeEn ?? company.representativeKo,
     businessNumberLabel: "Business registration no.",
     addressLabel: "Address",
-    address: `${company.addressEn.detail ?? toConfirmMark.en}, ${company.addressEn.district}`,
+    address:
+      company.addressEn.detail === null
+        ? company.addressEn.district
+        : `${company.addressEn.detail}, ${company.addressEn.district}`,
     emailLabel: "Email",
-    toConfirm: toConfirmMark.en,
   },
   footer: {
     legalLinks: [
-      { href: "/privacy?lang=en", label: "Privacy Policy" },
-      { href: "/terms?lang=en", label: "Terms of Service" },
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms of Service" },
     ],
     draftTag: "Draft, not yet in effect",
     note: "Keep Cook is a cooking app made by Palmier Lab.",

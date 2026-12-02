@@ -1,6 +1,5 @@
 import { useMemo } from "react";
-import { siteUrl } from "../../lib/siteMeta";
-import { SiteFooter, SiteTopBar, useSitePage } from "../site/SiteChrome";
+import { langHref, SiteFooter, SiteTopBar, useSitePage } from "../site/SiteChrome";
 import { legalChrome, legalSource, type LegalDocument } from "./legalContent";
 import { LegalBlocks, parseLegalMarkdown, renderInline } from "./legalMarkdown";
 
@@ -12,7 +11,7 @@ export function LegalPage({ document: doc }: { readonly document: LegalDocument 
     return {
       title: `${title} · Keep Cook`,
       description: `${title} — Keep Cook (${legalChrome[language].draftTitle})`,
-      canonical: `${siteUrl}/${doc}${language === "ko" ? "?lang=ko" : ""}`,
+      path: `/${doc}`,
     };
   });
   const blocks = useMemo(() => parseLegalMarkdown(legalSource[doc][lang]), [doc, lang]);
@@ -26,10 +25,10 @@ export function LegalPage({ document: doc }: { readonly document: LegalDocument 
       <SiteTopBar lang={lang} onSwitchLanguage={switchLanguage} />
       <main id="lp-main" className="lp-legal lp-wrap">
         <p className="lp-legal__nav">
-          <a className="lp-link" href={`/?lang=${lang}`}>
+          <a className="lp-link" href={langHref("/", lang)}>
             ← {chrome.back}
           </a>
-          <a className="lp-link" href={`/${other}?lang=${lang}`}>
+          <a className="lp-link" href={langHref(`/${other}`, lang)}>
             {chrome.other[other]} →
           </a>
         </p>

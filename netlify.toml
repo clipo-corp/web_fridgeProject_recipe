@@ -2,37 +2,9 @@
   command = "npm run build"
   publish = "dist"
 
-# Search indexing is allowed for the public pages (introduction, privacy, terms).
-# Pages still behind the pre-launch card stay out of search results.
-[[headers]]
-  for = "/recipe-catalog"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/recipe-catalog/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/install"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/app-download"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/support"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/help"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
+# Search indexing is allowed for the public pages. Pages behind the pre-launch card get
+# X-Robots-Tag: noindex from dist/_headers, which the build writes from
+# src/lib/releaseFlags.ts (src/lib/sitePublishing.ts), so the list follows each release.
 
 [[redirects]]
   from = "/*"

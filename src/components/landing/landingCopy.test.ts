@@ -64,8 +64,9 @@ describe("landing copy", () => {
   });
 
   it("links the privacy policy and terms in both languages", () => {
+    // Canonical forms: English without a lang parameter.
     expect(landingCopy.ko.footer.legalLinks.map((link) => link.href)).toEqual(["/privacy?lang=ko", "/terms?lang=ko"]);
-    expect(landingCopy.en.footer.legalLinks.map((link) => link.href)).toEqual(["/privacy?lang=en", "/terms?lang=en"]);
+    expect(landingCopy.en.footer.legalLinks.map((link) => link.href)).toEqual(["/privacy", "/terms"]);
   });
 
   it("spells the company Palmier Lab (팔미에랩) and names the representative", () => {
@@ -80,9 +81,21 @@ describe("landing copy", () => {
     const text = allStrings(landingCopy).join("\n");
     expect(text).not.toMatch(/apps\.apple\.com|play\.google\.com/);
     expect(landingCopy.ko.hero.storeBadges).toEqual(["App Store 출시 예정", "Google Play 출시 예정"]);
-    // Launch timing is not decided: it stays a visible blank.
-    expect(landingCopy.ko.status.steps.at(-1)?.detail).toContain("［확정 필요］");
-    expect(landingCopy.en.status.steps.at(-1)?.detail).toContain("［TO CONFIRM］");
+    // Launch timing is not decided: the step says "coming" and shows no timing line at all.
+    expect(landingCopy.ko.status.steps.at(-1)?.title).toBe("App Store · Google Play 출시 예정");
+    expect(landingCopy.ko.status.steps.at(-1)?.detail).toBe("");
+    expect(landingCopy.en.status.steps.at(-1)?.detail).toBe("");
+  });
+
+  it("never shows an unfilled blank (release A shows confirmed facts only)", () => {
+    const text = allStrings(landingCopy).join("\n");
+    expect(text).not.toMatch(/［|TO CONFIRM|확정 필요/);
+  });
+
+  it("shows the representative in Korean in both languages, never a guessed spelling", () => {
+    expect(landingCopy.en.company.representative).toBe("유현우");
+    expect(landingCopy.ko.company.address).toBe("서울특별시 송파구");
+    expect(landingCopy.en.company.address).toBe("Songpa-gu, Seoul, Republic of Korea");
   });
 
   it("asks for explicit consent in the launch-news form, in both languages", () => {

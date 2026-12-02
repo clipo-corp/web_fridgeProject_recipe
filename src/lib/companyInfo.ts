@@ -1,8 +1,8 @@
 /**
- * Company facts shown in the footer, the About section and the legal pages.
+ * Company facts shown in the footer and the About section.
  * Set by the owner on 2026-12-03 (via the coordinator): 팔미에랩 (Palmier Lab), representative
- * 유현우, Songpa-gu, Seoul, support@keep-cook.com. `null` means "not given yet": the pages
- * show a visible ［확정 필요］ / ［TO CONFIRM］ mark instead of inventing a value.
+ * 유현우, Songpa-gu, Seoul, support@keep-cook.com. `null` means "not given yet": that fact is
+ * not shown at all (no placeholder, no guess) and appears by itself once a value is set.
  * The representative's name is public business information; personal phone numbers and
  * personal e-mail addresses must never be added here (the bundle guard fails the build).
  */
@@ -20,5 +20,3 @@ export const company = {
   /** Planned public launch on the App Store and Google Play: not given yet. */
   launchTiming: null as string | null,
 } as const;
-
-export const toConfirmMark = { ko: "［확정 필요］", en: "［TO CONFIRM］" } as const;

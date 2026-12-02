@@ -662,9 +662,11 @@ html[data-page="landing"] {
 
 .lp-screens {
   display: grid;
+  --lp-screen-count: 5;
   width: min(100% - 2 * var(--lp-gutter), var(--lp-max));
   margin-inline: auto;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* One column per real capture (4 now, 5 once the fridge shot arrives), each at most 260px. */
+  grid-template-columns: repeat(var(--lp-screen-count), minmax(0, 260px));
   gap: 20px;
 }
 
@@ -994,7 +996,7 @@ html[data-page="landing"] {
     width: 100%;
     padding-inline: var(--lp-gutter);
     scroll-padding-inline: var(--lp-gutter);
-    grid-template-columns: repeat(5, minmax(200px, 1fr));
+    grid-template-columns: repeat(var(--lp-screen-count), minmax(200px, 1fr));
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -1121,7 +1123,7 @@ html[data-page="landing"] {
   }
 
   .lp-screens {
-    grid-template-columns: repeat(5, 68%);
+    grid-template-columns: repeat(var(--lp-screen-count), 68%);
     gap: 14px;
   }
 
@@ -1529,7 +1531,20 @@ html[data-page="landing"] {
     white-space: normal;
   }
 
+  /* Phones: label above value, so long labels and the e-mail never break mid-word. */
   .lp-contact__list div {
-    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
+}
+
+/* Release A: one line instead of the launch-news form. */
+.lp-status__contact {
+  padding: 20px 24px;
+  border: 1px solid var(--lp-hairline);
+  border-radius: var(--lp-radius-card);
+  background: var(--lp-surface);
+  color: var(--lp-label-2);
+  font-size: 16px;
+  font-weight: 600;
 }

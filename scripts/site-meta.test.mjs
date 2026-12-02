@@ -75,37 +75,41 @@ describe("static link-preview tags in the build", () => {
     }
   });
 
-  it("allows crawling and points to the sitemap", () => {
+  it("allows crawling and points to the sitemap of public pages only", () => {
     const robots = read("robots.txt").replace(/^#.*$/gm, "").trim();
     expect(robots).toBe("User-agent: *\nAllow: /\n\nSitemap: https://keep-cook.com/sitemap.xml");
     const sitemap = read("sitemap.xml");
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    expect(locs).toEqual([
-      "https://keep-cook.com/",
-      "https://keep-cook.com/?lang=ko",
-      "https://keep-cook.com/privacy",
-      "https://keep-cook.com/terms",
-    ]);
-    expect(sitemap).not.toMatch(/recipe-catalog|install|support/);
+    // Release A: the introduction only (policy pages join in release B).
+    expect(locs).toEqual(["https://keep-cook.com/", "https://keep-cook.com/?lang=ko"]);
+    expect(sitemap).not.toMatch(/recipe-catalog|install|support|privacy|terms/);
   });
 
-  it("sends noindex only for pages still behind the pre-launch card", () => {
-    const toml = readFileSync(join(root, "netlify.toml"), "utf8");
-    const headerPaths = [...toml.matchAll(/for = "([^"]+)"\s*\n\s*\[headers\.values\]\s*\n\s*X-Robots-Tag = "noindex, nofollow"/g)].map(
-      (match) => match[1],
+  it("sends noindex for every page behind the pre-launch card, from the built _headers", () => {
+    const headers = read("_headers");
+    const paths = [...headers.matchAll(/^(\/\S*)\n {2}X-Robots-Tag: noindex, nofollow$/gm)].map((match) => match[1]);
+    expect(paths.sort()).toEqual(
+      [
+        "/app-download",
+        "/help",
+        "/install",
+        "/privacy",
+        "/privacy-policy",
+        "/recipe-catalog",
+        "/recipe-catalog/*",
+        "/support",
+        "/terms",
+        "/terms-of-service",
+      ].sort(),
     );
-    expect(headerPaths.sort()).toEqual(
-      ["/app-download", "/help", "/install", "/recipe-catalog", "/recipe-catalog/*", "/support"].sort(),
-    );
-    expect(toml).not.toMatch(/for = "\/\*"[\s\S]*?X-Robots-Tag/);
+    expect(headers).not.toMatch(/^\/\s*$|^\/\*\s*$/m);
+    // netlify.toml no longer sets X-Robots-Tag itself (comments may mention it).
+    expect(readFileSync(join(root, "netlify.toml"), "utf8")).not.toMatch(/^\s*X-Robots-Tag\s*=/m);
   });
 
-  it("ships the hidden Netlify Forms copy of the launch-news form", () => {
+  it("ships no Netlify form while the sign-up is off", () => {
     for (const html of [read("index.html"), read("index.ko.html")]) {
-      const form = /<form name="launch-waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden>([\s\S]*?)<\/form>/.exec(html);
-      expect(form).not.toBeNull();
-      const names = [...(form?.[1] ?? "").matchAll(/name="([^"]+)"/g)].map((match) => match[1]).sort();
-      expect(names).toEqual(["bot-field", "consent", "consent-version", "email", "lang"]);
+      expect(html).not.toMatch(/launch-waitlist|data-netlify|netlify-honeypot|waitlist-form:/);
     }
   });
 });

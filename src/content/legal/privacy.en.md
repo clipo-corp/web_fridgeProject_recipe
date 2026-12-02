@@ -79,6 +79,8 @@ The Company ［TO CONFIRM: does not collect / processes with guardian consent］
 
 ## 6. Processors
 
+The Company entrusts the following processing to provide the Service.
+
 | Processor | Task |
 |---|---|
 | Render Services, Inc. | Server, database and session cache |
@@ -145,7 +147,7 @@ The website (keep-cook.com) uses no cookies or behavioural analytics. Language a
 
 ## 14. Payments
 
-Payments are processed by the Apple App Store and Google Play. We never receive card numbers or other payment-method details.
+Payments are processed by the Apple App Store and Google Play. We never receive card numbers or other payment-method details, and process only what we need to verify purchases.
 
 ## 15. AI features
 

@@ -1,8 +1,8 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { AppLogo } from "../AppLogo";
-import { company, toConfirmMark } from "../../lib/companyInfo";
-import { initialLandingLanguage, searchWithLandingLanguage } from "../../lib/landingLanguage";
+import { company } from "../../lib/companyInfo";
+import { initialLandingLanguage, landingLanguageFromQuery, searchWithLandingLanguage } from "../../lib/landingLanguage";
 import {
   displayLanguageToUiLanguage,
   readStoredDisplayLanguage,
@@ -10,12 +10,18 @@ import {
   writeDisplayLanguage,
   type UiLanguage,
 } from "../../lib/languageStorage";
+import { siteUrl } from "../../lib/siteMeta";
 import { useTheme } from "../../lib/theme";
 import { landingCopy } from "../landing/landingCopy";
 
 function readInitialLanguage(): UiLanguage {
   if (typeof window === "undefined") {
     return "en";
+  }
+  const fromLink = landingLanguageFromQuery(window.location.search);
+  if (fromLink !== null) {
+    // A shared ?lang= link is an explicit choice: remember it so plain internal links keep it.
+    writeDisplayLanguage(uiLanguageToDisplayLanguage(fromLink), "manual");
   }
   const stored = readStoredDisplayLanguage();
   return initialLandingLanguage(
@@ -25,17 +31,52 @@ function readInitialLanguage(): UiLanguage {
   );
 }
 
+/** Canonical form of an internal link: English has no lang parameter, Korean has ?lang=ko. */
+export function langHref(path: string, lang: UiLanguage, hash = ""): string {
+  return `${path}${lang === "ko" ? "?lang=ko" : ""}${hash}`;
+}
+
+/** Absolute canonical URL of `path` in `lang`. */
+export function canonicalUrl(path: string, lang: UiLanguage): string {
+  return `${siteUrl}${langHref(path, lang)}`;
+}
+
 type PageHead = {
   readonly title: string;
   readonly description: string;
-  /** Absolute canonical URL for this page and language. */
-  readonly canonical: string;
+  /** Path of this page, e.g. "/" or "/privacy". */
+  readonly path: string;
 };
+
+function upsertLink(selector: string, create: () => HTMLLinkElement): HTMLLinkElement {
+  const existing = document.head.querySelector<HTMLLinkElement>(selector);
+  if (existing !== null) {
+    return existing;
+  }
+  const link = create();
+  document.head.appendChild(link);
+  return link;
+}
+
+/** Points canonical and the en/ko/x-default alternates at this page's own URLs. */
+export function applyPageLinks(path: string, lang: UiLanguage): void {
+  upsertLink('link[rel="canonical"]', () => Object.assign(document.createElement("link"), { rel: "canonical" })).href =
+    canonicalUrl(path, lang);
+  for (const [hreflang, target] of [
+    ["en", canonicalUrl(path, "en")],
+    ["ko", canonicalUrl(path, "ko")],
+    ["x-default", canonicalUrl(path, "en")],
+  ] as const) {
+    upsertLink(`link[rel="alternate"][hreflang="${hreflang}"]`, () =>
+      Object.assign(document.createElement("link"), { rel: "alternate", hreflang }),
+    ).href = target;
+  }
+}
 
 /**
  * Language state shared by the introduction and the legal pages: `?lang=` link → stored choice
  * → browser. Switching remembers the choice and keeps the URL shareable. Also keeps
- * `<html lang>`, the title, the description and the canonical link in step with the page.
+ * `<html lang>`, the title, the description, canonical and hreflang in step with the page.
  */
 export function useSitePage(head: (lang: UiLanguage) => PageHead): {
   readonly lang: UiLanguage;
@@ -50,14 +91,8 @@ export function useSitePage(head: (lang: UiLanguage) => PageHead): {
     root.setAttribute("data-page", "landing");
     document.title = current.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", current.description);
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical === null) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = current.canonical;
-  }, [lang, current.title, current.description, current.canonical]);
+    applyPageLinks(current.path, lang);
+  }, [lang, current.title, current.description, current.path]);
 
   useEffect(
     () => () => {
@@ -70,16 +105,15 @@ export function useSitePage(head: (lang: UiLanguage) => PageHead): {
     const next: UiLanguage = lang === "ko" ? "en" : "ko";
     setLang(next);
     writeDisplayLanguage(uiLanguageToDisplayLanguage(next), "manual");
-    const search = searchWithLandingLanguage(window.location.search, next);
-    window.history.replaceState(null, "", `${window.location.pathname}${search}${window.location.hash}`);
+    const params = new URLSearchParams(searchWithLandingLanguage(window.location.search, next));
+    if (next === "en") {
+      params.delete("lang");
+    }
+    const search = params.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash}`);
   };
 
   return { lang, switchLanguage };
-}
-
-/** A visible "to be confirmed" blank. Never replaced by a guess. */
-export function Tbc({ lang, children }: { readonly lang: UiLanguage; readonly children?: ReactNode }): JSX.Element {
-  return <span className="lp-tbc">{children ?? toConfirmMark[lang]}</span>;
 }
 
 export function SiteTopBar({
@@ -102,7 +136,7 @@ export function SiteTopBar({
       </a>
       <header className="lp-header">
         <div className="lp-header__inner lp-wrap">
-          <a className="lp-brand" href={`/?lang=${lang}`} aria-label={`Keep Cook by ${company.nameEn}`}>
+          <a className="lp-brand" href={langHref("/", lang)} aria-label={`Keep Cook by ${company.nameEn}`}>
             <AppLogo className="lp-brand__logo" size={32} />
             <span className="lp-brand__text">
               <strong>Keep Cook</strong>
@@ -139,58 +173,46 @@ export function SiteTopBar({
   );
 }
 
-/** Company details as a definition list (About section and legal pages). */
-export function CompanyDetails({ lang, className }: { readonly lang: UiLanguage; readonly className?: string }): JSX.Element {
+type CompanyRow = { readonly label: string; readonly value: string; readonly email?: boolean };
+
+/**
+ * Company facts that have a value. A fact without one (business registration number, street
+ * address, English spelling of the representative's name) is simply not shown; it appears by
+ * itself once `src/lib/companyInfo.ts` gets the value.
+ */
+export function companyRows(lang: UiLanguage): readonly CompanyRow[] {
   const c = landingCopy[lang].company;
-  return (
-    <dl className={className ?? "lp-company"}>
-      <div>
-        <dt>{c.nameLabel}</dt>
-        <dd>{c.name}</dd>
-      </div>
-      <div>
-        <dt>{c.representativeLabel}</dt>
-        <dd>
-          <TbcText lang={lang} text={c.representative} />
-        </dd>
-      </div>
-      <div>
-        <dt>{c.businessNumberLabel}</dt>
-        <dd>{company.businessRegistrationNumber ?? <Tbc lang={lang} />}</dd>
-      </div>
-      <div>
-        <dt>{c.addressLabel}</dt>
-        <dd>
-          <TbcText lang={lang} text={c.address} />
-        </dd>
-      </div>
-      <div>
-        <dt>{c.emailLabel}</dt>
-        <dd>
-          <a className="lp-link" href={`mailto:${company.email}`}>
-            {company.email}
-          </a>
-        </dd>
-      </div>
-    </dl>
-  );
+  const rows: CompanyRow[] = [
+    { label: c.nameLabel, value: c.name },
+    { label: c.representativeLabel, value: c.representative },
+  ];
+  if (company.businessRegistrationNumber !== null) {
+    rows.push({ label: c.businessNumberLabel, value: company.businessRegistrationNumber });
+  }
+  rows.push({ label: c.addressLabel, value: c.address });
+  rows.push({ label: c.emailLabel, value: company.email, email: true });
+  return rows;
 }
 
-/** Renders text, turning any ［…］ blank inside it into a visible Tbc mark. */
-export function TbcText({ lang, text }: { readonly lang: UiLanguage; readonly text: string }): JSX.Element {
-  const parts = text.split(/(［[^］]*］)/);
+/** Company details as a definition list (About section). */
+export function CompanyDetails({ lang, className }: { readonly lang: UiLanguage; readonly className?: string }): JSX.Element {
   return (
-    <>
-      {parts.map((part, index) =>
-        /^［[^］]*］$/.test(part) ? (
-          <Tbc key={index} lang={lang}>
-            {part}
-          </Tbc>
-        ) : (
-          part
-        ),
-      )}
-    </>
+    <dl className={className ?? "lp-company"}>
+      {companyRows(lang).map((row) => (
+        <div key={row.label}>
+          <dt>{row.label}</dt>
+          <dd>
+            {row.email ? (
+              <a className="lp-link" href={`mailto:${row.value}`}>
+                {row.value}
+              </a>
+            ) : (
+              row.value
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -206,30 +228,24 @@ export function SiteFooter({ lang }: { readonly lang: UiLanguage }): JSX.Element
             <strong>Keep Cook</strong> · {c.name}
           </span>
         </div>
-        <ul className="lp-footer__links" aria-label={lang === "ko" ? "약관과 정책" : "Policies"}>
-          {copy.footer.legalLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href}>{link.label}</a> <span className="lp-footer__tag">{copy.footer.draftTag}</span>
-            </li>
-          ))}
-        </ul>
+        {__KC_LEGAL_PAGES__ ? (
+          <ul className="lp-footer__links" aria-label={lang === "ko" ? "약관과 정책" : "Policies"}>
+            {copy.footer.legalLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a> <span className="lp-footer__tag">{copy.footer.draftTag}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <span aria-hidden="true" />
+        )}
         <p className="lp-footer__company">
-          <span>
-            {c.nameLabel} {c.name}
-          </span>
-          <span>
-            {c.representativeLabel} <TbcText lang={lang} text={c.representative} />
-          </span>
-          <span>
-            {c.businessNumberLabel} {company.businessRegistrationNumber ?? <Tbc lang={lang} />}
-          </span>
-          <span>
-            {c.addressLabel} <TbcText lang={lang} text={c.address} />
-          </span>
-          <span>
-            {c.emailLabel}{" "}
-            <a href={`mailto:${company.email}`}>{company.email}</a>
-          </span>
+          {companyRows(lang).map((row) => (
+            <span key={row.label}>
+              {row.label}{" "}
+              {row.email ? <a href={`mailto:${row.value}`}>{row.value}</a> : row.value}
+            </span>
+          ))}
         </p>
         <p className="lp-footer__note">
           {copy.footer.note} © 2026 {company.nameEn}

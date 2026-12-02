@@ -121,6 +121,10 @@ describe("public bundle guard", () => {
         .join("\n");
       expect(js).toContain(allowedContact);
       expect(js).not.toMatch(/clipocor/i);
+      // Release A: no unfilled blank and none of the release-B code (policy drafts, sign-up).
+      expect(js).not.toMatch(/［|TO CONFIRM|확정 필요/);
+      // (Policy text and the sign-up form are compiled out; short copy labels may remain.)
+      expect(js).not.toMatch(/launch-waitlist|bot-field|민감정보|sensitive information/);
     },
     120_000,
   );

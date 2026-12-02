@@ -13,6 +13,11 @@ export function PrelaunchPage(): JSX.Element {
       document.head.appendChild(robots);
     }
     robots.content = "noindex, nofollow";
+    // The static HTML carries the homepage's canonical and hreflang links; this card is not
+    // the homepage, so drop them.
+    document.head
+      .querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang]')
+      .forEach((link) => link.remove());
   }, []);
 
   return (

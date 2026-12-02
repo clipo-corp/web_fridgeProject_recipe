@@ -5,8 +5,10 @@ import { LegalPage } from "./legal/LegalPage";
 import { PrelaunchPage } from "./PrelaunchPage";
 
 /**
- * Public site: the company and product introduction, and the privacy policy and terms
- * (pre-effective drafts, Korean and English).
+ * Public site: the company and product introduction. The privacy policy and terms pages
+ * (Korean and English drafts) open only in release B (`releaseFlags.legalPages`); until then
+ * /privacy and /terms show the pre-launch card, and the compile-time flag keeps the draft text
+ * out of the bundle.
  *
  * Catalog, recipe detail, install and support stay behind the pre-launch card (served with
  * noindex) and are deliberately not imported, so none of their code ships:
@@ -22,9 +24,9 @@ export function App(): JSX.Element {
     <ThemeProvider>
       {route.kind === "home" ? (
         <LandingPage />
-      ) : route.kind === "privacy" ? (
+      ) : __KC_LEGAL_PAGES__ && route.kind === "privacy" ? (
         <LegalPage document="privacy" />
-      ) : route.kind === "terms" ? (
+      ) : __KC_LEGAL_PAGES__ && route.kind === "terms" ? (
         <LegalPage document="terms" />
       ) : (
         <PrelaunchPage />

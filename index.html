@@ -16,6 +16,7 @@
       The visible form is rendered by React (src/components/landing/WaitlistForm.tsx) and posts
       the same fields. Keep the names in sync with src/lib/waitlistForm.ts.
     -->
+    <!--waitlist-form:start-->
     <form name="launch-waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="text" name="bot-field" />
       <input type="email" name="email" />
@@ -23,6 +24,7 @@
       <input type="hidden" name="consent-version" />
       <input type="hidden" name="lang" />
     </form>
+    <!--waitlist-form:end-->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

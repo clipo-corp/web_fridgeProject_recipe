@@ -1,6 +1,6 @@
+import type { CSSProperties } from "react";
 import { Check, Github } from "lucide-react";
 import { company } from "../../lib/companyInfo";
-import { siteMeta, siteUrl } from "../../lib/siteMeta";
 import { CompanyDetails, SiteFooter, SiteTopBar, useSitePage } from "../site/SiteChrome";
 import { landingCopy, type LandingCopy } from "./landingCopy";
 import { WaitlistForm } from "./WaitlistForm";
@@ -14,7 +14,7 @@ export function LandingPage(): JSX.Element {
   const { lang, switchLanguage } = useSitePage((language) => ({
     title: landingCopy[language].meta.title,
     description: landingCopy[language].meta.description,
-    canonical: language === "ko" ? siteMeta.ko.url : `${siteUrl}/`,
+    path: "/",
   }));
   const copy = landingCopy[lang];
 
@@ -206,6 +206,8 @@ function Features({ copy }: { readonly copy: LandingCopy }): JSX.Element {
 
 function Screens({ copy }: { readonly copy: LandingCopy }): JSX.Element {
   const screens = copy.screens;
+  // Only real captures; a slot without one (src: null) stays hidden until it arrives.
+  const shown = screens.items.filter((item) => item.src !== null);
   return (
     <section id="screens" className="lp-section" aria-labelledby="lp-screens-title">
       <div className="lp-wrap">
@@ -216,8 +218,13 @@ function Screens({ copy }: { readonly copy: LandingCopy }): JSX.Element {
           body={screens.body}
         />
       </div>
-      <ul className="lp-screens" tabIndex={0} aria-label={screens.title}>
-        {screens.items.map((item) => (
+      <ul
+        className="lp-screens"
+        tabIndex={0}
+        aria-label={screens.title}
+        style={{ "--lp-screen-count": shown.length } as CSSProperties}
+      >
+        {shown.map((item) => (
           <li key={item.title} className="lp-screen">
             {item.src ? (
               <figure className="lp-phone">
@@ -331,14 +338,24 @@ function LaunchStatus({ copy, lang }: { readonly copy: LandingCopy; readonly lan
                     </span>
                   ) : null}
                 </p>
-                <p className="lp-step__detail">{step.detail}</p>
+                {step.detail ? <p className="lp-step__detail">{step.detail}</p> : null}
               </div>
             </li>
           ))}
         </ol>
       </div>
       <div className="lp-wrap lp-status__waitlist">
-        <WaitlistForm lang={lang} />
+        {__KC_LAUNCH_WAITLIST__ ? (
+          <WaitlistForm lang={lang} />
+        ) : (
+          <p className="lp-status__contact">
+            {status.waitlist.fallbackBefore}
+            <a className="lp-link" href={`mailto:${company.email}`}>
+              {company.email}
+            </a>
+            {status.waitlist.fallbackAfter}
+          </p>
+        )}
       </div>
     </section>
   );

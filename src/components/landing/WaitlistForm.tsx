@@ -1,6 +1,7 @@
 import { useId, useState, type FormEvent } from "react";
 import type { UiLanguage } from "../../lib/languageStorage";
 import { submitWaitlist, waitlistFormName, waitlistHoneypotField } from "../../lib/waitlistForm";
+import { langHref } from "../site/SiteChrome";
 import { landingCopy } from "./landingCopy";
 
 type Status = "idle" | "sending" | "sent" | "failed" | "invalid-email" | "need-consent";
@@ -102,7 +103,7 @@ export function WaitlistForm({ lang }: { readonly lang: UiLanguage }): JSX.Eleme
             />
             <span>
               {copy.consentBefore}
-              <a className="lp-link" href={`/privacy?lang=${lang}#waitlist`}>
+              <a className="lp-link" href={langHref("/privacy", lang, "#waitlist")}>
                 {copy.consentLink}
               </a>
               {copy.consentAfter}
