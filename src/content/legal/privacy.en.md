@@ -81,7 +81,7 @@ Palmier Lab (팔미에랩, the "Company") protects the personal information of u
 | Payments and supply of goods or services | 5 years | E-Commerce Act |
 | Consumer complaints and dispute handling | 3 years | E-Commerce Act |
 | Labelling and advertising | 6 months | E-Commerce Act |
-| Access logs | At least 3 months | Protection of Communications Secrets Act |
+| Access logs | At least 3 months ［TO CONFIRM: upper limit］ | Protection of Communications Secrets Act |
 
 ## 6. Processors
 
@@ -90,10 +90,11 @@ The Company entrusts the following processing to provide the Service, and makes 
 | Processor | Work |
 |---|---|
 | Render Services, Inc. | Servers, databases, session cache |
-| Amazon Web Services, Inc. | Image storage; running photo ingredient recognition, recipe import and recipe generation |
+| Amazon Web Services, Inc. | Image storage; running photo ingredient recognition, recipe import and recipe generation; processing logs (Seoul region, in Korea) |
+| Neon, Inc. ［TO CONFIRM: contracting entity］ | Database storage for recipe requests (Singapore) |
 | Anthropic, PBC | AI cooking assistant chat and safety checks |
 | OpenAI, L.L.C. | Voice transcription, safety checks on attached photos, transcribing the audio of videos imported as recipes, some translation |
-| Google LLC | AI model (Gemini) for recipe chat, translation, photo ingredient recognition and recipe extraction; push notifications; Google sign-in; Google Play purchase verification; YouTube playback |
+| Google LLC | AI model (Gemini on Vertex AI, Seoul region, in Korea) for recipe chat, translation, photo ingredient recognition and recipe extraction; push notifications; Google sign-in; Google Play purchase verification; YouTube playback |
 | Apple Inc. | Sign in with Apple, App Store purchase verification |
 | RevenueCat, Inc. | Subscription management |
 | Netlify, Inc. | Website hosting, launch-notice sign-ups (Netlify Forms) |
@@ -104,23 +105,25 @@ The Company transfers personal information abroad as below, to the extent the en
 
 For every transfer, **when and how**: it is sent over an encrypted network connection (HTTPS) at the time you use the Service.
 
+AWS (Seoul region) and Google's AI processing (Vertex AI, Seoul region) take place in Korea, so they are entrusted processing (section 6), not international transfers.
+
 ### Render Services, Inc.
 
 - Items: service data in general — account and profile, fridges and shared spaces, recipes and community, allergies and diet (if you consented), AI chat history, payment status
-- Country: Singapore (server and database region) ［TO CONFIRM: location of the production database］
+- Country: Singapore (server and database region)
 - Contact: [render.com/privacy](https://render.com/privacy)
 - Purpose: servers, databases and session cache
 - Retention: the periods in section 5, or until the processing contract ends
 - How to refuse, and the effect: hosting is essential to the Service, so refusing means not signing up or deleting your account; the Service cannot be used.
 
-### Amazon Web Services, Inc.
+### Neon, Inc.
 
-- Items: images (ingredient, recipe and profile photos); photos and text used for photo recognition and recipe import
-- Country: Republic of Korea (Seoul region) ［TO CONFIRM: region being checked. If it is the Seoul region, this is not an international transfer］
-- Contact: [aws.amazon.com/privacy](https://aws.amazon.com/privacy/)
-- Purpose: image storage; running photo ingredient recognition, recipe import and recipe generation
-- Retention: the periods in section 5, or until the processing contract ends
-- How to refuse, and the effect: if you don't upload photos nothing is transferred; only the photo features are unavailable.
+- Items: ［TO CONFIRM: data stored］
+- Country: Singapore (database region)
+- Contact: ［TO CONFIRM］
+- Purpose: database storage for recipe requests
+- Retention: ［TO CONFIRM］
+- How to refuse, and the effect: if you don't use recipe requests nothing is transferred; only that feature is unavailable. ［TO CONFIRM: once the stored data is known］
 
 ### Anthropic, PBC
 
@@ -142,12 +145,12 @@ For every transfer, **when and how**: it is sent over an encrypted network conne
 
 ### Google LLC
 
-- Items: recipe request text, ingredient photos, text to translate, push token, Google sign-in identifier, Google Play purchase token
-- Country: United States ［TO CONFIRM: AI processing region］
+- Items: push token, Google sign-in identifier, Google Play purchase token (AI processing runs in the Seoul region and is not included here)
+- Country: United States ［TO CONFIRM］
 - Contact: [policies.google.com/privacy](https://policies.google.com/privacy)
-- Purpose: AI processing (recipe chat, translation, photo ingredient recognition, recipe extraction), push notifications, Google sign-in, purchase verification
+- Purpose: push notifications, Google sign-in, Google Play purchase verification
 - Retention: depends on the feature and settings ［TO CONFIRM］
-- How to refuse, and the effect: if you don't use the feature in question (AI processing, notifications, Google sign-in, Google Play purchases) nothing is transferred; only that feature is unavailable.
+- How to refuse, and the effect: if you don't use the feature in question (notifications, Google sign-in, Google Play purchases) nothing is transferred; only that feature is unavailable.
 
 ### Apple Inc.
 

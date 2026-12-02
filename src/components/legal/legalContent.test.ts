@@ -43,7 +43,7 @@ describe("legal pages", () => {
       const recipients = section.split("\n### ").slice(1);
       expect(recipients.map((block) => block.split("\n")[0])).toEqual([
         "Render Services, Inc.",
-        "Amazon Web Services, Inc.",
+        "Neon, Inc.",
         "Anthropic, PBC",
         "OpenAI, L.L.C.",
         "Google LLC",
@@ -57,6 +57,10 @@ describe("legal pages", () => {
         }
       }
       expect(section).toMatch(lang === "ko" ? /싱가포르/ : /Singapore/);
+      // AWS and Google's AI processing run in Seoul (2026-12-03 check): entrusted, not transferred.
+      expect(section).not.toMatch(/### Amazon Web Services/);
+      expect(section).not.toMatch(/us-central1|미국 동부|US East/);
+      expect(text).toMatch(lang === "ko" ? /Vertex AI 서울 리전/ : /Vertex AI, Seoul region/);
     }
   });
 
@@ -67,7 +71,7 @@ describe("legal pages", () => {
     expect(ko).toMatch(/만 14세 미만이 이용할 수 없습니다/);
     expect(ko).toMatch(/분리 보관한 뒤 30일 안에 파기/);
     expect(ko).toMatch(/녹음 원본은 글로 받아쓴 직후 파기/);
-    expect(ko).toMatch(/3개월 이상/);
+    expect(ko).toMatch(/3개월 이상 ［확정 필요: 상한］/);
     expect(ko).toMatch(/표시·광고에 관한 기록 \| 6개월/);
     expect(ko).toMatch(/받은 날부터 10일 이내/);
     expect(ko).toMatch(/72시간 이내/);
