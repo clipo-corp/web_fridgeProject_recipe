@@ -102,7 +102,7 @@ All spacing is a multiple of 4px: `--space-xs` (4px), `--space-sm` (8px), `--spa
   - Scroll depth: while the hero scrolls away the phone sinks 48px and scales to 0.955, its
     shadow layer fades, the card in front drifts up 28px.
   - Reveal: every section's kicker → title → lead, then its items, fade up 18px (14px on
-    phones), 820ms, 80ms apart (capped at 480ms) — the same rhythm in every section.
+    phones), 640ms, 80ms apart (capped at 480ms) — the same rhythm in every section.
   - Facts count up once (1.4s, ease-out); the real value stays in the text, the count is an
     `aria-hidden` layer over it, so width and screen readers are unaffected.
   - App screens: as a carousel (≤1080px) the snapped capture is full size and the others step
@@ -111,7 +111,7 @@ All spacing is a multiple of 4px: `--space-xs` (4px), `--space-sm` (8px), `--spa
   - Launch timeline: the rail fills and the done / current circles light up as it passes the
     screen; the rail into the future step stays grey.
   - Page tint cross-fades (900ms) to a soft grey under App screens and a faint green under
-    Launch status; a 2px reading-progress line runs along the header's bottom edge.
+    Launch status.
   - Controls keep their 180ms opacity/scale feedback. Without the script, under reduced
     motion, or in print the page is the finished static page (all content visible, timeline
     filled). Motion measures layout only after the first paint (no forced layout at load).

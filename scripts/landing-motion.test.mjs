@@ -8,7 +8,7 @@ describe("scroll motion styles", () => {
 
   it("animates only transform and opacity", () => {
     const keyframes = [...css.matchAll(/@keyframes [\w-]+ \{([\s\S]*?)\n\}/g)].map((m) => m[1]);
-    expect(keyframes.length).toBeGreaterThanOrEqual(3);
+    expect(keyframes.length).toBeGreaterThanOrEqual(2);
     for (const body of keyframes) {
       const props = [...body.matchAll(/^\s*([a-z-]+):/gm)].map((m) => m[1]);
       expect(props.every((prop) => prop === "opacity" || prop === "transform"), body).toBe(true);

@@ -160,8 +160,11 @@ function startMotion(root: HTMLElement): () => void {
         }
         const t = clamp01((now - started - index * COUNT_STAGGER_MS) / COUNT_MS);
         const text = formatCountAt(item.value, t);
-        if (item.live.textContent !== text) {
-          item.live.textContent = text;
+        // Change the existing text node in place: replacing it would be a childList change,
+        // which re-checks `:has()` rules on <body> and costs a whole-page style pass.
+        const node = item.live.firstChild instanceof Text ? item.live.firstChild : item.live.appendChild(document.createTextNode(""));
+        if (node.data !== text) {
+          node.data = text;
         }
         if (t >= 1) {
           item.counter.setAttribute("data-count-state", "done");
@@ -187,7 +190,78 @@ function startMotion(root: HTMLElement): () => void {
     { rootMargin: "0px 0px -12% 0px" },
   );
 
-  // ----- Scroll-linked pieces, one read-then-write pass per frame -----
+  // ----- Scroll-linked pieces -----
+  // Layout is read only in measure() — once after the first paint, then whenever the page
+  // resizes or re-renders. A scroll frame reads scrollY / scrollLeft and writes transform,
+  // opacity or a state attribute only, so scrolling never forces a layout or extra style pass.
+
+  type Layout = {
+    readonly viewport: number;
+    readonly hero: { readonly top: number; readonly height: number } | null;
+    readonly device: HTMLElement | null;
+    readonly card: HTMLElement | null;
+    readonly shadow: HTMLElement | null;
+    readonly gallery: HTMLElement | null;
+    readonly galleryBox: { readonly top: number; readonly bottom: number };
+    readonly screens: readonly HTMLElement[];
+    /** Carousel only: where each capture snaps, in the scroller's own coordinates. */
+    readonly snaps: readonly number[] | null;
+    readonly maxScrollLeft: number;
+    readonly thumb: HTMLElement | null;
+    readonly stepsBox: { readonly top: number; readonly bottom: number } | null;
+    readonly circles: readonly (Element | null)[];
+    readonly fills: readonly (HTMLElement | null)[];
+    readonly states: readonly StepState[];
+    readonly sections: readonly { readonly top: number; readonly bottom: number; readonly tone: string }[];
+  };
+
+  let layout: Layout | null = null;
+  let measureNeeded = true;
+
+  const measure = (): Layout => {
+    const viewport = view.innerHeight;
+    const scrollY = view.scrollY;
+    const docBox = (element: Element): { top: number; bottom: number } => {
+      const rect = element.getBoundingClientRect();
+      return { top: rect.top + scrollY, bottom: rect.bottom + scrollY };
+    };
+    const heroElement = root.querySelector<HTMLElement>(".lp-hero");
+    const gallery = root.querySelector<HTMLElement>(".lp-screens");
+    const screens = gallery ? Array.from(gallery.querySelectorAll<HTMLElement>(".lp-screen")) : [];
+    let snaps: number[] | null = null;
+    let maxScrollLeft = 0;
+    if (gallery && gallery.scrollWidth > gallery.clientWidth + 2) {
+      const galleryLeft = gallery.getBoundingClientRect().left;
+      const padding = Number.parseFloat(view.getComputedStyle(gallery).paddingLeft) || 0;
+      const scrollLeft = gallery.scrollLeft;
+      snaps = screens.map((screen) => screen.getBoundingClientRect().left - galleryLeft - padding + scrollLeft);
+      maxScrollLeft = gallery.scrollWidth - gallery.clientWidth;
+    }
+    const steps = root.querySelector<HTMLElement>(".lp-steps");
+    const stepItems = steps ? Array.from(steps.querySelectorAll<HTMLElement>(".lp-step")) : [];
+    const heroBox = heroElement ? docBox(heroElement) : null;
+    return {
+      viewport,
+      hero: heroBox && heroBox.bottom > heroBox.top ? { top: heroBox.top, height: heroBox.bottom - heroBox.top } : null,
+      device: root.querySelector<HTMLElement>("[data-depth='device']"),
+      card: root.querySelector<HTMLElement>("[data-depth='card']"),
+      shadow: root.querySelector<HTMLElement>(".lp-hero__shadow"),
+      gallery,
+      galleryBox: gallery ? docBox(gallery) : { top: 0, bottom: 0 },
+      screens,
+      snaps,
+      maxScrollLeft,
+      thumb: root.querySelector<HTMLElement>(".lp-screens__thumb"),
+      stepsBox: steps ? docBox(steps) : null,
+      circles: stepItems.map((item) => item.querySelector(".lp-step__circle")),
+      fills: stepItems.map((item) => item.querySelector<HTMLElement>(".lp-step__fill")),
+      states: stepItems.map(stepState),
+      sections: Array.from(root.querySelectorAll<HTMLElement>("main > section")).map((section) => ({
+        ...docBox(section),
+        tone: section.getAttribute("data-tone") ?? "base",
+      })),
+    };
+  };
 
   const update = (): void => {
     frame = 0;
@@ -196,98 +270,65 @@ function startMotion(root: HTMLElement): () => void {
       watchReveals(false);
       prepareCounters();
     }
-    const height = view.innerHeight;
+    if (measureNeeded || layout === null) {
+      measureNeeded = false;
+      layout = measure();
+    }
+    const L = layout;
+    // The only reads in a scroll frame: no layout is forced by these after our own writes,
+    // which never touch layout-affecting properties.
     const scrollY = view.scrollY;
-    const doc = root.ownerDocument.documentElement;
-
-    // Reading progress under the header.
-    const bar = root.querySelector<HTMLElement>(".lp-progress__bar");
-    const scrollable = doc.scrollHeight - height;
+    const scrollLeft = L.snaps && L.gallery ? L.gallery.scrollLeft : 0;
+    const viewportBox = (box: { top: number; bottom: number }) => ({ top: box.top - scrollY, bottom: box.bottom - scrollY });
 
     // Hero device: sinks back a little, card in front drifts up, shadow settles.
-    const hero = root.querySelector<HTMLElement>(".lp-hero");
-    const heroRect = hero?.getBoundingClientRect();
-    const device = root.querySelector<HTMLElement>("[data-depth='device']");
-    const card = root.querySelector<HTMLElement>("[data-depth='card']");
-    const shadow = root.querySelector<HTMLElement>(".lp-hero__shadow");
+    if (L.hero) {
+      const p = clamp01((scrollY - L.hero.top) / L.hero.height);
+      if (L.device) {
+        setTransform(L.device, `translate3d(0, ${(p * 48).toFixed(2)}px, 0) scale(${(1 - p * 0.045).toFixed(4)})`);
+      }
+      if (L.card) {
+        setTransform(L.card, `translate3d(0, ${(-p * 28).toFixed(2)}px, 0)`);
+      }
+      if (L.shadow) {
+        setOpacity(L.shadow, (1 - p * 0.75).toFixed(3));
+      }
+    }
 
     // Screens: carousel (overflowing) follows its snap position, a full row follows the page.
-    const gallery = root.querySelector<HTMLElement>(".lp-screens");
-    const screens = gallery ? Array.from(gallery.querySelectorAll<HTMLElement>(".lp-screen")) : [];
-    const thumb = root.querySelector<HTMLElement>(".lp-screens__thumb");
-    let galleryMode: "carousel" | "sweep" | null = null;
-    let active = -1;
-    let carouselRatio = 0;
-    if (gallery && screens.length > 0) {
-      const galleryRect = gallery.getBoundingClientRect();
-      if (gallery.scrollWidth > gallery.clientWidth + 2) {
-        galleryMode = "carousel";
-        const padding = Number.parseFloat(view.getComputedStyle(gallery).paddingLeft) || 0;
-        active = nearestIndex(
-          screens.map((screen) => screen.getBoundingClientRect().left - galleryRect.left - padding),
-          0,
-        );
-        carouselRatio = clamp01(gallery.scrollLeft / (gallery.scrollWidth - gallery.clientWidth));
-      } else {
-        galleryMode = "sweep";
-        active = activeIndexForProgress(viewportProgress(galleryRect, height, 0.9, 0.15), screens.length);
+    if (L.gallery && L.screens.length > 0) {
+      const mode = L.snaps ? "carousel" : "sweep";
+      const active = L.snaps
+        ? nearestIndex(L.snaps, scrollLeft)
+        : activeIndexForProgress(viewportProgress(viewportBox(L.galleryBox), L.viewport, 0.9, 0.15), L.screens.length);
+      if (L.gallery.getAttribute("data-gallery") !== mode) {
+        L.gallery.setAttribute("data-gallery", mode);
+      }
+      L.screens.forEach((screen, index) => toggleAttribute(screen, "data-active", index === active));
+      if (L.thumb) {
+        const ratio = L.maxScrollLeft > 0 ? clamp01(scrollLeft / L.maxScrollLeft) : 0;
+        setTransform(L.thumb, `translate3d(${(ratio * (L.screens.length - 1) * 100).toFixed(2)}%, 0, 0)`);
       }
     }
 
     // Launch timeline fills as it passes the middle of the screen.
-    const steps = root.querySelector<HTMLElement>(".lp-steps");
-    const stepItems = steps ? Array.from(steps.querySelectorAll<HTMLElement>(".lp-step")) : [];
-    const fill = steps
-      ? timelineFill(viewportProgress(steps.getBoundingClientRect(), height, 0.85, 0.65), stepItems.map(stepState))
-      : null;
-
-    // Section tone: the section under the middle of the screen sets the page tint.
-    let tone = "base";
-    for (const section of Array.from(root.querySelectorAll<HTMLElement>("main > section"))) {
-      const rect = section.getBoundingClientRect();
-      if (rect.top <= height * 0.5 && rect.bottom > height * 0.5) {
-        tone = section.getAttribute("data-tone") ?? "base";
-        break;
-      }
-    }
-
-    // ---- writes ----
-    if (bar) {
-      setTransform(bar, `scaleX(${(scrollable > 0 ? clamp01(scrollY / scrollable) : 0).toFixed(4)})`);
-    }
-    if (heroRect && heroRect.height > 0) {
-      const p = clamp01(-heroRect.top / heroRect.height);
-      if (device) {
-        setTransform(device, `translate3d(0, ${(p * 48).toFixed(2)}px, 0) scale(${(1 - p * 0.045).toFixed(4)})`);
-      }
-      if (card) {
-        setTransform(card, `translate3d(0, ${(-p * 28).toFixed(2)}px, 0)`);
-      }
-      if (shadow) {
-        setOpacity(shadow, (1 - p * 0.75).toFixed(3));
-      }
-    }
-    if (gallery && galleryMode) {
-      if (gallery.getAttribute("data-gallery") !== galleryMode) {
-        gallery.setAttribute("data-gallery", galleryMode);
-      }
-      screens.forEach((screen, index) => toggleAttribute(screen, "data-active", index === active));
-      if (thumb) {
-        setTransform(thumb, `translate3d(${(carouselRatio * (screens.length - 1) * 100).toFixed(2)}%, 0, 0)`);
-      }
-    }
-    if (fill) {
-      stepItems.forEach((item, index) => {
-        const circle = item.querySelector(".lp-step__circle");
+    if (L.stepsBox) {
+      const fill = timelineFill(viewportProgress(viewportBox(L.stepsBox), L.viewport, 0.85, 0.65), L.states);
+      L.circles.forEach((circle, index) => {
         if (circle) {
           toggleAttribute(circle, "data-lit", fill.lit[index] === true);
         }
-        const bar = item.querySelector<HTMLElement>(".lp-step__fill");
+      });
+      L.fills.forEach((bar, index) => {
         if (bar) {
           setTransform(bar, `scaleY(${(fill.lines[index] ?? 0).toFixed(4)})`);
         }
       });
     }
+
+    // Section tone: the section under the middle of the screen sets the page tint.
+    const middle = scrollY + L.viewport * 0.5;
+    const tone = L.sections.find((section) => section.top <= middle && section.bottom > middle)?.tone ?? "base";
     if (root.getAttribute("data-tone") !== tone) {
       root.setAttribute("data-tone", tone);
     }
@@ -318,14 +359,22 @@ function startMotion(root: HTMLElement): () => void {
     );
     if (added) {
       rescan = true;
+      measureNeeded = true;
       schedule();
     }
   });
   mutations.observe(root, { childList: true, subtree: true });
 
+  // Geometry changes (resize, fonts, images, re-render) → measure again in the next frame.
+  const remeasure = (): void => {
+    measureNeeded = true;
+    schedule();
+  };
+  const resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(remeasure) : null;
+  resizeObserver?.observe(root);
   const gallery = root.querySelector(".lp-screens");
   view.addEventListener("scroll", schedule, { passive: true });
-  view.addEventListener("resize", schedule, { passive: true });
+  view.addEventListener("resize", remeasure, { passive: true });
   gallery?.addEventListener("scroll", schedule, { passive: true });
   // First measurement only after the first frame has been laid out and painted: measuring here
   // (React's commit) or in that frame's rAF would force the page's first layout early, into
@@ -342,7 +391,8 @@ function startMotion(root: HTMLElement): () => void {
 
   return () => {
     view.removeEventListener("scroll", schedule);
-    view.removeEventListener("resize", schedule);
+    view.removeEventListener("resize", remeasure);
+    resizeObserver?.disconnect();
     gallery?.removeEventListener("scroll", schedule);
     if (frame !== 0) {
       view.cancelAnimationFrame(frame);
@@ -363,7 +413,7 @@ function startMotion(root: HTMLElement): () => void {
         element.style.removeProperty("--lp-delay");
       });
     root
-      .querySelectorAll<HTMLElement>(".lp-progress__bar, [data-depth], .lp-hero__shadow, .lp-screens__thumb, .lp-step__fill")
+      .querySelectorAll<HTMLElement>("[data-depth], .lp-hero__shadow, .lp-screens__thumb, .lp-step__fill")
       .forEach((element) => {
         element.style.removeProperty("transform");
         element.style.removeProperty("opacity");

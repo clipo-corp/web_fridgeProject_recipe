@@ -31,7 +31,7 @@
   --lp-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   /* Long, soft landing for scroll reveals (expo-out shape, never past 1). */
   --lp-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --lp-reveal: 820ms;
+  --lp-reveal: 640ms;
   /* Carousel captures out of focus (black phones read heavier on white, so dim less). */
   --lp-screen-dim: 0.72;
   --lp-rise: 18px;
@@ -75,7 +75,7 @@
   --lp-inverse-label: #000000;
   --lp-green: #2bb665;
   --lp-phone-edge: rgba(255, 255, 255, 0.18);
-  --lp-screen-dim: 0.55;
+  --lp-screen-dim: 0.68;
   --lp-tone-soft: #0d0d0f;
   --lp-tone-green: #04100a;
   --lp-device-shadow:
@@ -1051,32 +1051,6 @@ html[data-page="landing"] {
   animation: lp-enter 760ms var(--lp-ease-out) 440ms backwards;
 }
 
-/* Live status dot: a slow, soft ring. */
-.lp-status-dot {
-  position: relative;
-}
-
-.lp-status-dot::after {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--lp-green-dot);
-  content: "";
-  animation: lp-breathe 2800ms var(--lp-ease-out) infinite;
-}
-
-@keyframes lp-breathe {
-  0% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(2.6);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html[data-page="landing"] {
     scroll-behavior: auto;
@@ -1089,9 +1063,6 @@ html[data-page="landing"] {
     transition: none !important;
   }
 
-  .lp-status-dot::after {
-    display: none;
-  }
 }
 
 /* ----- Responsive ----- */
@@ -1138,8 +1109,13 @@ html[data-page="landing"] {
     padding-bottom: 0;
   }
 
+  /* Positioned (and above the phone, which is positioned too) so the phone never covers the
+     card's top edge — with or without motion. */
   .lp-fridge {
-    position: static;
+    position: relative;
+    z-index: 1;
+    bottom: auto;
+    left: auto;
     width: min(100%, 360px);
     margin-top: -56px;
   }
@@ -1669,20 +1645,22 @@ html[data-page="landing"] {
  * finished, static page. transform / opacity only; nothing here changes layout (CLS 0).
  */
 
-/* Fact values: the real text reserves the width; the count-up is drawn on top of it. */
+/* Fact values: the real text reserves the width; the count-up is drawn on top of it, out of
+   flow and contained, so its changing text never lays out anything else. */
 .lp-count {
-  display: inline-grid;
-}
-
-.lp-count > * {
-  grid-area: 1 / 1;
-  justify-self: start;
+  position: relative;
+  display: inline-block;
 }
 
 .lp-count__live {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
   opacity: 0;
   pointer-events: none;
   user-select: none;
+  /* Sized by the real value underneath, so each changing digit relays out only this box. */
+  contain: strict;
 }
 
 .lp-count[data-count-state="pending"] .lp-count__final,
@@ -1733,30 +1711,6 @@ html[data-page="landing"] {
   z-index: 1;
 }
 
-/* Reading progress along the header's bottom hairline. */
-.lp-progress {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  display: none;
-  height: 2px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.lp[data-motion] .lp-progress {
-  display: block;
-}
-
-.lp-progress__bar {
-  display: block;
-  height: 100%;
-  background: var(--lp-green-dot);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-
 /* Reveal: fade + small rise; items arriving together are staggered by the script. */
 .lp[data-motion] [data-reveal] {
   opacity: 0;
@@ -1768,7 +1722,8 @@ html[data-page="landing"] {
 }
 
 .lp[data-motion] [data-reveal][data-in],
-.lp[data-motion] [data-reveal]:focus-within {
+.lp[data-motion] [data-reveal]:focus-within,
+.lp[data-motion] [data-reveal-group]:focus-within [data-reveal] {
   opacity: 1;
   transform: none;
 }
@@ -1858,8 +1813,7 @@ html[data-page="landing"] {
     transform: none !important;
   }
 
-  .lp-backdrop,
-  .lp-progress {
+  .lp-backdrop {
     display: none !important;
   }
 }

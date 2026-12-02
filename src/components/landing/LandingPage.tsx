@@ -30,7 +30,7 @@ export function LandingPage(): JSX.Element {
         <span className="lp-backdrop__tone lp-backdrop__tone--soft" />
         <span className="lp-backdrop__tone lp-backdrop__tone--green" />
       </div>
-      <SiteTopBar lang={lang} onSwitchLanguage={switchLanguage} nav={copy.header.nav} progress />
+      <SiteTopBar lang={lang} onSwitchLanguage={switchLanguage} nav={copy.header.nav} />
       <main id="lp-main">
         <Hero copy={copy} />
         <Facts copy={copy} />

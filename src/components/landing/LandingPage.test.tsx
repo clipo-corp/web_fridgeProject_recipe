@@ -93,7 +93,6 @@ describe("introduction page, release A", () => {
       expect(html.match(/<span class="lp-count__live" aria-hidden="true"><\/span>/g)).toHaveLength(4);
       // Decorative motion pieces stay out of the accessibility tree.
       expect(html).toMatch(/<div class="lp-backdrop" aria-hidden="true">/);
-      expect(html).toMatch(/<span class="lp-progress" aria-hidden="true">/);
       expect(html).toMatch(/<div class="lp-screens__track" aria-hidden="true"/);
       // Reading order is unchanged: h1, then the section headings in page order.
       const headings = [...html.matchAll(/<h([12]) id="(lp-[a-z]+-title)"/g)].map((m) => m[2]);
