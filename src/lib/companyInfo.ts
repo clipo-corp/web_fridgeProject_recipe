@@ -18,7 +18,6 @@ export const company = {
   addressKo: { district: "서울특별시 송파구", detail: "마천로21길 9, 302호 (오금동)" as string | null },
   addressEn: { district: "Songpa-gu, Seoul, Republic of Korea", detail: "#302, 9 Macheon-ro 21-gil" as string | null },
   email: "support@keep-cook.com",
-  github: "https://github.com/jacoong",
   /** Planned public launch on the App Store and Google Play: not given yet. */
   launchTiming: null as string | null,
 } as const;

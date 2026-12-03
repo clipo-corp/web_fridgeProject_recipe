@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ThemeProvider } from "../../lib/theme";
+import { publicationSettings } from "../../lib/publicationSettings";
 import { LandingPage } from "./LandingPage";
 
 function render(search: string, stored: Record<string, string> = {}): string {
@@ -27,6 +28,48 @@ describe("introduction page, release A", () => {
     expect(html).toContain('lang="en"');
     expect(html).toContain("Waste less food,");
     expect(html).toContain("starting in your fridge");
+  });
+
+  it("shows the bilingual founder bio and renders only configured profile links and media", () => {
+    const original = { ...publicationSettings };
+    try {
+      Object.assign(publicationSettings, {
+        showFounderEducation: false, founderLinkedIn: " ", companyLinkedIn: "", github: "", demoSource: "",
+      });
+      for (const lang of ["en", "ko"]) {
+        const html = render(`?lang=${lang}`);
+        expect(html).toContain(lang === "ko" ? "유현우 대표" : "Hyunwoo Yu, Founder");
+        expect(html).toContain("Coboct");
+        expect(html).not.toMatch(/href="[^"]*(?:linkedin|github)\.com|href=""|Korea Cyber University|고려사이버대학교|<video|lp-demo/);
+      }
+      Object.assign(publicationSettings, {
+        showFounderEducation: true,
+        founderLinkedIn: "https://www.linkedin.com/in/example-founder/",
+        companyLinkedIn: "https://www.linkedin.com/company/example-company/",
+        github: "https://github.com/example",
+        demoSource: "landing/demo.webm",
+      });
+      const enabled = render("?lang=ko");
+      for (const url of [publicationSettings.founderLinkedIn, publicationSettings.companyLinkedIn, publicationSettings.github]) {
+        expect(enabled).toContain(`href="${url}"`);
+      }
+      expect(enabled).toContain("고려사이버대학교");
+      expect(render("?lang=en")).toContain("Korea Cyber University");
+      const video = enabled.match(/<video[^>]*>/)?.[0];
+      expect(video).toContain('src="/landing/demo.webm"');
+      expect(video).toContain("muted");
+      expect(video).toContain('poster="/og/keepcook-og-ko.png"');
+      expect(video).not.toMatch(/autoplay/i);
+      for (const source of ["https://youtu.be/abcdefghijk", "https://www.youtube.com/watch?v=abcdefghijk"]) {
+        publicationSettings.demoSource = source;
+        const youtube = render("?lang=en");
+        expect(youtube).toContain('href="https://www.youtube.com/watch?v=abcdefghijk"');
+        expect(youtube).toContain('src="/og/keepcook-og-en.png"');
+        expect(youtube).not.toContain("<iframe");
+      }
+    } finally {
+      Object.assign(publicationSettings, original);
+    }
   });
 
   it("ignores an auto-detected Korean value but keeps a chosen one", () => {

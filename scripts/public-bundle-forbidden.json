@@ -8,6 +8,12 @@
   ],
   "patterns": [
     {
+      "pattern": "\\[(?:확정 전|Pending confirmation)\\]",
+      "flags": "i",
+      "reason": "website privacy notice still contains an unconfirmed value",
+      "allowInPreview": true
+    },
+    {
       "pattern": "Palmeir",
       "flags": "i",
       "reason": "misspelled company name: it is Palmier Lab (팔미에랩)"

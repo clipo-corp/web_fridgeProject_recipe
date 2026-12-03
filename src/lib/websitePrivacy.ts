@@ -1,3 +1,5 @@
+import { publicationSettings } from "./publicationSettings";
+
 // This notice covers the public website. App policies have a separate release.
 export const websitePrivacy = {
   ko: {
@@ -16,7 +18,9 @@ export const websitePrivacy = {
       {
         title: "이메일로 문의할 때",
         paragraphs: [
-          "문의 메일은 Cloudflare의 메일 수신 서버를 거칩니다. 팔미에랩은 보내신 이메일 주소와 내용을 문의에 답변하는 데에만 사용합니다. 문의 메일의 제안 보관 기간은 문의 처리 후 1년입니다.",
+          "문의 메일은 Cloudflare의 메일 수신 서버를 거칩니다. 팔미에랩은 보내신 이메일 주소와 내용을 문의에 답변하는 데에만 사용합니다.",
+          `최종 메일 수신처: ${publicationSettings.inquiryMailbox.ko}`,
+          `문의 메일 보관 기간: ${publicationSettings.inquiryRetention.ko}`,
           "팔미에랩은 개인정보를 제3자에게 제공하지 않습니다.",
         ],
       },
@@ -40,7 +44,9 @@ export const websitePrivacy = {
       {
         title: "When you email us",
         paragraphs: [
-          "Incoming mail goes through Cloudflare’s mail servers. Palmier Lab uses your email address and message only to answer your inquiry. The proposed retention period for correspondence is one year after we finish handling your inquiry.",
+          "Incoming mail goes through Cloudflare’s mail servers. Palmier Lab uses your email address and message only to answer your inquiry.",
+          `Final mailbox provider: ${publicationSettings.inquiryMailbox.en}`,
+          `Inquiry retention period: ${publicationSettings.inquiryRetention.en}`,
           "Palmier Lab does not share personal information with third parties for their own use.",
         ],
       },

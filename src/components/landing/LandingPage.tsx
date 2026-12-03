@@ -1,11 +1,13 @@
 import { useRef, type CSSProperties } from "react";
-import { Check, Github } from "lucide-react";
+import { Check } from "lucide-react";
 import { company } from "../../lib/companyInfo";
 import { publicAsset } from "../../lib/publicAsset";
 import { useTheme } from "../../lib/theme";
 import { CompanyDetails, SiteFooter, SiteTopBar, useSitePage } from "../site/SiteChrome";
 import { landingCopy, type LandingCopy, type ScreenItem } from "./landingCopy";
 import { useLandingMotion } from "./useLandingMotion";
+import { ProductDemo } from "./ProductDemo";
+import { publicationSettings } from "../../lib/publicationSettings";
 import { WaitlistForm } from "./WaitlistForm";
 import { WasteCounter } from "./WasteCounter";
 
@@ -42,7 +44,7 @@ export function LandingPage({ initialLanguage }: { readonly initialLanguage?: La
         <HowItWorks copy={copy} />
         <Facts copy={copy} />
         <Features copy={copy} />
-        <Screens copy={copy} isDark={isDark} />
+        <Screens copy={copy} isDark={isDark} lang={lang} />
         <Languages copy={copy} />
         <Safety copy={copy} />
         <LaunchStatus copy={copy} lang={lang} />
@@ -260,7 +262,7 @@ function Features({ copy }: { readonly copy: LandingCopy }): JSX.Element {
   );
 }
 
-function Screens({ copy, isDark }: { readonly copy: LandingCopy; readonly isDark: boolean }): JSX.Element {
+function Screens({ copy, isDark, lang }: { readonly copy: LandingCopy; readonly isDark: boolean; readonly lang: LandingLang }): JSX.Element {
   const screens = copy.screens;
   const shown = screens.items;
   return (
@@ -318,6 +320,7 @@ function Screens({ copy, isDark }: { readonly copy: LandingCopy; readonly isDark
       >
         <span className="lp-screens__thumb" />
       </div>
+      <ProductDemo lang={lang} />
     </section>
   );
 }
@@ -450,6 +453,11 @@ type LandingLang = "ko" | "en";
 
 function About({ copy, lang }: { readonly copy: LandingCopy; readonly lang: LandingLang }): JSX.Element {
   const about = copy.about;
+  const profileLinks = [
+    { href: publicationSettings.founderLinkedIn.trim(), label: about.founderLinkedInLabel },
+    { href: publicationSettings.companyLinkedIn.trim(), label: about.companyLinkedInLabel },
+    { href: publicationSettings.github.trim(), label: "GitHub" },
+  ].filter((link) => link.href);
   return (
     <section id="about" className="lp-section lp-section--last" aria-labelledby="lp-about-title">
       <div className="lp-wrap">
@@ -464,12 +472,21 @@ function About({ copy, lang }: { readonly copy: LandingCopy; readonly lang: Land
                 {line}
               </p>
             ))}
-            <a className="lp-button lp-button--secondary lp-about__github" href={company.github} rel="noreferrer">
-              <Github size={18} aria-hidden="true" />
-              {about.githubLabel} · {company.github.replace("https://github.com/", "")}
-            </a>
           </div>
           <CompanyDetails lang={lang} className="lp-contact__list" />
+          <section className="lp-founder" aria-labelledby="lp-founder-name">
+            <h3 className="lp-h3" id="lp-founder-name">{about.founderTitle}</h3>
+            <p className="lp-body">{about.founderWork}</p>
+            <p className="lp-body">{about.founderExperience}</p>
+            {publicationSettings.showFounderEducation && <p className="lp-body">{about.founderEducation}</p>}
+            {profileLinks.length > 0 && (
+              <ul className="lp-founder__links">
+                {profileLinks.map(({ href, label }) => (
+                  <li key={label}><a className="lp-link" href={href}>{label}</a></li>
+                ))}
+              </ul>
+            )}
+          </section>
         </div>
       </div>
     </section>

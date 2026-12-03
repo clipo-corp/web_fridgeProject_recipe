@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Fails (exit 1) when the public build contains any string from public-bundle-forbidden.json.
-// Usage: node scripts/check-public-bundle.mjs [distDir]   (default: dist)
+// Usage: node scripts/check-public-bundle.mjs [--preview] [distDir]   (default: dist)
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,8 +38,8 @@ function listFiles(dir) {
   });
 }
 
-export function findForbidden(distDir) {
-  const patterns = loadForbiddenPatterns();
+export function findForbidden(distDir, { preview = false } = {}) {
+  const patterns = loadForbiddenPatterns().filter((rule) => !(preview && rule.allowInPreview));
   const allowed = loadAllowedMatchers();
   const hits = [];
   const files = listFiles(distDir).filter((file) => textExtensions.test(file));
@@ -62,8 +62,15 @@ export function findForbidden(distDir) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const distDir = resolve(process.argv[2] ?? "dist");
-  const { files, hits } = findForbidden(distDir);
+  const args = process.argv.slice(2);
+  const preview = args[0] === "--preview";
+  if (preview) args.shift();
+  if (args.length > 1 || args[0]?.startsWith("--")) {
+    console.error("Usage: check-public-bundle.mjs [--preview] [distDir]");
+    process.exit(1);
+  }
+  const distDir = resolve(args[0] ?? "dist");
+  const { files, hits } = findForbidden(distDir, { preview });
   if (files === 0) {
     console.error(`[public-bundle] no text files found in ${distDir}`);
     process.exit(1);
@@ -75,5 +82,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
     process.exit(1);
   }
-  console.log(`[public-bundle] ok: ${files} files, 0 forbidden strings`);
+  console.log(`[public-bundle] ok (${preview ? "preview" : "production"}): ${files} files, 0 forbidden strings`);
 }

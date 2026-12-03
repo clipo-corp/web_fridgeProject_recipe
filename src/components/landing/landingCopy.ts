@@ -158,7 +158,12 @@ export type LandingCopy = {
     readonly title: string;
     /** Founder note, one paragraph per line. */
     readonly body: readonly string[];
-    readonly githubLabel: string;
+    readonly founderTitle: string;
+    readonly founderWork: string;
+    readonly founderExperience: string;
+    readonly founderEducation: string;
+    readonly founderLinkedInLabel: string;
+    readonly companyLinkedInLabel: string;
   };
   readonly company: {
     readonly name: string;
@@ -460,7 +465,12 @@ const ko: LandingCopy = {
       "팔미에랩(Palmier Lab)은 서울에서 KeepCook을 만드는 회사입니다. 창업자 유현우가 제품을 기획하고 앱과 서버를 직접 개발합니다.",
       "KeepCook은 집에 있는 재료로 식사를 준비하고 음식 낭비를 줄이도록 돕는 앱입니다.",
     ],
-    githubLabel: "GitHub",
+    founderTitle: "유현우 대표",
+    founderWork: "KeepCook의 앱·서버·재료 맞추기 엔진을 직접 만듭니다.",
+    founderExperience: "팔미에랩 전에는 알서포트에서 QA 엔지니어로 시험 케이스 작성과 Selenium 자동화를 맡았고, 프랑스 Coboct에서 프런트엔드 인턴을 했습니다.",
+    founderEducation: "고려사이버대학교에서 소프트웨어를 공부했습니다.",
+    founderLinkedInLabel: "유현우 대표 LinkedIn",
+    companyLinkedInLabel: "팔미에랩 LinkedIn",
   },
   company: {
     name: "팔미에랩 (Palmier Lab)",
@@ -751,7 +761,12 @@ const en: LandingCopy = {
       "Palmier Lab is the Seoul-based company behind KeepCook. Founder Hyunwoo Yu designs the product and builds the app and server.",
       "KeepCook helps home cooks use the ingredients they already have.",
     ],
-    githubLabel: "GitHub",
+    founderTitle: "Hyunwoo Yu, Founder",
+    founderWork: "Hyunwoo builds KeepCook end to end: the app, the server and the ingredient-matching engine.",
+    founderExperience: "Before Palmier Lab he worked as a QA engineer at Rsupport, writing test cases and Selenium automation, and as a front-end intern at Coboct in France.",
+    founderEducation: "He studied software at Korea Cyber University.",
+    founderLinkedInLabel: "Hyunwoo Yu on LinkedIn",
+    companyLinkedInLabel: "Palmier Lab on LinkedIn",
   },
   company: {
     name: "Palmier Lab (팔미에랩)",

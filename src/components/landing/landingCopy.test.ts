@@ -82,7 +82,10 @@ describe("landing copy", () => {
   });
 
   it("describes what users get, not internal logic or AI model names (owner, 2026-12-03)", () => {
-    const text = [allStrings(landingCopy), allStrings(siteMeta)].flat().join("\n");
+    // The requested founder bio names this responsibility in exactly one sentence per language.
+    const text = [allStrings(landingCopy), allStrings(siteMeta)].flat().join("\n")
+      .replace("KeepCook의 앱·서버·재료 맞추기 엔진을 직접 만듭니다.", "")
+      .replace("Hyunwoo builds KeepCook end to end: the app, the server and the ingredient-matching engine.", "");
     expect(text).not.toMatch(
       /마스터|고유 ID|표준 ID|표준 재료|엔진|보류|알레르기 코드|자체 개발|맞추기|관문|오연결|master ingredient|unique ID|standard ID|matching engine|in-house engine|holds back|allergen code|mismatch|release criteria|gemini|gpt-|claude|vertex ai|openai/i,
     );

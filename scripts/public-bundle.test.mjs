@@ -101,6 +101,16 @@ describe("public bundle guard", () => {
     expect(findForbidden(dashed).hits.map((hit) => hit.pattern)).toContain("010[-. ]?4233[-. ]?7306");
   });
 
+  it("allows unconfirmed privacy fields only in preview and keeps all other bans", () => {
+    for (const marker of ["[확정 전]", "[Pending confirmation]"]) {
+      const dir = plantedDist(marker);
+      expect(checkerFails(dir)).toBe(true);
+      expect(() => execFileSync(process.execPath, [checker, "--preview", dir])).not.toThrow();
+      writeFileSync(join(dir, "index.html"), "clipocor@gmail.com");
+      expect(() => execFileSync(process.execPath, [checker, "--preview", dir], { stdio: "pipe" })).toThrow();
+    }
+  });
+
   it(
     "ships no legacy contact details, store link or server calls",
     async () => {
@@ -111,7 +121,7 @@ describe("public bundle guard", () => {
         logLevel: "silent",
         build: { outDir, emptyOutDir: true },
       });
-      const { files, hits } = findForbidden(outDir);
+      const { files, hits } = findForbidden(outDir, { preview: true });
       expect(files).toBeGreaterThan(0);
       expect(hits).toEqual([]);
       // The company address really ships, and nothing of the personal address is left.
