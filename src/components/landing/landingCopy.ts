@@ -4,12 +4,27 @@ import { siteMeta } from "../../lib/siteMeta";
 
 /**
  * Company and product introduction copy.
- * Every number and claim here comes from the credits fact sheet
- * (startup-credits/KEEPCOOK-CONTEXT-FOR-CREDITS.md, 2026-12-02). Do not add user counts,
- * revenue, downloads or "launched" wording: the app has not had its public launch yet.
+ * Product numbers come from the credits fact sheet
+ * (startup-credits/KEEPCOOK-CONTEXT-FOR-CREDITS.md, 2026-12-02). Food waste and emissions
+ * figures come strictly from UNEP Food Waste Index Report 2024 (2022 data). Do not add user
+ * counts, revenue, downloads or "launched" wording: the app has not had its public launch yet.
  */
 
 export type StepState = "done" | "now" | "todo";
+
+export type ScreenSlotId = "fridge" | "recipe" | "allergy" | "assistant" | "voice";
+
+export type ScreenItem = {
+  readonly id: ScreenSlotId;
+  /** Relative path under `public/` (resolved via `publicAsset`), or null while awaiting capture. */
+  readonly src: string | null;
+  /** Optional dark-mode capture path under `public/`, used when dark theme is active. */
+  readonly darkSrc?: string | null;
+  readonly alt: string;
+  readonly title: string;
+  readonly caption: string;
+  readonly placeholderEmoji?: string;
+};
 
 export type LandingCopy = {
   readonly meta: { readonly title: string; readonly description: string };
@@ -32,23 +47,50 @@ export type LandingCopy = {
     readonly fridgeItems: readonly { readonly emoji: string; readonly name: string }[];
     readonly fridgeResult: string;
     readonly fridgeResultTitle: string;
+    /** Relative path under `public/` for the hero device capture. */
+    readonly phoneSrc: string;
+    readonly phoneDarkSrc?: string | null;
     readonly phoneAlt: string;
     /** "Coming to" store labels. Plain text, no store logos or links until the app is live. */
     readonly storeBadges: readonly string[];
   };
-  readonly factsLabel: string;
-  readonly facts: readonly { readonly value: string; readonly label: string }[];
-  readonly problem: {
+  readonly mission: {
     readonly eyebrow: string;
     readonly title: string;
-    readonly problemLabel: string;
-    readonly solutionLabel: string;
-    readonly rows: readonly {
+    readonly body: string;
+    readonly counterBadgeStatic: string;
+    readonly counterBadgeLive: string;
+    readonly counterScope: string;
+    readonly counterScreenReaderSummary: string;
+    readonly mealsCounter: {
+      readonly label: string;
+      readonly staticValue: string;
+      readonly unit: string;
+      readonly basis: string;
+    };
+    readonly tonnesCounter: {
+      readonly label: string;
+      readonly staticValue: string;
+      readonly unit: string;
+      readonly basis: string;
+    };
+    readonly stats: readonly { readonly value: string; readonly label: string }[];
+    readonly sourcePrefix: string;
+    readonly sourceTitle: string;
+    readonly sourceNote: string;
+  };
+  readonly method: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly body: string;
+    readonly steps: readonly {
       readonly emoji: string;
-      readonly problem: string;
-      readonly solution: string;
+      readonly title: string;
+      readonly body: string;
     }[];
   };
+  readonly factsLabel: string;
+  readonly facts: readonly { readonly value: string; readonly label: string }[];
   readonly features: {
     readonly eyebrow: string;
     readonly title: string;
@@ -63,14 +105,7 @@ export type LandingCopy = {
     readonly eyebrow: string;
     readonly title: string;
     readonly body: string;
-    readonly items: readonly {
-      /** null = the screenshot is still being taken; a placeholder frame is shown. */
-      readonly src: string | null;
-      readonly alt: string;
-      readonly title: string;
-      readonly caption: string;
-      readonly placeholderEmoji?: string;
-    }[];
+    readonly items: readonly ScreenItem[];
     readonly placeholderText: string;
   };
   readonly languages: {
@@ -162,10 +197,11 @@ const ko: LandingCopy = {
   header: {
     byline: "by Palmier Lab",
     nav: [
+      { href: "#mission", label: "시작한 이유" },
+      { href: "#how-it-works", label: "줄이는 방법" },
       { href: "#features", label: "기능" },
       { href: "#screens", label: "앱 화면" },
       { href: "#safety", label: "안전 원칙" },
-      { href: "#status", label: "출시 상태" },
       { href: "#about", label: "회사" },
     ],
     langButton: "EN",
@@ -175,10 +211,10 @@ const ko: LandingCopy = {
   },
   hero: {
     status: "출시 준비 중",
-    titleLines: ["냉장고 속 재료가", "오늘의 레시피가 됩니다"],
+    titleLines: ["집에서 버려지는 음식을", "냉장고에서부터 줄입니다"],
     body:
-      "Keep Cook 은 냉장고에 있는 재료로 무엇을 만들지 알려 주는 7개 언어 요리 앱입니다. 알레르기·식단에 맞지 않는 레시피는 거르고, AI 요리 도우미가 단계마다 함께합니다.",
-    primary: "제품 살펴보기",
+      "Keep Cook 은 집에서 버려지는 음식을 줄이기 위해 시작했습니다. 냉장고 재료와 보관 기한을 관리하고, 먼저 써야 할 재료로 만들 레시피를 찾아 남김없이 요리하도록 돕습니다. 알레르기·식단 안전과 AI 요리 도우미를 7개 언어로 함께 제공합니다.",
+    primary: "시작한 이유 보기",
     secondary: "앱 화면 보기",
     fridgeTitle: "내 냉장고",
     fridgeItems: [
@@ -188,10 +224,65 @@ const ko: LandingCopy = {
       { emoji: "🥕", name: "당근" },
       { emoji: "🧅", name: "양파" },
     ],
-    fridgeResult: "이 재료로 만들 수 있어요",
+    fridgeResult: "있는 재료로 바로 요리",
     fridgeResultTitle: "집에서 만드는 캐슈넛 닭고기 볶음",
+    phoneSrc: "landing/recipe-source-ko.webp",
+    phoneDarkSrc: null,
     phoneAlt: "Keep Cook 앱의 레시피 상세 화면: 집에서 만드는 캐슈넛 닭고기 볶음",
     storeBadges: ["App Store 출시 예정", "Google Play 출시 예정"],
+  },
+  mission: {
+    eyebrow: "시작한 이유",
+    title: "버려지는 음식의 대부분은 집에서 나옵니다",
+    body:
+      "냉장고 안쪽에서 잊힌 재료가 매일 조용히 버려집니다. 음식이 버려질 때 생산과 운송에 쓰인 자원과 온실가스까지 함께 낭비됩니다. Keep Cook 은 가정에서 반복되는 이 낭비를 줄이기 위해 만들었습니다.",
+    counterBadgeStatic: "전 세계 가정 평균 · 추정",
+    counterBadgeLive: "추정 · 이 페이지를 연 뒤부터",
+    counterScope: "전 세계 가정 기준",
+    counterScreenReaderSummary:
+      "유엔환경계획(UNEP) 음식물 쓰레기 지수 보고서 2024 기준, 전 세계 가정에서는 하루 10억 끼 이상(초당 약 11,574끼 추정)과 연간 6억 3,100만 톤(초당 약 20.0톤 추정)의 음식이 버려집니다.",
+    mealsCounter: {
+      label: "가정에서 버려지는 끼니 (추정)",
+      staticValue: "초당 약 11,574끼",
+      unit: "끼니",
+      basis: "하루 10억 끼 이상 기준 · 초당 환산 추정치",
+    },
+    tonnesCounter: {
+      label: "가정에서 버려지는 음식 무게 (추정)",
+      staticValue: "초당 약 20.0톤",
+      unit: "톤",
+      basis: "연간 6.31억 톤 기준 · 초당 환산 추정치",
+    },
+    stats: [
+      { value: "60%", label: "전 세계 음식 낭비 중 가정에서 발생하는 비중" },
+      { value: "79kg", label: "집에서 한 사람이 1년에 버리는 음식 (평균)" },
+      { value: "8–10%", label: "전 세계 온실가스 중 음식 손실·낭비 비중" },
+    ],
+    sourcePrefix: "출처:",
+    sourceTitle: "유엔환경계획(UNEP) 음식물 쓰레기 지수 보고서 2024",
+    sourceNote: " (2022년 기준). 실시간 수치는 공개 통계의 일간·연간 값을 초 단위로 환산한 추정치입니다.",
+  },
+  method: {
+    eyebrow: "어떻게 줄이나요",
+    title: "사 온 재료, 남김없이 쓰는 세 단계",
+    body: "음식 낭비를 줄이는 일은 지금 냉장고에 무엇이 있는지 보고, 기한 안에 쓸 레시피로 바로 이어지는 흐름에서 시작합니다.",
+    steps: [
+      {
+        emoji: "🧊",
+        title: "냉장고 재료 관리",
+        body: "사 온 재료를 보관 칸과 유통기한별로 정리해 둡니다. 기한이 가까워지면 미리 알려 주어 냉장고 안쪽에서 잊히는 재료를 줄입니다.",
+      },
+      {
+        emoji: "🍳",
+        title: "있는 재료로 만들 레시피",
+        body: "냉장고에 있는 재료, 특히 먼저 써야 할 재료를 기준으로 지금 만들 수 있는 레시피를 찾습니다. 알레르기와 식단 기준도 함께 확인합니다.",
+      },
+      {
+        emoji: "♻️",
+        title: "남김없이 요리하고 정리",
+        body: "단계별 안내와 음성 요리 모드로 편하게 만들고, 부족한 재료는 AI 요리 도우미와 바꿔 씁니다. 요리가 끝나면 쓴 재료를 정리해 다음 식사로 이어갑니다.",
+      },
+    ],
   },
   factsLabel: "Keep Cook 한눈에",
   facts: [
@@ -200,40 +291,14 @@ const ko: LandingCopy = {
     { value: "약 7,063편", label: "자체 레시피" },
     { value: "666편+", label: "유튜브 기반 레시피" },
   ],
-  problem: {
-    eyebrow: "문제와 해결",
-    title: "요리를 막는 세 가지를 풉니다",
-    problemLabel: "문제",
-    solutionLabel: "Keep Cook",
-    rows: [
-      {
-        emoji: "🥬",
-        problem: "집에 있는 재료는 남아서 버려지고, 무엇을 만들지 매번 검색해야 합니다.",
-        solution:
-          "냉장고에 있는 재료를 정확히 알아보고, 그 재료로 만들 수 있는 레시피를 찾아 줍니다.",
-      },
-      {
-        emoji: "🥜",
-        problem:
-          "알레르기·종교·식단이 있으면 재료를 하나하나 확인해야 합니다. 레시피마다 재료 이름도 제각각입니다.",
-        solution:
-          "어떤 나라 말로 쓴 레시피든, 유튜브에서 가져온 레시피든 같은 기준으로 알레르기와 식단을 확인합니다.",
-      },
-      {
-        emoji: "🎬",
-        problem: "요리 영상은 따라 하기 어렵고, 언어 장벽이 있습니다.",
-        solution: "단계마다 해당 장면만 재생하고, 레시피를 7개 언어로 번역해 보여 줍니다.",
-      },
-    ],
-  },
   features: {
     eyebrow: "핵심 기능",
-    title: "냉장고에서 식탁까지, 한 앱에서",
+    title: "냉장고 관리부터 식탁까지, 한 앱에서",
     items: [
       {
         emoji: "🧊",
-        title: "냉장고 재료 → 레시피",
-        body: "가진 재료를 기록해 두면, 그 재료로 지금 만들 수 있는 레시피를 보여 줍니다.",
+        title: "냉장고 재료 관리 · 유통기한",
+        body: "가진 재료를 보관 칸과 유통기한별로 정리해 두고, 먼저 써야 할 재료로 지금 만들 수 있는 레시피로 바로 이어집니다.",
       },
       {
         emoji: "🌍",
@@ -263,34 +328,48 @@ const ko: LandingCopy = {
     body: "개발 환경의 레시피 데이터로 찍은 iOS 화면입니다. 출시 전이라 바뀔 수 있습니다.",
     items: [
       {
+        id: "fridge",
         // Re-shot 2026-12-03 (r2, app 2956c0f2): storage "우리 집 냉장고", icons match the items.
-        src: "/landing/fridge-ko.webp",
+        src: "landing/fridge-ko.webp",
+        darkSrc: null,
         placeholderEmoji: "🧊",
         alt: "냉장고 재료 화면. 우리 집 냉장고, 재료 7개(달걀·배추김치·양파·우유·사과·대파·두부)와 남은 보관 기간",
         title: "냉장고 재료",
         caption: "가진 재료와 유통기한을 한눈에 봅니다",
       },
       {
-        src: "/landing/recipe-source-ko.webp",
+        id: "recipe",
+        src: "landing/recipe-source-ko.webp",
+        darkSrc: null,
+        placeholderEmoji: "🍳",
         alt: "레시피 상세 화면. 집에서 만드는 캐슈넛 닭고기 볶음, 저탄수·고단백 1인분 기준 표시, 원문 표시, 재료 보기와 요리 시작 버튼",
         title: "레시피 상세",
         caption: "원 출처와 식단 표시를 함께 보여 줍니다",
       },
       {
-        src: "/landing/allergy-warning-ko.webp",
+        id: "allergy",
+        src: "landing/allergy-warning-ko.webp",
+        darkSrc: null,
+        placeholderEmoji: "🛡️",
         alt: "레시피 상세 화면의 알레르기 경고. '내 알레르기 재료가 3개 있어요'(김밥·튀김가루·치즈의 우유)와 대체 재료 묻기 버튼, 재료 줄의 '내 알레르기: 우유' 표시",
         title: "알레르기 경고",
         caption: "레시피 속 내 알레르기 재료를 바로 알려 줍니다",
       },
       {
-        src: "/landing/assistant-ko.webp",
+        id: "assistant",
+        src: "landing/assistant-ko.webp",
+        darkSrc: null,
+        placeholderEmoji: "💬",
         // Re-shot 2026-12-03 (r3, app 2956c0f2).
         alt: "AI 요리 도우미 대화 화면. 김치찌개 레시피를 알려 달라는 요청에 알레르기로 맞지 않는 4개를 빼고 레시피 카드 세 개로 답하며, 우유 성분이 들어 있을 수 있다고 알림",
         title: "AI 요리 도우미",
         caption: "대화로 찾은 레시피를 알레르기에 맞춰 카드로 보여 줍니다",
       },
       {
-        src: "/landing/cooking-ko.webp",
+        id: "voice",
+        src: "landing/cooking-ko.webp",
+        darkSrc: null,
+        placeholderEmoji: "🎙️",
         alt: "요리 모드 화면. 큰 단계 번호와 문장, 아래에 이전·마이크·다음 버튼",
         title: "음성 요리 모드",
         caption: "단계를 크게 보여 주고 말로 묻습니다",
@@ -391,7 +470,7 @@ const ko: LandingCopy = {
     // Founder note approved for publishing by the owner (2026-12-03, via the coordinator).
     body: [
       "팔미에랩(Palmier Lab)은 유현우가 혼자 세운 회사입니다. 작더라도 분명한 가치를 세상에 더하는 일에 관심을 두고, 제품 기획부터 앱과 서버 개발까지 직접 합니다.",
-      "Keep Cook 은 팔미에랩의 프로젝트로, 집에 있는 재료로 매일의 식사를 덜 고민하게 하자는 데서 출발했습니다.",
+      "Keep Cook 은 팔미에랩의 프로젝트로, 집에서 버려지는 음식을 줄이고 집에 있는 재료로 매일의 식사를 덜 고민하게 하자는 데서 출발했습니다.",
     ],
     githubLabel: "GitHub",
   },
@@ -414,7 +493,7 @@ const ko: LandingCopy = {
       { href: "/terms?lang=ko", label: "이용약관" },
     ],
     draftTag: "시행 전 초안",
-    note: "Keep Cook 은 팔미에랩(Palmier Lab)이 만드는 요리 앱입니다.",
+    note: "Keep Cook 은 팔미에랩(Palmier Lab)이 만드는 냉장고 재료 관리·레시피 앱입니다.",
   },
 };
 
@@ -423,14 +502,14 @@ const en: LandingCopy = {
     title: "Keep Cook | Palmier Lab",
     description: siteMeta.en.description,
   },
-
   header: {
     byline: "by Palmier Lab",
     nav: [
+      { href: "#mission", label: "Why" },
+      { href: "#how-it-works", label: "How it works" },
       { href: "#features", label: "Features" },
       { href: "#screens", label: "Screens" },
       { href: "#safety", label: "Principles" },
-      { href: "#status", label: "Status" },
       { href: "#about", label: "Company" },
     ],
     langButton: "KO",
@@ -440,12 +519,12 @@ const en: LandingCopy = {
   },
   hero: {
     status: "Preparing for launch",
-    titleLines: ["Turn what's in your fridge", "into tonight's recipe"],
+    titleLines: ["Waste less food,", "starting in your fridge"],
     body:
-      "Keep Cook is a cooking app in seven languages that turns the ingredients you already have into recipes. It filters out recipes that don't fit your allergies or diet, and an AI cooking assistant walks you through every step.",
-    primary: "Explore the product",
+      "Keep Cook started with one goal: reducing the food wasted at home. Track what's in your fridge and when it expires, find recipes for what should be cooked first, and finish ingredients before they spoil — with allergy safety and an AI cooking companion in seven languages.",
+    primary: "Why we started",
     secondary: "View app screens",
-    fridgeTitle: "My fridge",
+    fridgeTitle: "In your fridge",
     fridgeItems: [
       { emoji: "🍗", name: "Chicken breast" },
       { emoji: "🥜", name: "Cashews" },
@@ -453,10 +532,65 @@ const en: LandingCopy = {
       { emoji: "🥕", name: "Carrot" },
       { emoji: "🧅", name: "Onion" },
     ],
-    fridgeResult: "You can cook",
+    fridgeResult: "Cook with what you have",
     fridgeResultTitle: "Homestyle Cashew Chicken",
-    phoneAlt: "Keep Cook recipe detail screen: Homestyle Cashew Chicken",
+    phoneSrc: "landing/recipe-en.webp",
+    phoneDarkSrc: null,
+    phoneAlt: "Keep Cook recipe detail screen in English: Homestyle Cashew Chicken",
     storeBadges: ["Coming to the App Store", "Coming to Google Play"],
+  },
+  mission: {
+    eyebrow: "Why we started",
+    title: "Most food waste happens at home",
+    body:
+      "Every day, forgotten ingredients expire quietly at the back of the fridge — carrying the water, energy, and greenhouse gas emissions used to grow and ship them. Keep Cook was built to help reduce that everyday waste at home.",
+    counterBadgeStatic: "Global household average · Est.",
+    counterBadgeLive: "Estimated · Since you opened this page",
+    counterScope: "Households worldwide",
+    counterScreenReaderSummary:
+      "According to the UN Environment Programme Food Waste Index Report 2024, households worldwide waste at least 1 billion meals a day (an estimated 11,574 meals per second) and 631 million tonnes of food a year (an estimated 20.0 tonnes per second).",
+    mealsCounter: {
+      label: "Meals wasted at home (est.)",
+      staticValue: "~11,574 / sec",
+      unit: "meals",
+      basis: "Per-second estimate from 1B+ household meals/day",
+    },
+    tonnesCounter: {
+      label: "Household food wasted (est.)",
+      staticValue: "~20.0 t / sec",
+      unit: "tonnes",
+      basis: "Per-second estimate from 631M tonnes/year",
+    },
+    stats: [
+      { value: "60%", label: "of global food waste comes from households" },
+      { value: "79 kg", label: "wasted at home per person every year" },
+      { value: "8–10%", label: "of global greenhouse gas emissions from food loss and waste" },
+    ],
+    sourcePrefix: "Source:",
+    sourceTitle: "UN Environment Programme (UNEP), Food Waste Index Report 2024",
+    sourceNote: " (2022 data). Live numbers are per-second estimates converted from published daily and annual figures.",
+  },
+  method: {
+    eyebrow: "How it works",
+    title: "Three steps to use what you buy",
+    body: "Cutting food waste starts with seeing what you already have and turning it into tonight's meal before it spoils.",
+    steps: [
+      {
+        emoji: "🧊",
+        title: "Manage what's in your fridge",
+        body: "Keep groceries organized by storage compartment and expiry date, with timely reminders so ingredients aren't forgotten in the back.",
+      },
+      {
+        emoji: "🍳",
+        title: "Find recipes for what you have",
+        body: "Start from the ingredients already at home — prioritizing what needs to be used first — while checking every recipe against your allergies and diet.",
+      },
+      {
+        emoji: "♻️",
+        title: "Cook through and waste less",
+        body: "Follow clear steps or voice mode, swap missing items with the AI cooking companion, and update what you used when you finish.",
+      },
+    ],
   },
   factsLabel: "Keep Cook at a glance",
   facts: [
@@ -465,40 +599,14 @@ const en: LandingCopy = {
     { value: "~7,063", label: "in-house recipes" },
     { value: "666+", label: "YouTube-based recipes" },
   ],
-  problem: {
-    eyebrow: "Problem & solution",
-    title: "Three things that keep people from cooking",
-    problemLabel: "Problem",
-    solutionLabel: "Keep Cook",
-    rows: [
-      {
-        emoji: "🥬",
-        problem: "Food at home goes to waste, and deciding what to cook means searching all over again, every time.",
-        solution:
-          "Keep Cook recognizes what's in your fridge and finds recipes you can make with it.",
-      },
-      {
-        emoji: "🥜",
-        problem:
-          "People with allergies or religious and dietary restrictions have to check every ingredient by hand — and every recipe names ingredients differently.",
-        solution:
-          "Whatever language a recipe is written in, and wherever it comes from — including YouTube — Keep Cook checks it for allergies and diets the same way.",
-      },
-      {
-        emoji: "🎬",
-        problem: "Cooking videos are hard to follow, especially in a language you don't speak.",
-        solution: "Each step plays only its matching scene from the video, and recipes are translated into seven languages.",
-      },
-    ],
-  },
   features: {
     eyebrow: "Key features",
-    title: "From fridge to table, in one app",
+    title: "From fridge inventory to the table",
     items: [
       {
         emoji: "🧊",
-        title: "From your fridge to recipes",
-        body: "Keep track of what you have, and Keep Cook shows you what you can cook with it right now.",
+        title: "Fridge inventory & expiry tracking",
+        body: "Keep track of what you have by compartment and expiration date, then jump straight to recipes that use what should be cooked first.",
       },
       {
         emoji: "🌍",
@@ -525,41 +633,55 @@ const en: LandingCopy = {
   screens: {
     eyebrow: "App screens",
     title: "Real screens from the app",
-    body: "iOS screenshots taken with recipe data from our development environment. Some screens are in Korean, and details may change before launch.",
+    body: "iOS screenshots taken with recipe data from our development environment. Details may change before launch.",
     items: [
       {
-        src: "/landing/fridge-ko.webp",
+        id: "fridge",
+        src: "landing/fridge-en.webp",
+        darkSrc: "landing/fridge-en-dark.webp",
         placeholderEmoji: "🧊",
-        alt: "Fridge screen in Korean: a home fridge with 7 ingredients (egg, napa cabbage kimchi, onion, milk, apple, green onion, tofu) and the days left for each",
+        alt: "Fridge screen in English showing Berry Corner storage with Fridge, Freezer, Fresh and Door tabs, Expiry sort, and an expired saved egg item (labeled '달걀모') with swipe guidance to mark used up or discard",
         title: "Your fridge",
         caption: "What you have and when it expires, at a glance",
       },
       {
-        src: "/landing/recipe-en.webp",
-        alt: "Recipe detail screen with original-source mark, low-carb and high-protein labels, and Ingredients and Start cooking buttons",
+        id: "recipe",
+        src: "landing/recipe-en.webp",
+        darkSrc: null,
+        placeholderEmoji: "🍳",
+        alt: "Recipe detail screen in English: Homestyle Cashew Chicken with original-source mark, low-carb and high-protein per-serving labels, and Ingredients and Start cooking buttons",
         title: "Recipe detail",
         caption: "Original source and diet labels at a glance",
       },
       {
-        src: "/landing/allergy-warning-ko.webp",
-        alt: "Allergy warning on a recipe screen (Korean): 'three of your allergy ingredients are here' (milk in the gimbap, batter mix and cheese), an 'ask for substitutes' button, and the ingredient row marked 'my allergy: milk'",
+        id: "allergy",
+        src: "landing/allergy-warning-en.webp",
+        darkSrc: "landing/allergy-warning-en-dark.webp",
+        placeholderEmoji: "🛡️",
+        alt: "Allergy warning on an English recipe screen: '3 ingredients with your allergies' listing Gimbap Roll, Frying Mix and Cheese with milk notes, an 'Ask for substitutes' link, and 'May contain milk' badges on ingredient rows",
         title: "Allergy warning",
         caption: "Flags your allergens inside the recipe itself",
       },
       {
-        src: "/landing/assistant-ko.webp",
-        alt: "AI assistant chat (Korean): asked for kimchi stew recipes, it leaves out 4 that don't fit the user's allergies, answers with three recipe cards and notes that some may contain milk",
+        id: "assistant",
+        src: "landing/assistant-en.webp",
+        darkSrc: "landing/assistant-en-dark.webp",
+        placeholderEmoji: "💬",
+        alt: "AI cooking assistant chat in English: asked 'Give me a kimchi stew recipe', it replies with recipe cards including Kimchi Stew, Hearty Tofu Kimchi Stew and Perfect Pork Kimchi Stew alongside missing-ingredient counts",
         title: "AI cooking assistant",
-        caption: "Recipes you find in chat appear as cards, with your allergies applied",
+        caption: "Recipes you find in chat appear as cards, with your fridge and allergies applied",
       },
       {
-        src: "/landing/cooking-ko.webp",
-        alt: "Cooking mode (Korean): a large step number and sentence, with Previous, microphone and Next buttons",
+        id: "voice",
+        src: "landing/cooking-en.webp",
+        darkSrc: "landing/cooking-en-dark.webp",
+        placeholderEmoji: "🎙️",
+        alt: "Voice cooking mode in English for Homestyle Cashew Chicken step 1 of 6: step photo, large clear instructions, ingredient chips, and Previous, microphone and Next buttons",
         title: "Voice cooking mode",
         caption: "Large, clear steps — and you can ask by voice",
       },
     ],
-    placeholderText: "New screenshot coming",
+    placeholderText: "English capture coming soon",
   },
   languages: {
     eyebrow: "7 languages",
@@ -652,7 +774,7 @@ const en: LandingCopy = {
     // Founder note approved for publishing by the owner (2026-12-03, via the coordinator).
     body: [
       "Palmier Lab is a one-person company in Seoul, founded by Hyunwoo Yu to build things that create real value. Everything from product design to the app and the server is built by the founder.",
-      "Keep Cook is a Palmier Lab project. It started from an everyday question: what can I cook with what I already have?",
+      "Keep Cook is a Palmier Lab project. It started from a simple goal: waste less food at home by making it easier to cook with what you already have.",
     ],
     githubLabel: "GitHub",
   },
@@ -677,7 +799,7 @@ const en: LandingCopy = {
       { href: "/terms", label: "Terms of Service" },
     ],
     draftTag: "Draft, not yet in effect",
-    note: "Keep Cook is a cooking app made by Palmier Lab.",
+    note: "Keep Cook is a fridge-management and cooking app made by Palmier Lab.",
   },
 };
 

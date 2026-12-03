@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { MobileInstallCta } from "./AppInstallCta";
 import { useI18n } from "../lib/i18n";
+import { publicAsset } from "../lib/publicAsset";
 import type { Lang } from "../lib/translations";
 
 type InstallCopy = {
@@ -236,7 +237,7 @@ export function InstallPage(): JSX.Element {
             <span className="install-clean-float install-clean-float--leaf-a" />
             <span className="install-clean-float install-clean-float--leaf-b" />
             <span className="install-clean-float install-clean-float--pea" />
-            <img className="install-clean-hero-shot" src="/install-picks-card.png" alt="" />
+            <img className="install-clean-hero-shot" src={publicAsset("install-picks-card.png")} alt="" />
           </div>
         </section>
 

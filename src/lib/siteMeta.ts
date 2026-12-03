@@ -31,26 +31,26 @@ export const siteMeta: Readonly<Record<UiLanguage, SiteMeta>> = {
   en: {
     htmlLang: "en",
     url: `${siteUrl}/`,
-    title: "Keep Cook · Turn what's in your fridge into tonight's recipe",
+    title: "Keep Cook · Waste less food, starting in your fridge",
     description:
-      "Keep Cook by Palmier Lab is a cooking app in 7 languages that turns what's in your fridge into recipes, filtering for allergies and diets, with an AI cooking companion. Preparing for launch.",
+      "Keep Cook by Palmier Lab helps cut household food waste: manage what's in your fridge, turn ingredients you already have into recipes in 7 languages, filter for allergies and diets, and cook with an AI companion. Preparing for launch.",
     locale: "en_US",
     alternateLocale: "ko_KR",
     image: `${siteUrl}/og/keepcook-og-en.png`,
     imageAlt:
-      "Keep Cook by Palmier Lab: Turn what's in your fridge into tonight's recipe. 7 languages, allergy and diet aware, AI cooking companion. Preparing for launch.",
+      "Keep Cook by Palmier Lab: Waste less food, starting in your fridge. Fridge management, 7 languages, allergy and diet aware, AI cooking companion. Preparing for launch.",
   },
   ko: {
     htmlLang: "ko",
     url: `${siteUrl}/?lang=ko`,
-    title: "Keep Cook · 냉장고 속 재료가 오늘의 레시피가 됩니다",
+    title: "Keep Cook · 집에서 버려지는 음식을 냉장고에서부터 줄입니다",
     description:
-      "Keep Cook 은 냉장고에 있는 재료로 무엇을 만들지 알려 주는 7개 언어 요리 앱입니다. 알레르기·식단에 맞지 않는 레시피는 거르고, AI 요리 도우미가 단계마다 함께합니다. 출시 준비 중.",
+      "Keep Cook 은 집에서 버려지는 음식을 줄이기 위해 만든 7개 언어 냉장고 관리·레시피 앱입니다. 냉장고 재료와 보관 기한을 관리하고 있는 재료로 만들 레시피를 찾으며, 알레르기·식단 안전과 AI 요리 도우미를 함께 제공합니다. 출시 준비 중.",
     locale: "ko_KR",
     alternateLocale: "en_US",
     image: `${siteUrl}/og/keepcook-og-ko.png`,
     imageAlt:
-      "Keep Cook by 팔미에랩 (Palmier Lab): 냉장고 속 재료가 오늘의 레시피가 됩니다. 7개 언어, 알레르기·식단 안전, AI 요리 도우미. 출시 준비 중.",
+      "Keep Cook by 팔미에랩 (Palmier Lab): 집에서 버려지는 음식을 냉장고에서부터 줄입니다. 냉장고 관리, 7개 언어, 알레르기·식단 안전, AI 요리 도우미. 출시 준비 중.",
   },
 };
 

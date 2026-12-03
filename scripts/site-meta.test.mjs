@@ -36,8 +36,8 @@ describe("static link-preview tags in the build", () => {
     expect(ko).toContain('<html lang="ko"');
     expect(metaContent(en, "property", "og:locale")).toBe("en_US");
     expect(metaContent(ko, "property", "og:locale")).toBe("ko_KR");
-    expect(metaContent(en, "name", "description")).toMatch(/cooking app in 7 languages/);
-    expect(metaContent(ko, "name", "description")).toMatch(/7개 언어 요리 앱/);
+    expect(metaContent(en, "name", "description")).toMatch(/household food waste.*7 languages/);
+    expect(metaContent(ko, "name", "description")).toMatch(/버려지는 음식을 줄이기.*7개 언어/);
     for (const html of [en, ko]) {
       expect(metaContent(html, "name", "twitter:card")).toBe("summary_large_image");
       expect(metaContent(html, "property", "og:type")).toBe("website");

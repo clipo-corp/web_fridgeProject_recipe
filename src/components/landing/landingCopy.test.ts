@@ -29,12 +29,15 @@ describe("landing copy", () => {
   it("keeps Korean and English in step section by section", () => {
     const { ko, en } = landingCopy;
     expect(en.header.nav.map((item) => item.href)).toEqual(ko.header.nav.map((item) => item.href));
+    expect(en.mission.stats.map((stat) => stat.value.replace(/\s+/g, ""))).toEqual(
+      ko.mission.stats.map((stat) => stat.value.replace(/\s+/g, "")),
+    );
+    expect(en.method.steps.map((step) => step.emoji)).toEqual(ko.method.steps.map((step) => step.emoji));
     expect(en.facts).toHaveLength(ko.facts.length);
-    expect(en.problem.rows.map((row) => row.emoji)).toEqual(ko.problem.rows.map((row) => row.emoji));
     expect(en.features.items.map((item) => item.emoji)).toEqual(
       ko.features.items.map((item) => item.emoji),
     );
-    expect(en.screens.items).toHaveLength(ko.screens.items.length);
+    expect(en.screens.items.map((item) => item.id)).toEqual(ko.screens.items.map((item) => item.id));
     expect(en.languages.items.map((item) => item.lang)).toEqual(
       ko.languages.items.map((item) => item.lang),
     );
@@ -42,7 +45,6 @@ describe("landing copy", () => {
     expect(en.footer.legalLinks.map((link) => link.href.split("?")[0])).toEqual(
       ko.footer.legalLinks.map((link) => link.href.split("?")[0]),
     );
-    expect(en.screens.items.map((item) => item.src === null)).toEqual(ko.screens.items.map((item) => item.src === null));
     expect(en.hero.storeBadges).toHaveLength(ko.hero.storeBadges.length);
   });
 
@@ -88,14 +90,25 @@ describe("landing copy", () => {
     expect(landingCopy.en.status.steps.at(-1)?.detail).toBe("");
   });
 
-  it("describes what users get, not internal logic (owner, 2026-12-03)", () => {
+  it("describes what users get, not internal logic or AI model names (owner, 2026-12-03)", () => {
     const text = [allStrings(landingCopy), allStrings(siteMeta)].flat().join("\n");
     expect(text).not.toMatch(
-      /마스터|고유 ID|표준 ID|표준 재료|엔진|보류|알레르기 코드|자체 개발|맞추기|관문|오연결|master ingredient|unique ID|standard ID|matching engine|in-house engine|holds back|allergen code|mismatch|release criteria/i,
+      /마스터|고유 ID|표준 ID|표준 재료|엔진|보류|알레르기 코드|자체 개발|맞추기|관문|오연결|master ingredient|unique ID|standard ID|matching engine|in-house engine|holds back|allergen code|mismatch|release criteria|gemini|gpt-|claude|vertex ai|openai/i,
     );
     // The allergen count stays as in the fact sheet, in user words.
     expect(landingCopy.ko.facts).toContainEqual({ value: "28가지", label: "알레르기 유발 식품" });
     expect(landingCopy.en.facts).toContainEqual({ value: "28", label: "common food allergens" });
+  });
+
+  it("cites UNEP 2024 and marks live food-waste counters as estimates in both languages", () => {
+    expect(landingCopy.en.mission.sourceTitle).toContain("UNEP");
+    expect(landingCopy.en.mission.sourceTitle).toContain("2024");
+    expect(landingCopy.en.mission.sourceNote).toMatch(/estimate/i);
+    expect(landingCopy.en.mission.counterBadgeLive).toMatch(/estimate/i);
+    expect(landingCopy.ko.mission.sourceTitle).toContain("UNEP");
+    expect(landingCopy.ko.mission.sourceTitle).toContain("2024");
+    expect(landingCopy.ko.mission.sourceNote).toContain("추정");
+    expect(landingCopy.ko.mission.counterBadgeLive).toContain("추정");
   });
 
   it("never shows an unfilled blank (release A shows confirmed facts only)", () => {
@@ -126,18 +139,26 @@ describe("landing copy", () => {
     expect(landingCopy.en.status.waitlist.consentAfter).toContain("Required");
   });
 
-  it("shows the re-shot fridge screen first, then the other real captures", () => {
-    // Fridge screen re-shot 2026-12-03 (r2); the AI chat capture stays the earlier one.
-    for (const copy of Object.values(landingCopy)) {
-      expect(copy.screens.items[0]?.src).toBe("/landing/fridge-ko.webp");
-      expect(copy.screens.items.every((item) => item.src !== null)).toBe(true);
-      expect(copy.screens.items.some((item) => item.src === "/landing/assistant-ko.webp")).toBe(true);
+  it("keeps language-specific app screenshots separated (EN uses English captures, KO uses Korean captures)", () => {
+    // Korean page has all 5 real Korean captures.
+    expect(landingCopy.ko.screens.items[0]?.src).toBe("landing/fridge-ko.webp");
+    expect(landingCopy.ko.screens.items.every((item) => item.src !== null && item.src.endsWith("-ko.webp"))).toBe(true);
+    expect(landingCopy.ko.hero.phoneSrc).toBe("landing/recipe-source-ko.webp");
+
+    // English page has all 5 real English captures (and dark variants where captured), never -ko.webp.
+    expect(landingCopy.en.hero.phoneSrc).toBe("landing/recipe-en.webp");
+    expect(landingCopy.en.screens.items[0]?.src).toBe("landing/fridge-en.webp");
+    expect(landingCopy.en.screens.items.every((item) => item.src !== null && item.src.endsWith("-en.webp"))).toBe(true);
+    for (const item of landingCopy.en.screens.items) {
+      if (item.darkSrc) {
+        expect(item.darkSrc).toMatch(/-en-dark\.webp$/);
+      }
     }
   });
 
   it("uses no YouTube creator frame among the app screens", () => {
     for (const copy of Object.values(landingCopy)) {
-      expect(copy.screens.items.map((item) => item.src)).not.toContain("/landing/scene-ko.webp");
+      expect(copy.screens.items.map((item) => item.src)).not.toContain("landing/scene-ko.webp");
     }
   });
 

@@ -25,7 +25,8 @@ describe("introduction page, release A", () => {
   it("opens in English for a first-time visitor", () => {
     const html = render("");
     expect(html).toContain('lang="en"');
-    expect(html).toContain("Turn what&#x27;s in your fridge");
+    expect(html).toContain("Waste less food,");
+    expect(html).toContain("starting in your fridge");
   });
 
   it("ignores an auto-detected Korean value but keeps a chosen one", () => {
@@ -64,11 +65,22 @@ describe("introduction page, release A", () => {
       expect(html).not.toMatch(/우편번호|Postal code|통신판매업|Mail-order/);
     });
 
-    it(`shows only real app screenshots, no empty slot (${lang})`, () => {
+    it(`renders language-specific app screenshots with lazy loading (${lang})`, () => {
       const html = render(search);
       expect(html.match(/class="lp-screen"/g)).toHaveLength(5);
-      expect(html).toContain('src="/landing/fridge-ko.webp"');
       expect(html).not.toContain("lp-phone--placeholder");
+      expect(html.match(/loading="lazy"/g)).toHaveLength(5);
+      if (lang === "ko") {
+        expect(html).toContain('src="/landing/fridge-ko.webp"');
+        expect(html).not.toContain("-en.webp");
+      } else {
+        expect(html).toContain('src="/landing/fridge-en.webp"');
+        expect(html).toContain('src="/landing/recipe-en.webp"');
+        expect(html).toContain('src="/landing/allergy-warning-en.webp"');
+        expect(html).toContain('src="/landing/assistant-en.webp"');
+        expect(html).toContain('src="/landing/cooking-en.webp"');
+        expect(html).not.toContain("-ko.webp");
+      }
     });
 
     it(`has no sign-up form and no policy links while they are off (${lang})`, () => {
@@ -94,11 +106,16 @@ describe("introduction page, release A", () => {
       // Decorative motion pieces stay out of the accessibility tree.
       expect(html).toMatch(/<div class="lp-backdrop" aria-hidden="true">/);
       expect(html).toMatch(/<div class="lp-screens__track" aria-hidden="true"/);
-      // Reading order is unchanged: h1, then the section headings in page order.
+      // Mission waste counter renders static verified estimates before motion runs.
+      expect(html).toContain("UNEP");
+      expect(html).toContain("https://www.unep.org/resources/publication/food-waste-index-report-2024");
+      expect(html).not.toContain('data-live="true"');
+      // Reading order: hero -> mission -> method -> features -> screens -> languages -> safety -> status -> about.
       const headings = [...html.matchAll(/<h([12]) id="(lp-[a-z]+-title)"/g)].map((m) => m[2]);
       expect(headings).toEqual([
         "lp-hero-title",
-        "lp-problem-title",
+        "lp-mission-title",
+        "lp-method-title",
         "lp-features-title",
         "lp-screens-title",
         "lp-languages-title",

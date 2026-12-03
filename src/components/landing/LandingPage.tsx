@@ -1,10 +1,13 @@
 import { useRef, type CSSProperties } from "react";
 import { Check, Github } from "lucide-react";
 import { company } from "../../lib/companyInfo";
+import { publicAsset } from "../../lib/publicAsset";
+import { useTheme } from "../../lib/theme";
 import { CompanyDetails, SiteFooter, SiteTopBar, useSitePage } from "../site/SiteChrome";
-import { landingCopy, type LandingCopy } from "./landingCopy";
+import { landingCopy, type LandingCopy, type ScreenItem } from "./landingCopy";
 import { useLandingMotion } from "./useLandingMotion";
 import { WaitlistForm } from "./WaitlistForm";
+import { WasteCounter } from "./WasteCounter";
 
 /**
  * Company and product introduction (the site's front door).
@@ -19,6 +22,8 @@ export function LandingPage(): JSX.Element {
     description: landingCopy[language].meta.description,
     path: "/",
   }));
+  const { resolved } = useTheme();
+  const isDark = resolved === "dark";
   const copy = landingCopy[lang];
   const rootRef = useRef<HTMLDivElement>(null);
   useLandingMotion(rootRef);
@@ -32,11 +37,12 @@ export function LandingPage(): JSX.Element {
       </div>
       <SiteTopBar lang={lang} onSwitchLanguage={switchLanguage} nav={copy.header.nav} />
       <main id="lp-main">
-        <Hero copy={copy} />
+        <Hero copy={copy} isDark={isDark} />
+        <Mission copy={copy} lang={lang} />
+        <HowItWorks copy={copy} />
         <Facts copy={copy} />
-        <ProblemSolution copy={copy} />
         <Features copy={copy} />
-        <Screens copy={copy} />
+        <Screens copy={copy} isDark={isDark} />
         <Languages copy={copy} />
         <Safety copy={copy} />
         <LaunchStatus copy={copy} lang={lang} />
@@ -45,6 +51,11 @@ export function LandingPage(): JSX.Element {
       <SiteFooter lang={lang} />
     </div>
   );
+}
+
+function resolveScreenSrc(item: Pick<ScreenItem, "src" | "darkSrc">, isDark: boolean): string | null {
+  const chosen = isDark && item.darkSrc ? item.darkSrc : item.src;
+  return chosen ? publicAsset(chosen) : null;
 }
 
 function SectionHead({
@@ -75,8 +86,9 @@ function SectionHead({
   );
 }
 
-function Hero({ copy }: { readonly copy: LandingCopy }): JSX.Element {
+function Hero({ copy, isDark }: { readonly copy: LandingCopy; readonly isDark: boolean }): JSX.Element {
   const hero = copy.hero;
+  const heroPhoneSrc = publicAsset(isDark && hero.phoneDarkSrc ? hero.phoneDarkSrc : hero.phoneSrc);
   return (
     <section className="lp-hero" aria-labelledby="lp-hero-title">
       <div className="lp-wrap lp-hero__grid">
@@ -95,7 +107,7 @@ function Hero({ copy }: { readonly copy: LandingCopy }): JSX.Element {
           </h1>
           <p className="lp-hero__body lp-enter lp-enter--4">{hero.body}</p>
           <div className="lp-hero__actions lp-enter lp-enter--5">
-            <a className="lp-button" href="#features">
+            <a className="lp-button" href="#mission">
               {hero.primary}
             </a>
             <a className="lp-link" href="#screens">
@@ -115,11 +127,12 @@ function Hero({ copy }: { readonly copy: LandingCopy }): JSX.Element {
             <span className="lp-hero__shadow" aria-hidden="true" />
             <figure className="lp-phone lp-phone--hero">
               <img
-                src={copy.screens.items.find((item) => item.src?.includes("/recipe-"))?.src ?? undefined}
+                src={heroPhoneSrc}
                 alt={hero.phoneAlt}
                 width={540}
                 height={1174}
-                fetchPriority="high"
+                loading="eager"
+                decoding="async"
               />
             </figure>
           </div>
@@ -149,6 +162,55 @@ function Hero({ copy }: { readonly copy: LandingCopy }): JSX.Element {
   );
 }
 
+function Mission({ copy, lang }: { readonly copy: LandingCopy; readonly lang: LandingLang }): JSX.Element {
+  const mission = copy.mission;
+  return (
+    <section id="mission" className="lp-section lp-section--mission" data-tone="green" aria-labelledby="lp-mission-title">
+      <div className="lp-wrap">
+        <SectionHead
+          id="lp-mission-title"
+          eyebrow={mission.eyebrow}
+          title={mission.title}
+          body={mission.body}
+        />
+        <WasteCounter mission={mission} lang={lang} />
+      </div>
+    </section>
+  );
+}
+
+function HowItWorks({ copy }: { readonly copy: LandingCopy }): JSX.Element {
+  const method = copy.method;
+  return (
+    <section id="how-it-works" className="lp-section lp-section--method" aria-labelledby="lp-method-title">
+      <div className="lp-wrap">
+        <SectionHead
+          id="lp-method-title"
+          eyebrow={method.eyebrow}
+          title={method.title}
+          body={method.body}
+        />
+        <ol className="lp-flow">
+          {method.steps.map((step, index) => (
+            <li key={step.title} className="lp-card lp-flow__step" data-reveal="">
+              <div className="lp-flow__top">
+                <span className="lp-tile" aria-hidden="true">
+                  {step.emoji}
+                </span>
+                <span className="lp-feature__index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <h3 className="lp-h3">{step.title}</h3>
+              <p className="lp-body">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 function Facts({ copy }: { readonly copy: LandingCopy }): JSX.Element {
   return (
     <section className="lp-facts" aria-label={copy.factsLabel}>
@@ -166,37 +228,6 @@ function Facts({ copy }: { readonly copy: LandingCopy }): JSX.Element {
           </div>
         ))}
       </dl>
-    </section>
-  );
-}
-
-function ProblemSolution({ copy }: { readonly copy: LandingCopy }): JSX.Element {
-  const problem = copy.problem;
-  return (
-    <section className="lp-section" aria-labelledby="lp-problem-title">
-      <div className="lp-wrap">
-        <SectionHead id="lp-problem-title" eyebrow={problem.eyebrow} title={problem.title} />
-        <ol className="lp-ps">
-          {problem.rows.map((row) => (
-            <li key={row.emoji} className="lp-ps__row" data-reveal="">
-              <span className="lp-tile" aria-hidden="true">
-                {row.emoji}
-              </span>
-              <div className="lp-ps__problem">
-                <p className="lp-label">{problem.problemLabel}</p>
-                <p>{row.problem}</p>
-              </div>
-              <span className="lp-ps__arrow" aria-hidden="true">
-                →
-              </span>
-              <div className="lp-ps__solution">
-                <p className="lp-label lp-label--accent">{problem.solutionLabel}</p>
-                <p>{row.solution}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
     </section>
   );
 }
@@ -229,10 +260,9 @@ function Features({ copy }: { readonly copy: LandingCopy }): JSX.Element {
   );
 }
 
-function Screens({ copy }: { readonly copy: LandingCopy }): JSX.Element {
+function Screens({ copy, isDark }: { readonly copy: LandingCopy; readonly isDark: boolean }): JSX.Element {
   const screens = copy.screens;
-  // Only real captures; a slot without one (src: null) stays hidden until it arrives.
-  const shown = screens.items.filter((item) => item.src !== null);
+  const shown = screens.items;
   return (
     <section id="screens" className="lp-section" data-tone="soft" aria-labelledby="lp-screens-title">
       <div className="lp-wrap">
@@ -250,24 +280,35 @@ function Screens({ copy }: { readonly copy: LandingCopy }): JSX.Element {
         aria-label={screens.title}
         style={{ "--lp-screen-count": shown.length } as CSSProperties}
       >
-        {shown.map((item) => (
-          <li key={item.title} className="lp-screen" data-reveal="">
-            {item.src ? (
-              <figure className="lp-phone">
-                <img src={item.src} alt={item.alt} width={540} height={1174} decoding="async" />
-              </figure>
-            ) : (
-              <figure className="lp-phone lp-phone--placeholder" role="img" aria-label={item.alt}>
-                <span className="lp-phone__placeholder" aria-hidden="true">
-                  <span className="lp-phone__placeholder-emoji">{item.placeholderEmoji ?? "📱"}</span>
-                  {screens.placeholderText}
-                </span>
-              </figure>
-            )}
-            <p className="lp-screen__title">{item.title}</p>
-            <p className="lp-screen__caption">{item.caption}</p>
-          </li>
-        ))}
+        {shown.map((item) => {
+          const resolvedSrc = resolveScreenSrc(item, isDark);
+          return (
+            <li key={item.id} className="lp-screen" data-reveal="">
+              {resolvedSrc ? (
+                <figure className="lp-phone">
+                  <img
+                    src={resolvedSrc}
+                    alt={item.alt}
+                    width={540}
+                    height={1174}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              ) : (
+                <figure className="lp-phone lp-phone--placeholder" role="img" aria-label={item.alt}>
+                  <span className="lp-phone__placeholder" aria-hidden="true">
+                    <span className="lp-phone__placeholder-emoji">{item.placeholderEmoji ?? "📱"}</span>
+                    <span className="lp-phone__placeholder-title">{item.title}</span>
+                    <span className="lp-phone__placeholder-note">{screens.placeholderText}</span>
+                  </span>
+                </figure>
+              )}
+              <p className="lp-screen__title">{item.title}</p>
+              <p className="lp-screen__caption">{item.caption}</p>
+            </li>
+          );
+        })}
       </ul>
       {/* Where the carousel is (phones and tablets); decorative, the list itself scrolls. */}
       <div

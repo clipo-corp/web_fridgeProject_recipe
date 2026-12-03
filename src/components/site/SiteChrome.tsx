@@ -11,6 +11,7 @@ import {
   writeDisplayLanguage,
   type UiLanguage,
 } from "../../lib/languageStorage";
+import { publicAsset } from "../../lib/publicAsset";
 import { siteUrl } from "../../lib/siteMeta";
 import { useTheme } from "../../lib/theme";
 import { landingCopy } from "../landing/landingCopy";
@@ -37,6 +38,11 @@ function readInitialLanguage(): UiLanguage {
 /** Canonical form of an internal link: English has no lang parameter, Korean has ?lang=ko. */
 export function langHref(path: string, lang: UiLanguage, hash = ""): string {
   return `${path}${lang === "ko" ? "?lang=ko" : ""}${hash}`;
+}
+
+/** Base-aware internal link for preview subpath deployments; equals `langHref` at root `/`. */
+export function siteHref(path: string, lang: UiLanguage, hash = ""): string {
+  return `${publicAsset(path)}${lang === "ko" ? "?lang=ko" : ""}${hash}`;
 }
 
 /** Absolute canonical URL of `path` in `lang`. */
@@ -139,7 +145,7 @@ export function SiteTopBar({
       </a>
       <header className="lp-header">
         <div className="lp-header__inner lp-wrap">
-          <a className="lp-brand" href={langHref("/", lang)} aria-label={`Keep Cook by ${company.nameEn}`}>
+          <a className="lp-brand" href={siteHref("/", lang)} aria-label={`Keep Cook by ${company.nameEn}`}>
             <AppLogo className="lp-brand__logo" size={32} />
             <span className="lp-brand__text">
               <strong>Keep Cook</strong>
@@ -235,7 +241,7 @@ export function SiteFooter({ lang }: { readonly lang: UiLanguage }): JSX.Element
           <ul className="lp-footer__links" aria-label={lang === "ko" ? "약관과 정책" : "Policies"}>
             {copy.footer.legalLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href}>{link.label}</a> <span className="lp-footer__tag">{copy.footer.draftTag}</span>
+                <a href={publicAsset(link.href)}>{link.label}</a> <span className="lp-footer__tag">{copy.footer.draftTag}</span>
               </li>
             ))}
           </ul>
