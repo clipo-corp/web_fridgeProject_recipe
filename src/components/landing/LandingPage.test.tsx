@@ -85,11 +85,13 @@ describe("introduction page, release A", () => {
       }
     });
 
-    it(`has no sign-up form and no policy links while they are off (${lang})`, () => {
+    it(`links the website privacy notice and keeps app terms and sign-up closed (${lang})`, () => {
       const html = render(search);
       expect(html).not.toMatch(/<form|data-netlify|launch-waitlist/);
       expect(html).toContain("lp-status__contact");
-      expect(html).not.toMatch(/href="\/(privacy|terms)/);
+      expect(html).toContain(`href="/privacy${lang === "ko" ? "?lang=ko" : ""}"`);
+      expect(html).toContain(lang === "ko" ? "앱 이용약관은 출시 때 공개합니다." : "We will publish the app terms of service at launch.");
+      expect(html).not.toMatch(/href="\/terms/);
     });
   }
 

@@ -16,7 +16,9 @@ describe("appRouteForPath", () => {
     });
     expect(appRouteForPath("/install")).toEqual({ kind: "install" });
     expect(appRouteForPath("/app-download")).toEqual({ kind: "install" });
-    expect(appRouteForPath("/privacy")).toEqual({ kind: "privacy" });
+    for (const path of ["/privacy", "/privacy/", "/privacy/index.html", "/privacy/index.ko.html"]) {
+      expect(appRouteForPath(path)).toEqual({ kind: "privacy" });
+    }
     expect(appRouteForPath("/privacy-policy")).toEqual({ kind: "privacy" });
     expect(appRouteForPath("/terms")).toEqual({ kind: "terms" });
     expect(appRouteForPath("/terms-of-service")).toEqual({ kind: "terms" });

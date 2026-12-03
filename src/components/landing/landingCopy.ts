@@ -172,8 +172,7 @@ export type LandingCopy = {
     readonly emailLabel: string;
   };
   readonly footer: {
-    readonly legalLinks: readonly { readonly href: string; readonly label: string }[];
-    readonly draftTag: string;
+    readonly appTerms: string;
     readonly note: string;
   };
 };
@@ -478,11 +477,7 @@ const ko: LandingCopy = {
     emailLabel: "이메일",
   },
   footer: {
-    legalLinks: [
-      { href: "/privacy?lang=ko", label: "개인정보 처리방침" },
-      { href: "/terms?lang=ko", label: "이용약관" },
-    ],
-    draftTag: "시행 전 초안",
+    appTerms: "앱 이용약관은 출시 때 공개합니다.",
     note: "KeepCook은 팔미에랩(Palmier Lab)이 만드는 냉장고 재료 관리·레시피 앱입니다.",
   },
 };
@@ -775,11 +770,7 @@ const en: LandingCopy = {
     emailLabel: "Email",
   },
   footer: {
-    legalLinks: [
-      { href: "/privacy", label: "Privacy Policy" },
-      { href: "/terms", label: "Terms of Service" },
-    ],
-    draftTag: "Draft, not yet in effect",
+    appTerms: "We will publish the app terms of service at launch.",
     note: "KeepCook is a fridge-management and cooking app made by Palmier Lab.",
   },
 };

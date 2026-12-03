@@ -1,14 +1,13 @@
 import { appRouteForPath } from "../lib/routes";
 import { ThemeProvider } from "../lib/theme";
 import { LandingPage } from "./landing/LandingPage";
+import { WebsitePrivacyPage } from "./site/WebsitePrivacyPage";
 import { LegalPage } from "./legal/LegalPage";
 import { PrelaunchPage } from "./PrelaunchPage";
 
 /**
- * Public site: the company and product introduction. The privacy policy and terms pages
- * (Korean and English drafts) open only in release B (`releaseFlags.legalPages`); until then
- * /privacy and /terms show the pre-launch card, and the compile-time flag keeps the draft text
- * out of the bundle.
+ * The public site contains the product introduction and website privacy notice.
+ * App terms stay behind their release flag.
  *
  * Catalog, recipe detail, install and support stay behind the pre-launch card (served with
  * noindex) and are deliberately not imported, so none of their code ships:
@@ -26,8 +25,8 @@ export function App(): JSX.Element {
     <ThemeProvider>
       {route.kind === "home" ? (
         <LandingPage />
-      ) : __KC_LEGAL_PAGES__ && route.kind === "privacy" ? (
-        <LegalPage document="privacy" />
+      ) : route.kind === "privacy" ? (
+        <WebsitePrivacyPage />
       ) : __KC_LEGAL_PAGES__ && route.kind === "terms" ? (
         <LegalPage document="terms" />
       ) : (

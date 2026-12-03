@@ -69,6 +69,24 @@ describe("static link-preview tags in the build", () => {
     expect(read("app.html")).not.toContain('id="lp-hero-title"');
   });
 
+  it("serves the bilingual website notice with its own metadata and no app terms or forms", () => {
+    for (const [file, title, suffix] of [
+      ["index.html", "Website privacy notice", ""],
+      ["index.ko.html", "웹사이트 개인정보 안내", "?lang=ko"],
+    ]) {
+      const html = read("privacy/" + file);
+      expect(html).toContain(`<title>${title} · KeepCook</title>`);
+      expect(html).toContain(`href="https://keep-cook.com/privacy${suffix}"`);
+      expect(html).toContain(title + "</h1>");
+      for (const fact of ["Netlify", "Cloudflare", "816-06-03345", "mailto:support@keep-cook.com", "2026-12-03"]) {
+        expect(html).toContain(fact);
+      }
+      expect(html).not.toMatch(/noindex|<form|href="\/terms|Google Workspace/);
+      expect(read(file)).toContain(`href="/privacy${suffix}"`);
+    }
+    expect(read("_redirects")).toContain("/privacy lang=ko /privacy/index.ko.html 200!");
+  });
+
   it("ships 1200×630 preview images at the paths the tags point to", () => {
     for (const html of [read("index.html"), read("index.ko.html")]) {
       const url = metaContent(html, "property", "og:image");
@@ -100,9 +118,9 @@ describe("static link-preview tags in the build", () => {
     expect(robots).toBe("User-agent: *\nAllow: /\n\nSitemap: https://keep-cook.com/sitemap.xml");
     const sitemap = read("sitemap.xml");
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    // Release A: the introduction only (policy pages join in release B).
-    expect(locs).toEqual(["https://keep-cook.com/", "https://keep-cook.com/?lang=ko"]);
-    expect(sitemap).not.toMatch(/recipe-catalog|install|support|privacy|terms/);
+    // Public website pages only.
+    expect(locs).toEqual(["https://keep-cook.com/", "https://keep-cook.com/?lang=ko", "https://keep-cook.com/privacy", "https://keep-cook.com/privacy?lang=ko"]);
+    expect(sitemap).not.toMatch(/recipe-catalog|install|support|terms/);
   });
 
   it("sends noindex for every page behind the pre-launch card, from the built _headers", () => {
@@ -113,8 +131,6 @@ describe("static link-preview tags in the build", () => {
         "/app-download",
         "/help",
         "/install",
-        "/privacy",
-        "/privacy-policy",
         "/recipe-catalog",
         "/recipe-catalog/*",
         "/support",

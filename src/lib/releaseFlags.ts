@@ -1,6 +1,6 @@
 /**
  * What this build shows. Public release is split in two (coordinator, 2026-12-03):
- * - Release A (now): only confirmed facts. Legal pages stay behind the pre-launch card and
+ * - Release A (now): only confirmed facts. App legal pages stay behind the pre-launch card and
  *   the launch-news sign-up is off.
  * - Release B (after the owner's company details and legal review): turn these on.
  *
@@ -10,7 +10,7 @@
  * `sitemap.xml` from the same values (src/lib/sitePublishing.ts).
  */
 export type ReleaseFlags = {
-  /** /privacy and /terms pages (Korean and English) and the footer links to them. */
+  /** App terms and their footer link. The website privacy notice is always public. */
   readonly legalPages: boolean;
   /** Launch-news sign-up (Netlify Forms) and its hidden static form in index.html. */
   readonly launchWaitlist: boolean;

@@ -39,17 +39,21 @@ function siteMetaPlugin(): Plugin {
         server: { middlewareMode: true, hmr: false, watch: null, ws: false },
       });
       try {
-        const { renderLanding } = await renderer.ssrLoadModule("/src/components/landing/renderLanding.tsx");
+        const { renderPublicPage } = await renderer.ssrLoadModule("/src/components/landing/renderLanding.tsx");
         for (const language of ["en", "ko"] as const) {
-          const localized = switchSiteMetaLanguage(template, language);
-          const html = localized.replace('<div id="root"></div>', () => `<div id="root">${renderLanding(language)}</div>`);
-          if (html === localized) {
-            this.error("Missing landing page root in HTML template");
-          }
-          if (language === "en") {
-            index.source = html;
-          } else {
-            this.emitFile({ type: "asset", fileName: "index.ko.html", source: html });
+          const name = language === "en" ? "index.html" : "index.ko.html";
+          for (const page of ["home", "privacy"] as const) {
+            const localized = switchSiteMetaLanguage(template, language, page);
+            const html = localized.replace('<div id="root"></div>', () => `<div id="root">${renderPublicPage(language, page)}</div>`);
+            if (html === localized) {
+              this.error("Missing public page root in HTML template");
+            }
+            const fileName = page === "home" ? name : `privacy/${name}`;
+            if (fileName === "index.html") {
+              index.source = html;
+            } else {
+              this.emitFile({ type: "asset", fileName, source: html });
+            }
           }
         }
       } finally {

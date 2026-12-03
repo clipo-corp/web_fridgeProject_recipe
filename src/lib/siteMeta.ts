@@ -1,3 +1,4 @@
+import { websitePrivacy } from "./websitePrivacy";
 import type { UiLanguage } from "./languageStorage";
 
 /**
@@ -67,8 +68,16 @@ function escapeAttribute(value: string): string {
 }
 
 /** The `<head>` tags for one language, wrapped in start/end markers so they can be swapped. */
-export function renderSiteMetaTags(language: UiLanguage): string {
-  const meta = siteMeta[language];
+export function renderSiteMetaTags(language: UiLanguage, page: "home" | "privacy" = "home"): string {
+  const path = page === "privacy" ? "/privacy" : "/";
+  const enUrl = siteUrl + path;
+  const koUrl = enUrl + "?lang=ko";
+  const meta = page === "home" ? siteMeta[language] : {
+    ...siteMeta[language],
+    url: language === "ko" ? koUrl : enUrl,
+    title: `${websitePrivacy[language].title} · KeepCook`,
+    description: websitePrivacy[language].description,
+  };
   const tag = (attribute: "name" | "property", key: string, value: string | number): string =>
     `<meta ${attribute}="${key}" content="${escapeAttribute(String(value))}" />`;
 
@@ -93,8 +102,8 @@ export function renderSiteMetaTags(language: UiLanguage): string {
     tag("name", "twitter:image", meta.image),
     tag("name", "twitter:image:alt", meta.imageAlt),
     `<link rel="canonical" href="${meta.url}" />`,
-    `<link rel="alternate" hreflang="en" href="${siteMeta.en.url}" />`,
-    `<link rel="alternate" hreflang="ko" href="${siteMeta.ko.url}" />`,
+    `<link rel="alternate" hreflang="en" href="${enUrl}" />`,
+    `<link rel="alternate" hreflang="ko" href="${koUrl}" />`,
     metaEnd,
   ].join("\n    ");
 }
@@ -112,12 +121,15 @@ export function applySiteMeta(html: string, language: UiLanguage): string {
 }
 
 /** Swaps an already-filled tag block (built HTML) to another language. */
-export function switchSiteMetaLanguage(html: string, language: UiLanguage): string {
+export function switchSiteMetaLanguage(html: string, language: UiLanguage, page: "home" | "privacy" = "home"): string {
   const start = html.indexOf(metaStart);
   const end = html.indexOf(metaEnd);
   if (start < 0 || end < start) {
     throw new Error("built HTML has no site-meta block");
   }
-  const swapped = html.slice(0, start) + renderSiteMetaTags(language) + html.slice(end + metaEnd.length);
-  return withHtmlLang(swapped, language);
+  const swapped = html.slice(0, start) + renderSiteMetaTags(language, page) + html.slice(end + metaEnd.length);
+  const titled = page === "privacy"
+    ? swapped.replace(/<title>[^<]*<\/title>/, `<title>${websitePrivacy[language].title} · KeepCook</title>`)
+    : swapped;
+  return withHtmlLang(titled, language);
 }

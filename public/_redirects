@@ -1,4 +1,8 @@
 # Korean link-preview tags for /?lang=ko (crawlers do not run JS; see src/lib/siteMeta.ts).
 # Must stay above the SPA fallback. "200!" forces the rewrite even though / exists.
 /  lang=ko  /index.ko.html  200!
+/privacy-policy /privacy 301
+/privacy lang=ko /privacy/index.ko.html 200!
+/privacy/ lang=ko /privacy/index.ko.html 200!
+/privacy /privacy/index.html 200
 /* /app.html 200

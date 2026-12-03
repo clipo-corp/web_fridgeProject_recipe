@@ -42,9 +42,6 @@ describe("landing copy", () => {
       ko.languages.items.map((item) => item.lang),
     );
     expect(en.status.steps.map((step) => step.state)).toEqual(ko.status.steps.map((step) => step.state));
-    expect(en.footer.legalLinks.map((link) => link.href.split("?")[0])).toEqual(
-      ko.footer.legalLinks.map((link) => link.href.split("?")[0]),
-    );
     expect(en.hero.storeBadges).toHaveLength(ko.hero.storeBadges.length);
   });
 
@@ -64,12 +61,6 @@ describe("landing copy", () => {
     // Catalog, install and support stay behind the pre-launch card for now.
     const text = allStrings(landingCopy).join("\n");
     expect(text).not.toMatch(/\/(recipe-catalog|install|app-download|support|help)\b/);
-  });
-
-  it("links the privacy policy and terms in both languages", () => {
-    // Canonical forms: English without a lang parameter.
-    expect(landingCopy.ko.footer.legalLinks.map((link) => link.href)).toEqual(["/privacy?lang=ko", "/terms?lang=ko"]);
-    expect(landingCopy.en.footer.legalLinks.map((link) => link.href)).toEqual(["/privacy", "/terms"]);
   });
 
   it("spells the company Palmier Lab (팔미에랩) and names the representative", () => {

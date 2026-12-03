@@ -17,15 +17,15 @@ describe("site publishing per release", () => {
     expect(releaseFlags).toEqual(releaseA);
   });
 
-  it("keeps legal paths noindexed until release B", () => {
-    expect(noindexPaths(releaseA)).toEqual(expect.arrayContaining(["/privacy", "/terms", "/install", "/recipe-catalog/*"]));
+  it("indexes the website privacy notice and keeps app terms closed until release B", () => {
+    expect(noindexPaths(releaseA)).toEqual(expect.arrayContaining(["/terms", "/install", "/recipe-catalog/*"]));
     expect(noindexPaths(releaseB)).not.toContain("/privacy");
     expect(noindexPaths(releaseB)).toEqual(expect.arrayContaining(["/install", "/recipe-catalog", "/support"]));
-    expect(renderHeadersFile(releaseA)).toContain("/privacy\n  X-Robots-Tag: noindex, nofollow");
+    expect(renderHeadersFile(releaseA)).not.toContain("/privacy\n  X-Robots-Tag: noindex, nofollow");
   });
 
   it("lists only public URLs in the sitemap, each language as its own entry", () => {
-    expect(sitemapEntries(releaseA).map((entry) => entry.en)).toEqual(["https://keep-cook.com/"]);
+    expect(sitemapEntries(releaseA).map((entry) => entry.en)).toEqual(["https://keep-cook.com/", "https://keep-cook.com/privacy"]);
     const b = renderSitemap(releaseB, "2026-12-03");
     const locs = [...b.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     expect(locs).toEqual([
@@ -36,7 +36,7 @@ describe("site publishing per release", () => {
       "https://keep-cook.com/terms",
       "https://keep-cook.com/terms?lang=ko",
     ]);
-    expect(renderSitemap(releaseA, "2026-12-03")).not.toMatch(/privacy|terms/);
+    expect(renderSitemap(releaseA, "2026-12-03")).not.toMatch(/terms/);
   });
 
   it("removes the hidden Netlify form when the sign-up is off and keeps it when on", () => {

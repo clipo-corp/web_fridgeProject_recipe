@@ -11,7 +11,7 @@ const catalogPath = "/recipe-catalog";
 const catalogPrefix = `${catalogPath}/`;
 
 export function appRouteForPath(pathname: string): AppRoute {
-  if (pathname === "/privacy" || pathname === "/privacy-policy") {
+  if (["/privacy", "/privacy/", "/privacy/index.html", "/privacy/index.ko.html", "/privacy-policy"].includes(pathname)) {
     return { kind: "privacy" };
   }
 

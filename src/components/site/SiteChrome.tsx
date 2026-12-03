@@ -11,6 +11,7 @@ import {
   writeDisplayLanguage,
   type UiLanguage,
 } from "../../lib/languageStorage";
+import { websitePrivacy } from "../../lib/websitePrivacy";
 import { publicAsset } from "../../lib/publicAsset";
 import { siteUrl } from "../../lib/siteMeta";
 import { useTheme } from "../../lib/theme";
@@ -133,9 +134,11 @@ export function SiteTopBar({
   lang,
   onSwitchLanguage,
   nav,
+  pageDirectory = "",
 }: {
   readonly lang: UiLanguage;
   readonly onSwitchLanguage: () => void;
+  readonly pageDirectory?: string;
   readonly nav?: readonly { readonly href: string; readonly label: string }[];
 }): JSX.Element {
   const header = landingCopy[lang].header;
@@ -171,7 +174,7 @@ export function SiteTopBar({
             {typeof window === "undefined" ? (
               <a
                 className="lp-chip-button"
-                href={publicAsset(lang === "en" ? "index.ko.html?lang=ko" : "index.html?lang=en")}
+                href={publicAsset(pageDirectory + (lang === "en" ? "index.ko.html?lang=ko" : "index.html?lang=en"))}
                 aria-label={header.langAria}
               >
                 {header.langButton}
@@ -253,17 +256,21 @@ export function SiteFooter({ lang }: { readonly lang: UiLanguage }): JSX.Element
             <strong>KeepCook</strong> · {c.name}
           </span>
         </div>
-        {__KC_LEGAL_PAGES__ ? (
-          <ul className="lp-footer__links" aria-label={lang === "ko" ? "약관과 정책" : "Policies"}>
-            {copy.footer.legalLinks.map((link) => (
-              <li key={link.href}>
-                <a href={publicAsset(link.href)}>{link.label}</a> <span className="lp-footer__tag">{copy.footer.draftTag}</span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <span aria-hidden="true" />
-        )}
+        <ul className="lp-footer__links" aria-label={lang === "ko" ? "약관과 정책" : "Policies"}>
+          <li>
+            <a href={lang === "ko" && import.meta.env.BASE_URL !== "/"
+              ? publicAsset("privacy/index.ko.html?lang=ko") : siteHref("/privacy", lang)}>
+              {websitePrivacy[lang].title}
+            </a>
+          </li>
+          <li>
+            {__KC_LEGAL_PAGES__ ? (
+              <a href={siteHref("/terms", lang)}>{lang === "ko" ? "앱 이용약관" : "App terms of service"}</a>
+            ) : (
+              copy.footer.appTerms
+            )}
+          </li>
+        </ul>
         <p className="lp-footer__company">
           {companyRows(lang).map((row) => (
             <span key={row.label}>

@@ -12,7 +12,7 @@ export const closedPaths = [
 ] as const;
 
 /** Policy pages: real pages in release B, pre-launch card before that. */
-export const legalPaths = ["/privacy", "/privacy-policy", "/terms", "/terms-of-service"] as const;
+export const legalPaths = ["/terms", "/terms-of-service"] as const;
 
 export function noindexPaths(flags: ReleaseFlags): readonly string[] {
   return flags.legalPages ? [...closedPaths] : [...closedPaths, ...legalPaths];
@@ -33,10 +33,12 @@ export function renderHeadersFile(flags: ReleaseFlags): string {
 type SitemapEntry = { readonly en: string; readonly ko: string };
 
 export function sitemapEntries(flags: ReleaseFlags): readonly SitemapEntry[] {
-  const entries: SitemapEntry[] = [{ en: `${siteUrl}/`, ko: `${siteUrl}/?lang=ko` }];
+  const entries: SitemapEntry[] = [
+    { en: `${siteUrl}/`, ko: `${siteUrl}/?lang=ko` },
+    { en: `${siteUrl}/privacy`, ko: `${siteUrl}/privacy?lang=ko` },
+  ];
   if (flags.legalPages) {
     entries.push(
-      { en: `${siteUrl}/privacy`, ko: `${siteUrl}/privacy?lang=ko` },
       { en: `${siteUrl}/terms`, ko: `${siteUrl}/terms?lang=ko` },
     );
   }
