@@ -14,7 +14,8 @@ export function AppLogo({ className = "app-logo", size = 38 }: AppLogoProps): JS
       aria-hidden="true"
       width={size}
       height={size}
-      decoding="async"
+      loading="eager"
+      decoding="sync"
       draggable={false}
     />
   );

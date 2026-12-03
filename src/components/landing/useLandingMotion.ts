@@ -103,7 +103,7 @@ function startMotion(root: HTMLElement): () => void {
         reveal(Array.from(arriving), false);
       }
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0 },
+    { rootMargin: "0px 0px 120px 0px", threshold: 0 },
   );
 
   const watchReveals = (initial: boolean): void => {
