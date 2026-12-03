@@ -327,13 +327,12 @@ const ko: LandingCopy = {
     items: [
       {
         id: "fridge",
-        // Re-shot 2026-12-03 (r2, app 2956c0f2): storage "우리 집 냉장고", icons match the items.
         src: "landing/fridge-ko.webp",
         darkSrc: null,
         placeholderEmoji: "🧊",
-        alt: "보관 칸별 재료와 남은 보관 기간을 보여 주는 냉장고 화면",
+        alt: "냉장실 재료를 기한이 가까운 순서로 나열하고 재료마다 남은 일수를 표시한 화면",
         title: "냉장고 재료",
-        caption: "가진 재료와 유통기한을 한눈에 봅니다",
+        caption: "남은 일수를 보고 먼저 쓸 재료를 고릅니다",
       },
       {
         id: "recipe",
@@ -625,9 +624,9 @@ const en: LandingCopy = {
         src: "landing/fridge-en.webp",
         darkSrc: "landing/fridge-en-dark.webp",
         placeholderEmoji: "🧊",
-        alt: "Fridge screen showing stored ingredients, storage compartments and expiry dates",
+        alt: "Fridge inventory sorted by expiry date, with the days remaining shown for each item",
         title: "Your fridge",
-        caption: "What you have and when it expires, at a glance",
+        caption: "See which ingredients to use first and how many days are left",
       },
       {
         id: "recipe",
