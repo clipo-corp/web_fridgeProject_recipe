@@ -31,26 +31,26 @@ export const siteMeta: Readonly<Record<UiLanguage, SiteMeta>> = {
   en: {
     htmlLang: "en",
     url: `${siteUrl}/`,
-    title: "Keep Cook · Waste less food, starting in your fridge",
+    title: "KeepCook · Waste less food, starting in your fridge",
     description:
-      "Keep Cook by Palmier Lab helps cut household food waste: manage what's in your fridge, turn ingredients you already have into recipes in 7 languages, filter for allergies and diets, and cook with an AI companion. Preparing for launch.",
+      "KeepCook by Palmier Lab helps cut household food waste: manage what's in your fridge, turn ingredients you already have into recipes in 7 languages, filter for allergies and diets, and cook with an AI companion. Preparing for launch.",
     locale: "en_US",
     alternateLocale: "ko_KR",
     image: `${siteUrl}/og/keepcook-og-en.png`,
     imageAlt:
-      "Keep Cook by Palmier Lab: Waste less food, starting in your fridge. Fridge management, 7 languages, allergy and diet aware, AI cooking companion. Preparing for launch.",
+      "KeepCook by Palmier Lab: Waste less food, starting in your fridge. Fridge management, 7 languages, allergy and diet aware, AI cooking companion. Preparing for launch.",
   },
   ko: {
     htmlLang: "ko",
     url: `${siteUrl}/?lang=ko`,
-    title: "Keep Cook · 집에서 버려지는 음식을 냉장고에서부터 줄입니다",
+    title: "KeepCook · 집에서 버려지는 음식을 냉장고에서부터 줄입니다",
     description:
-      "Keep Cook 은 집에서 버려지는 음식을 줄이기 위해 만든 7개 언어 냉장고 관리·레시피 앱입니다. 냉장고 재료와 보관 기한을 관리하고 있는 재료로 만들 레시피를 찾으며, 알레르기·식단 안전과 AI 요리 도우미를 함께 제공합니다. 출시 준비 중.",
+      "KeepCook은 집에서 버려지는 음식을 줄이기 위해 만든 7개 언어 냉장고 관리·레시피 앱입니다. 냉장고 재료와 보관 기한을 관리하고 있는 재료로 만들 레시피를 찾으며, 알레르기·식단 확인과 AI 요리 도우미를 함께 제공합니다. 출시 준비 중.",
     locale: "ko_KR",
     alternateLocale: "en_US",
     image: `${siteUrl}/og/keepcook-og-ko.png`,
     imageAlt:
-      "Keep Cook by 팔미에랩 (Palmier Lab): 집에서 버려지는 음식을 냉장고에서부터 줄입니다. 냉장고 관리, 7개 언어, 알레르기·식단 안전, AI 요리 도우미. 출시 준비 중.",
+      "KeepCook by 팔미에랩 (Palmier Lab): 집에서 버려지는 음식을 냉장고에서부터 줄입니다. 냉장고 관리, 7개 언어, 알레르기·식단 확인, AI 요리 도우미. 출시 준비 중.",
   },
 };
 
@@ -76,7 +76,7 @@ export function renderSiteMetaTags(language: UiLanguage): string {
     metaStart,
     tag("name", "description", meta.description),
     tag("property", "og:type", "website"),
-    tag("property", "og:site_name", "Keep Cook"),
+    tag("property", "og:site_name", "KeepCook"),
     tag("property", "og:title", meta.title),
     tag("property", "og:description", meta.description),
     tag("property", "og:url", meta.url),

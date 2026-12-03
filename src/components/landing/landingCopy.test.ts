@@ -122,7 +122,7 @@ describe("landing copy", () => {
     expect(landingCopy.ko.company.representative).toBe("유현우");
     // Owner, 2026-12-03 03:5x: full business address, no postal code.
     expect(landingCopy.ko.company.address).toBe("서울특별시 송파구 마천로21길 9, 302호 (오금동)");
-    expect(landingCopy.en.company.address).toBe("302-ho, 9 Macheon-ro 21-gil, Songpa-gu, Seoul, Republic of Korea");
+    expect(landingCopy.en.company.address).toBe("#302, 9 Macheon-ro 21-gil, Songpa-gu, Seoul, Republic of Korea");
   });
 
   it("asks for explicit consent in the launch-news form, in both languages", () => {

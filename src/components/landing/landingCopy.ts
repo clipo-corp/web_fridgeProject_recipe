@@ -60,7 +60,6 @@ export type LandingCopy = {
     readonly body: string;
     readonly counterBadgeStatic: string;
     readonly counterBadgeLive: string;
-    readonly counterScope: string;
     readonly counterScreenReaderSummary: string;
     readonly mealsCounter: {
       readonly label: string;
@@ -190,7 +189,7 @@ export const LANDING_CONTACT_EMAIL: string = company.email;
 
 const ko: LandingCopy = {
   meta: {
-    title: "Keep Cook | Palmier Lab",
+    title: "KeepCook | Palmier Lab",
     // Same text as the static link-preview tags (src/lib/siteMeta.ts).
     description: siteMeta.ko.description,
   },
@@ -213,8 +212,8 @@ const ko: LandingCopy = {
     status: "출시 준비 중",
     titleLines: ["집에서 버려지는 음식을", "냉장고에서부터 줄입니다"],
     body:
-      "Keep Cook 은 집에서 버려지는 음식을 줄이기 위해 시작했습니다. 냉장고 재료와 보관 기한을 관리하고, 먼저 써야 할 재료로 만들 레시피를 찾아 남김없이 요리하도록 돕습니다. 알레르기·식단 안전과 AI 요리 도우미를 7개 언어로 함께 제공합니다.",
-    primary: "시작한 이유 보기",
+      "냉장고에서 먼저 상할 재료를 골라, 집에 있는 재료로 만들 레시피를 찾아보세요. KeepCook은 레시피 출처나 언어에 관계없이 같은 기준으로 알레르기 재료를 확인합니다. 유튜브 레시피는 요리 단계마다 원본 영상의 해당 장면만 재생합니다.",
+    primary: "사용 방법 보기",
     secondary: "앱 화면 보기",
     fridgeTitle: "내 냉장고",
     fridgeItems: [
@@ -228,17 +227,16 @@ const ko: LandingCopy = {
     fridgeResultTitle: "집에서 만드는 캐슈넛 닭고기 볶음",
     phoneSrc: "landing/recipe-source-ko.webp",
     phoneDarkSrc: null,
-    phoneAlt: "Keep Cook 앱의 레시피 상세 화면: 집에서 만드는 캐슈넛 닭고기 볶음",
+    phoneAlt: "KeepCook 앱의 레시피 상세 화면: 집에서 만드는 캐슈넛 닭고기 볶음",
     storeBadges: ["App Store 출시 예정", "Google Play 출시 예정"],
   },
   mission: {
     eyebrow: "시작한 이유",
     title: "버려지는 음식의 대부분은 집에서 나옵니다",
     body:
-      "냉장고 안쪽에서 잊힌 재료가 매일 조용히 버려집니다. 음식이 버려질 때 생산과 운송에 쓰인 자원과 온실가스까지 함께 낭비됩니다. Keep Cook 은 가정에서 반복되는 이 낭비를 줄이기 위해 만들었습니다.",
-    counterBadgeStatic: "전 세계 가정 평균 · 추정",
-    counterBadgeLive: "추정 · 이 페이지를 연 뒤부터",
-    counterScope: "전 세계 가정 기준",
+      "냉장고 안쪽에서 잊힌 재료를 버리면, 그 재료를 기르고 운반하는 데 쓴 물과 에너지도 낭비됩니다. KeepCook에서는 먼저 상할 재료부터 골라 집에 있는 재료로 만들 레시피를 찾을 수 있습니다.",
+    counterBadgeStatic: "전 세계 가정 추정치",
+    counterBadgeLive: "전 세계 가정 추정치 · 페이지를 연 뒤부터",
     counterScreenReaderSummary:
       "유엔환경계획(UNEP) 음식물 쓰레기 지수 보고서 2024 기준, 전 세계 가정에서는 하루 10억 끼 이상(초당 약 11,574끼 추정)과 연간 6억 3,100만 톤(초당 약 20.0톤 추정)의 음식이 버려집니다.",
     mealsCounter: {
@@ -270,7 +268,7 @@ const ko: LandingCopy = {
       {
         emoji: "🧊",
         title: "냉장고 재료 관리",
-        body: "사 온 재료를 보관 칸과 유통기한별로 정리해 둡니다. 기한이 가까워지면 미리 알려 주어 냉장고 안쪽에서 잊히는 재료를 줄입니다.",
+        body: "재료를 보관 칸과 유통기한별로 정리하고 먼저 쓸 재료를 확인하세요.",
       },
       {
         emoji: "🍳",
@@ -279,17 +277,15 @@ const ko: LandingCopy = {
       },
       {
         emoji: "♻️",
-        title: "남김없이 요리하고 정리",
-        body: "단계별 안내와 음성 요리 모드로 편하게 만들고, 부족한 재료는 AI 요리 도우미와 바꿔 씁니다. 요리가 끝나면 쓴 재료를 정리해 다음 식사로 이어갑니다.",
+        title: "있는 재료로 요리하기",
+        body: "단계별 안내를 따라 요리하세요. 부족한 재료가 있으면 AI 요리 도우미에게 대체 재료를 물어보세요.",
       },
     ],
   },
-  factsLabel: "Keep Cook 한눈에",
+  factsLabel: "KeepCook 한눈에",
   facts: [
     { value: "7개", label: "언어" },
     { value: "28가지", label: "알레르기 유발 식품" },
-    { value: "약 7,063편", label: "자체 레시피" },
-    { value: "666편+", label: "유튜브 기반 레시피" },
   ],
   features: {
     eyebrow: "핵심 기능",
@@ -303,12 +299,13 @@ const ko: LandingCopy = {
       {
         emoji: "🌍",
         title: "어디서 온 레시피든 같은 기준",
-        body: "7개 언어 중 어느 말로 쓴 레시피든, 유튜브나 링크에서 가져온 레시피든, AI 가 만든 레시피든 같은 기준으로 재료를 읽고 확인합니다.",
+        body: "자체 레시피, 유튜브와 웹 레시피, AI가 만든 레시피 모두 지원하는 일곱 언어에서 같은 알레르기·식단 기준으로 확인합니다.",
       },
       {
         emoji: "🛡️",
-        title: "알레르기·식단 안전",
-        body: "28가지 알레르기 유발 식품을 확인해, 확실하면 걸러 내고 가능성이 있으면 미리 알려 줍니다. 할랄·비건·고단백 같은 식단 표시와 1인분 기준 영양도 보여 줍니다.",
+        title: "알레르기·식단 필터",
+        body: "28가지 알레르기 유발 식품 중 선택한 항목이 들어간 레시피는 숨기고, 들어갈 가능성이 있으면 알려 줍니다. 1인분 기준 영양 정보와 비건·고단백·할랄 친화 필터도 제공합니다. 할랄 친화 필터는 인증이 아닙니다.",
+        note: "참고용 보조 도구이며 의학적 조언이 아닙니다. 포장지의 원재료를 직접 확인하세요.",
       },
       {
         emoji: "🎙️",
@@ -318,14 +315,14 @@ const ko: LandingCopy = {
       {
         emoji: "▶️",
         title: "유튜브 단계 장면 재생",
-        body: "유튜브 레시피는 단계마다 해당 장면만 재생합니다. 영상 URL 을 넣으면 레시피로 바꿔 줍니다.",
+        body: "요리 단계를 열면 유튜브 원본 영상에서 그 단계에 해당하는 장면만 재생합니다.",
       },
     ],
   },
   screens: {
     eyebrow: "앱 화면",
     title: "실제 앱 화면입니다",
-    body: "개발 환경의 레시피 데이터로 찍은 iOS 화면입니다. 출시 전이라 바뀔 수 있습니다.",
+    body: "현재 iOS 앱 화면입니다. 출시 전에 달라질 수 있습니다.",
     items: [
       {
         id: "fridge",
@@ -333,7 +330,7 @@ const ko: LandingCopy = {
         src: "landing/fridge-ko.webp",
         darkSrc: null,
         placeholderEmoji: "🧊",
-        alt: "냉장고 재료 화면. 우리 집 냉장고, 재료 7개(달걀·배추김치·양파·우유·사과·대파·두부)와 남은 보관 기간",
+        alt: "보관 칸별 재료와 남은 보관 기간을 보여 주는 냉장고 화면",
         title: "냉장고 재료",
         caption: "가진 재료와 유통기한을 한눈에 봅니다",
       },
@@ -379,8 +376,8 @@ const ko: LandingCopy = {
   },
   languages: {
     eyebrow: "7개 언어",
-    title: "일곱 언어로 같은 레시피를",
-    body: "레시피를 7개 언어로 번역하고, 약 4만 7천 개 요리 단계에 영어 음성을 제공합니다.",
+    title: "레시피 언어",
+    body: "원하는 언어로 요리 단계를 확인하세요.",
     items: [
       { native: "한국어", label: "한국어", lang: "ko" },
       { native: "English", label: "영어", lang: "en" },
@@ -393,13 +390,13 @@ const ko: LandingCopy = {
   },
   safety: {
     eyebrow: "안전 원칙",
-    title: "모르면 막거나, 묻습니다",
+    title: "확실하지 않으면 숨기거나 먼저 묻습니다",
     cards: [
       {
         emoji: "🛡️",
         title: "알레르기·식단",
         points: [
-          "28가지 알레르기 유발 식품을 확인합니다. 확실하면 걸러 내고, 가능성이 있으면 미리 알려 줍니다.",
+          "선택한 알레르기 유발 식품이 재료에 있으면 레시피를 숨기고, 들어갈 가능성이 있으면 미리 알려 줍니다.",
           "우리 레시피든, 링크에서 가져온 레시피든, AI 가 만든 레시피든 같은 기준으로 확인합니다.",
           "알레르기 확인 기준은 사람이 직접 검토한 뒤에만 바꿉니다.",
         ],
@@ -420,16 +417,6 @@ const ko: LandingCopy = {
     body: "정식 출시 전입니다. 지금은 레시피 품질을 마지막으로 점검하고 있습니다.",
     badge: "출시 준비 중",
     steps: [
-      {
-        title: "iOS · Android 앱",
-        detail: "React Native(Expo) 앱 · 2026년 7월 빌드",
-        state: "done",
-      },
-      {
-        title: "레시피와 7개 언어",
-        detail: "자체 레시피 약 7,063편, 유튜브 기반 666편 이상, 7개 언어 번역",
-        state: "done",
-      },
       {
         title: "레시피 품질 최종 점검",
         detail: "알레르기·식단 확인과 레시피 정보가 정확한지 마지막으로 점검하고 있습니다",
@@ -470,7 +457,7 @@ const ko: LandingCopy = {
     // Founder note approved for publishing by the owner (2026-12-03, via the coordinator).
     body: [
       "팔미에랩(Palmier Lab)은 유현우가 혼자 세운 회사입니다. 작더라도 분명한 가치를 세상에 더하는 일에 관심을 두고, 제품 기획부터 앱과 서버 개발까지 직접 합니다.",
-      "Keep Cook 은 팔미에랩의 프로젝트로, 집에서 버려지는 음식을 줄이고 집에 있는 재료로 매일의 식사를 덜 고민하게 하자는 데서 출발했습니다.",
+      "KeepCook은 집에 있는 재료로 식사를 준비하고 음식 낭비를 줄이도록 돕는 앱입니다.",
     ],
     githubLabel: "GitHub",
   },
@@ -493,13 +480,13 @@ const ko: LandingCopy = {
       { href: "/terms?lang=ko", label: "이용약관" },
     ],
     draftTag: "시행 전 초안",
-    note: "Keep Cook 은 팔미에랩(Palmier Lab)이 만드는 냉장고 재료 관리·레시피 앱입니다.",
+    note: "KeepCook은 팔미에랩(Palmier Lab)이 만드는 냉장고 재료 관리·레시피 앱입니다.",
   },
 };
 
 const en: LandingCopy = {
   meta: {
-    title: "Keep Cook | Palmier Lab",
+    title: "KeepCook | Palmier Lab",
     description: siteMeta.en.description,
   },
   header: {
@@ -521,8 +508,8 @@ const en: LandingCopy = {
     status: "Preparing for launch",
     titleLines: ["Waste less food,", "starting in your fridge"],
     body:
-      "Keep Cook started with one goal: reducing the food wasted at home. Track what's in your fridge and when it expires, find recipes for what should be cooked first, and finish ingredients before they spoil — with allergy safety and an AI cooking companion in seven languages.",
-    primary: "Why we started",
+      "KeepCook is built around one goal: wasting less food at home. Pick what needs using first and find a recipe for it. We check ingredients against your allergies across recipe sources and languages. For YouTube recipes, each step plays just its scene from the original video.",
+    primary: "See how it works",
     secondary: "View app screens",
     fridgeTitle: "In your fridge",
     fridgeItems: [
@@ -536,17 +523,16 @@ const en: LandingCopy = {
     fridgeResultTitle: "Homestyle Cashew Chicken",
     phoneSrc: "landing/recipe-en.webp",
     phoneDarkSrc: null,
-    phoneAlt: "Keep Cook recipe detail screen in English: Homestyle Cashew Chicken",
+    phoneAlt: "KeepCook recipe detail screen in English: Homestyle Cashew Chicken",
     storeBadges: ["Coming to the App Store", "Coming to Google Play"],
   },
   mission: {
     eyebrow: "Why we started",
     title: "Most food waste happens at home",
     body:
-      "Every day, forgotten ingredients expire quietly at the back of the fridge — carrying the water, energy, and greenhouse gas emissions used to grow and ship them. Keep Cook was built to help reduce that everyday waste at home.",
-    counterBadgeStatic: "Global household average · Est.",
-    counterBadgeLive: "Estimated · Since you opened this page",
-    counterScope: "Households worldwide",
+      "Every day, forgotten ingredients quietly expire at the back of the fridge. Growing and shipping that food takes water and energy and produces emissions. KeepCook helps you find recipes for what you already have, starting with what needs using first.",
+    counterBadgeStatic: "Worldwide household estimate",
+    counterBadgeLive: "Worldwide household estimate since you opened this page",
     counterScreenReaderSummary:
       "According to the UN Environment Programme Food Waste Index Report 2024, households worldwide waste at least 1 billion meals a day (an estimated 11,574 meals per second) and 631 million tonnes of food a year (an estimated 20.0 tonnes per second).",
     mealsCounter: {
@@ -572,13 +558,13 @@ const en: LandingCopy = {
   },
   method: {
     eyebrow: "How it works",
-    title: "Three steps to use what you buy",
+    title: "Three steps to use up what you buy",
     body: "Cutting food waste starts with seeing what you already have and turning it into tonight's meal before it spoils.",
     steps: [
       {
         emoji: "🧊",
         title: "Manage what's in your fridge",
-        body: "Keep groceries organized by storage compartment and expiry date, with timely reminders so ingredients aren't forgotten in the back.",
+        body: "Sort groceries by compartment and expiry date to see what needs using first.",
       },
       {
         emoji: "🍳",
@@ -587,17 +573,15 @@ const en: LandingCopy = {
       },
       {
         emoji: "♻️",
-        title: "Cook through and waste less",
-        body: "Follow clear steps or voice mode, swap missing items with the AI cooking companion, and update what you used when you finish.",
+        title: "Cook with what you have",
+        body: "Follow the steps as you cook. If something is missing, ask the AI cooking companion for substitutes.",
       },
     ],
   },
-  factsLabel: "Keep Cook at a glance",
+  factsLabel: "KeepCook at a glance",
   facts: [
     { value: "7", label: "languages" },
     { value: "28", label: "common food allergens" },
-    { value: "~7,063", label: "in-house recipes" },
-    { value: "666+", label: "YouTube-based recipes" },
   ],
   features: {
     eyebrow: "Key features",
@@ -611,12 +595,13 @@ const en: LandingCopy = {
       {
         emoji: "🌍",
         title: "One standard for every recipe",
-        body: "Recipes written in any of our seven languages, imported from YouTube or the web, or created with AI are all read and checked the same way.",
+        body: "Whether a recipe is ours, comes from YouTube or the web, or was created with AI, we check it against the same allergy and diet preferences in all seven supported languages.",
       },
       {
         emoji: "🛡️",
-        title: "Allergy & diet safety",
-        body: "Keep Cook checks for 28 common food allergens: it filters out recipes that definitely contain them and warns you when one might. Diet labels such as halal, vegan and high-protein, plus nutrition per serving.",
+        title: "Allergy and diet filters",
+        body: "Choose from 28 common allergens. We hide recipes with a known match and flag possible matches. You can also see nutrition per serving and filter for vegan, high-protein or halal-friendly recipes. The halal-friendly filter is not a certification.",
+        note: "For reference only. This is not medical advice. Always check the ingredients on the package.",
       },
       {
         emoji: "🎙️",
@@ -626,21 +611,21 @@ const en: LandingCopy = {
       {
         emoji: "▶️",
         title: "YouTube scenes, step by step",
-        body: "For recipes based on YouTube videos, each step plays only its matching scene. Paste a video link and Keep Cook turns it into a recipe.",
+        body: "Open a cooking step to play just the matching scene in the original YouTube video.",
       },
     ],
   },
   screens: {
     eyebrow: "App screens",
     title: "Real screens from the app",
-    body: "iOS screenshots taken with recipe data from our development environment. Details may change before launch.",
+    body: "Screenshots from our current iOS build. Details may change before launch.",
     items: [
       {
         id: "fridge",
         src: "landing/fridge-en.webp",
         darkSrc: "landing/fridge-en-dark.webp",
         placeholderEmoji: "🧊",
-        alt: "Fridge screen in English showing Berry Corner storage with Fridge, Freezer, Fresh and Door tabs, Expiry sort, and an expired saved egg item (labeled '달걀모') with swipe guidance to mark used up or discard",
+        alt: "Fridge screen showing stored ingredients, storage compartments and expiry dates",
         title: "Your fridge",
         caption: "What you have and when it expires, at a glance",
       },
@@ -685,8 +670,8 @@ const en: LandingCopy = {
   },
   languages: {
     eyebrow: "7 languages",
-    title: "One recipe, seven languages",
-    body: "Recipes are translated into seven languages, with English audio for about 47,000 cooking steps.",
+    title: "Recipe languages",
+    body: "Choose your preferred language for cooking instructions.",
     items: [
       { native: "한국어", label: "Korean", lang: "ko" },
       { native: "English", label: "English", lang: "en" },
@@ -699,15 +684,15 @@ const en: LandingCopy = {
   },
   safety: {
     eyebrow: "Our principles",
-    title: "When in doubt, we block or ask",
+    title: "When in doubt, we hide it or ask you first",
     cards: [
       {
         emoji: "🛡️",
         title: "Allergies & diets",
         points: [
-          "We check for 28 common food allergens. If a recipe definitely contains one, we filter it out; if it might, we warn you first.",
+          "We hide recipes when a listed ingredient matches one of your selected allergens. If there’s a possible match, we warn you.",
           "Our own recipes, recipes imported from links and AI-generated recipes are all checked the same way.",
-          "Allergy-check rules only change after a person has reviewed them.",
+          "A person reviews every change to our allergy rules.",
         ],
       },
       {
@@ -723,19 +708,9 @@ const en: LandingCopy = {
   status: {
     eyebrow: "Launch status",
     title: "Preparing for launch",
-    body: "Keep Cook is preparing for its public launch, and we're doing a final review of recipe quality.",
+    body: "We're doing final quality checks on our recipes before the public launch.",
     badge: "Preparing for launch",
     steps: [
-      {
-        title: "iOS and Android app",
-        detail: "Built with React Native (Expo) · July 2026 build",
-        state: "done",
-      },
-      {
-        title: "Recipes in seven languages",
-        detail: "About 7,063 in-house recipes and 666+ YouTube-based recipes, translated into seven languages",
-        state: "done",
-      },
       {
         title: "Final review of recipe quality",
         detail: "Making sure allergy and diet checks and recipe details are accurate",
@@ -750,7 +725,7 @@ const en: LandingCopy = {
     stateLabels: { done: "Done", now: "In progress", todo: "Next" },
     waitlist: {
       title: "Get the launch news",
-      body: "We'll e-mail you when Keep Cook is on the App Store and Google Play.",
+      body: "We'll e-mail you when KeepCook is on the App Store and Google Play.",
       emailLabel: "Email",
       emailPlaceholder: "Email address",
       consentBefore:
@@ -764,7 +739,7 @@ const en: LandingCopy = {
       invalidEmail: "Please check your email address.",
       needConsent: "Please agree to the collection and use of your email address.",
       honeypotLabel: "Leave this field empty",
-      fallbackBefore: "For launch updates, email ",
+      fallbackBefore: "Questions about the launch? Email ",
       fallbackAfter: ".",
     },
   },
@@ -773,8 +748,8 @@ const en: LandingCopy = {
     title: "Palmier Lab (팔미에랩)",
     // Founder note approved for publishing by the owner (2026-12-03, via the coordinator).
     body: [
-      "Palmier Lab is a one-person company in Seoul, founded by Hyunwoo Yu to build things that create real value. Everything from product design to the app and the server is built by the founder.",
-      "Keep Cook is a Palmier Lab project. It started from a simple goal: waste less food at home by making it easier to cook with what you already have.",
+      "Palmier Lab is a one-person studio in Seoul. Founder Hyunwoo Yu designs and builds KeepCook, from the product to the app and server.",
+      "KeepCook helps home cooks use the ingredients they already have.",
     ],
     githubLabel: "GitHub",
   },
@@ -799,7 +774,7 @@ const en: LandingCopy = {
       { href: "/terms", label: "Terms of Service" },
     ],
     draftTag: "Draft, not yet in effect",
-    note: "Keep Cook is a fridge-management and cooking app made by Palmier Lab.",
+    note: "KeepCook is a fridge-management and cooking app made by Palmier Lab.",
   },
 };
 

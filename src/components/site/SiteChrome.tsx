@@ -32,6 +32,9 @@ function readInitialLanguage(): UiLanguage {
     stored !== null && window.localStorage.getItem(languageSourceStorageKey) === "manual"
       ? displayLanguageToUiLanguage(stored)
       : null;
+  if (fromLink === null && window.location.pathname.endsWith("/index.ko.html")) {
+    return "ko";
+  }
   return initialLandingLanguage(window.location.search, chosen);
 }
 
@@ -87,11 +90,11 @@ export function applyPageLinks(path: string, lang: UiLanguage): void {
  * → browser. Switching remembers the choice and keeps the URL shareable. Also keeps
  * `<html lang>`, the title, the description, canonical and hreflang in step with the page.
  */
-export function useSitePage(head: (lang: UiLanguage) => PageHead): {
+export function useSitePage(head: (lang: UiLanguage) => PageHead, initialLanguage?: UiLanguage): {
   readonly lang: UiLanguage;
   readonly switchLanguage: () => void;
 } {
-  const [lang, setLang] = useState<UiLanguage>(readInitialLanguage);
+  const [lang, setLang] = useState<UiLanguage>(() => initialLanguage ?? readInitialLanguage());
   const current = head(lang);
 
   useEffect(() => {
@@ -119,7 +122,8 @@ export function useSitePage(head: (lang: UiLanguage) => PageHead): {
       params.delete("lang");
     }
     const search = params.toString();
-    window.history.replaceState(null, "", `${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash}`);
+    const path = window.location.pathname.replace(/\/index\.ko\.html$/, "/");
+    window.history.replaceState(null, "", `${path}${search ? `?${search}` : ""}${window.location.hash}`);
   };
 
   return { lang, switchLanguage };
@@ -145,10 +149,10 @@ export function SiteTopBar({
       </a>
       <header className="lp-header">
         <div className="lp-header__inner lp-wrap">
-          <a className="lp-brand" href={siteHref("/", lang)} aria-label={`Keep Cook by ${company.nameEn}`}>
+          <a className="lp-brand" href={siteHref("/", lang)} aria-label={`KeepCook by ${company.nameEn}`}>
             <AppLogo className="lp-brand__logo" size={32} />
             <span className="lp-brand__text">
-              <strong>Keep Cook</strong>
+              <strong>KeepCook</strong>
               <small>{header.byline}</small>
             </span>
           </a>
@@ -164,17 +168,29 @@ export function SiteTopBar({
             <span className="lp-nav" aria-hidden="true" />
           )}
           <div className="lp-header__controls">
-            <button type="button" className="lp-chip-button" onClick={onSwitchLanguage} aria-label={header.langAria}>
-              {header.langButton}
-            </button>
-            <button
-              type="button"
-              className="lp-chip-button lp-chip-button--icon"
-              onClick={toggle}
-              aria-label={dark ? header.themeToLight : header.themeToDark}
-            >
-              {dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
-            </button>
+            {typeof window === "undefined" ? (
+              <a
+                className="lp-chip-button"
+                href={publicAsset(lang === "en" ? "index.ko.html?lang=ko" : "index.html?lang=en")}
+                aria-label={header.langAria}
+              >
+                {header.langButton}
+              </a>
+            ) : (
+              <>
+                <button type="button" className="lp-chip-button" onClick={onSwitchLanguage} aria-label={header.langAria}>
+                  {header.langButton}
+                </button>
+                <button
+                  type="button"
+                  className="lp-chip-button lp-chip-button--icon"
+                  onClick={toggle}
+                  aria-label={dark ? header.themeToLight : header.themeToDark}
+                >
+                  {dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+                </button>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -234,7 +250,7 @@ export function SiteFooter({ lang }: { readonly lang: UiLanguage }): JSX.Element
         <div className="lp-footer__brand">
           <AppLogo className="lp-brand__logo" size={28} />
           <span>
-            <strong>Keep Cook</strong> · {c.name}
+            <strong>KeepCook</strong> · {c.name}
           </span>
         </div>
         {__KC_LEGAL_PAGES__ ? (

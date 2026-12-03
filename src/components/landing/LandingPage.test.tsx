@@ -49,9 +49,9 @@ describe("introduction page, release A", () => {
         expect(html).toContain("Hyunwoo Yu");
         expect(html).not.toContain("유현우");
         expect(html).toContain("Palmier Lab (팔미에랩)");
-        expect(html).toContain("302-ho, 9 Macheon-ro 21-gil, Songpa-gu, Seoul, Republic of Korea");
+        expect(html).toContain("#302, 9 Macheon-ro 21-gil, Songpa-gu, Seoul, Republic of Korea");
         expect(html).toContain("Business registration no.");
-        expect(html).toContain("founded by Hyunwoo Yu");
+        expect(html).toContain("Founder Hyunwoo Yu");
       }
       if (lang === "ko") {
         expect(html).toContain("서울특별시 송파구 마천로21길 9, 302호 (오금동)");
@@ -101,8 +101,8 @@ describe("introduction page, release A", () => {
       expect(html).not.toMatch(/data-motion|data-in=|data-count-state|style="[^"]*opacity/);
       // Fact values are real text; the count-up layer is empty and hidden from screen readers.
       const values = [...html.matchAll(/<span class="lp-count__final">([^<]+)<\/span>/g)].map((m) => m[1]);
-      expect(values).toHaveLength(4);
-      expect(html.match(/<span class="lp-count__live" aria-hidden="true"><\/span>/g)).toHaveLength(4);
+      expect(values).toEqual(lang === "ko" ? ["7개", "28가지"] : ["7", "28"]);
+      expect(html.match(/<span class="lp-count__live" aria-hidden="true"><\/span>/g)).toHaveLength(2);
       // Decorative motion pieces stay out of the accessibility tree.
       expect(html).toMatch(/<div class="lp-backdrop" aria-hidden="true">/);
       expect(html).toMatch(/<div class="lp-screens__track" aria-hidden="true"/);
@@ -127,9 +127,9 @@ describe("introduction page, release A", () => {
 
     it(`fills the timeline only up to the current step (${lang})`, () => {
       const html = render(search);
-      expect(html.match(/lp-step__face--on/g)).toHaveLength(3);
-      // Rails into steps 2 and 3 fill; the rail into the future step does not.
-      expect(html.match(/class="lp-step__fill"/g)).toHaveLength(2);
+      expect(html.match(/lp-step__face--on/g)).toHaveLength(1);
+      // The rail into the future store release stays empty.
+      expect(html).not.toContain('class="lp-step__fill"');
     });
   }
 });

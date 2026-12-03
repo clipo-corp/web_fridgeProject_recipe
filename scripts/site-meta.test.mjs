@@ -49,6 +49,21 @@ describe("static link-preview tags in the build", () => {
     }
   });
 
+  it("ships both complete homepage bodies before JavaScript runs", () => {
+    for (const [filename, lang, heading, notice] of [
+      ["index.html", "en", "Waste less food,", "Always check the ingredients on the package."],
+      ["index.ko.html", "ko", "집에서 버려지는 음식을", "포장지의 원재료를 직접 확인하세요."],
+    ]) {
+      const html = read(filename);
+      expect(html).toContain(`<div class="lp" lang="${lang}"`);
+      expect(html).toContain(heading);
+      expect(html).toContain(notice);
+      expect(html).toContain('<footer');
+      expect(html).not.toContain('data-motion=');
+    }
+    expect(read("app.html")).not.toContain('id="lp-hero-title"');
+  });
+
   it("ships 1200×630 preview images at the paths the tags point to", () => {
     for (const html of [read("index.html"), read("index.ko.html")]) {
       const url = metaContent(html, "property", "og:image");
@@ -64,7 +79,7 @@ describe("static link-preview tags in the build", () => {
       .map((line) => line.trim())
       .filter((line) => line.length > 0 && !line.startsWith("#"));
     expect(rules[0]?.split(/\s+/)).toEqual(["/", "lang=ko", "/index.ko.html", "200!"]);
-    expect(rules.at(-1)?.split(/\s+/)).toEqual(["/*", "/index.html", "200"]);
+    expect(rules.at(-1)?.split(/\s+/)).toEqual(["/*", "/app.html", "200"]);
   });
 
   it("gives each language its own canonical URL", () => {

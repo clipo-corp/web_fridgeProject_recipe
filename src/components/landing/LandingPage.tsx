@@ -16,12 +16,12 @@ import { WasteCounter } from "./WasteCounter";
  * Scroll motion (`useLandingMotion`) only enhances: every `data-reveal` item, fact value and
  * timeline step renders complete without it, and reduced motion keeps the page that way.
  */
-export function LandingPage(): JSX.Element {
+export function LandingPage({ initialLanguage }: { readonly initialLanguage?: LandingLang } = {}): JSX.Element {
   const { lang, switchLanguage } = useSitePage((language) => ({
     title: landingCopy[language].meta.title,
     description: landingCopy[language].meta.description,
     path: "/",
-  }));
+  }), initialLanguage);
   const { resolved } = useTheme();
   const isDark = resolved === "dark";
   const copy = landingCopy[lang];
@@ -107,7 +107,7 @@ function Hero({ copy, isDark }: { readonly copy: LandingCopy; readonly isDark: b
           </h1>
           <p className="lp-hero__body lp-enter lp-enter--4">{hero.body}</p>
           <div className="lp-hero__actions lp-enter lp-enter--5">
-            <a className="lp-button" href="#mission">
+            <a className="lp-button" href="#how-it-works">
               {hero.primary}
             </a>
             <a className="lp-link" href="#screens">

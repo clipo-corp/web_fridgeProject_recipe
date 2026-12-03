@@ -5,17 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/app-logo.png" />
     <link rel="apple-touch-icon" href="/app-logo.png" />
-    <title>Keep Cook | Palmier Lab</title>
+    <title>KeepCook | Palmier Lab</title>
     <!-- Description, Open Graph and Twitter tags are filled at build time from src/lib/siteMeta.ts. -->
     <!--site-meta-->
   </head>
   <body>
     <div id="root"></div>
-    <!--
-      Static copy of the launch-news sign-up form so Netlify Forms can detect it at deploy time.
-      The visible form is rendered by React (src/components/landing/WaitlistForm.tsx) and posts
-      the same fields. Keep the names in sync with src/lib/waitlistForm.ts.
-    -->
     <!--waitlist-form:start-->
     <form name="launch-waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="text" name="bot-field" />

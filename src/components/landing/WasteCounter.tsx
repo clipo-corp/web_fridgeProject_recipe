@@ -129,7 +129,6 @@ export function WasteCounter({
           <span className="lp-waste__badge-static">{mission.counterBadgeStatic}</span>
           <span className="lp-waste__badge-live">{mission.counterBadgeLive}</span>
         </span>
-        <span className="lp-waste__scope">{mission.counterScope}</span>
       </div>
 
       <p className="lp-visually-hidden">{mission.counterScreenReaderSummary}</p>

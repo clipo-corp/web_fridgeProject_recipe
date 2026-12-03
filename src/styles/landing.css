@@ -601,11 +601,6 @@ html[data-page="landing"] {
   display: inline;
 }
 
-.lp-waste__scope {
-  color: var(--lp-label-3);
-  font-size: 13px;
-  font-weight: 600;
-}
 
 .lp-waste__counters {
   display: grid;
@@ -737,7 +732,7 @@ html[data-page="landing"] {
 
 .lp-facts__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .lp-fact {
@@ -1165,7 +1160,7 @@ html[data-page="landing"] {
   font-size: 13px;
 }
 
-/* ----- Hero entrance: fade + small rise, line by line (CSS only, no script needed) ----- */
+/* ----- Hero entrance: fade + small rise, line by line ----- */
 
 @keyframes lp-enter {
   from {
@@ -1189,37 +1184,37 @@ html[data-page="landing"] {
   }
 }
 
-.lp-enter {
+.lp[data-motion] .lp-enter {
   animation: lp-enter 760ms var(--lp-ease-out) both;
 }
 
 /* Kicker → headline lines → body → actions → stores, one steady beat apart. */
-.lp-enter--2 {
+.lp[data-motion] .lp-enter--2 {
   animation-delay: 70ms;
 }
 
-.lp-enter--3 {
+.lp[data-motion] .lp-enter--3 {
   animation-delay: 140ms;
 }
 
-.lp-enter--4 {
+.lp[data-motion] .lp-enter--4 {
   animation-delay: 210ms;
 }
 
-.lp-enter--5 {
+.lp[data-motion] .lp-enter--5 {
   animation-delay: 280ms;
 }
 
-.lp-enter--6 {
+.lp[data-motion] .lp-enter--6 {
   animation-delay: 350ms;
 }
 
-.lp-enter--visual {
+.lp[data-motion] .lp-enter--visual {
   animation: lp-enter-visual 960ms var(--lp-ease-out) 120ms both;
 }
 
 /* The card also follows the scroll (inline transform), so it only holds the start state. */
-.lp-enter--card {
+.lp[data-motion] .lp-enter--card {
   animation: lp-enter 760ms var(--lp-ease-out) 440ms backwards;
 }
 
