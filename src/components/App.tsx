@@ -18,7 +18,9 @@ import { PrelaunchPage } from "./PrelaunchPage";
  * `scripts/check-public-bundle.mjs` fails the build if any of that comes back.
  */
 export function App(): JSX.Element {
-  const route = appRouteForPath(window.location.pathname);
+  const path = window.location.pathname;
+  const base = import.meta.env.BASE_URL;
+  const route = appRouteForPath(path.startsWith(base) ? `/${path.slice(base.length)}` : path);
 
   return (
     <ThemeProvider>

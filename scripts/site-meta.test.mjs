@@ -58,6 +58,11 @@ describe("static link-preview tags in the build", () => {
       expect(html).toContain(`<div class="lp" lang="${lang}"`);
       expect(html).toContain(heading);
       expect(html).toContain(notice);
+      const switchTarget = lang === "en" ? "index.ko.html?lang=ko" : "index.html?lang=en";
+      expect(html).toContain(`href="/${switchTarget}"`);
+      if (lang === "ko") {
+        expect(html).toContain('class="lp-brand" href="/index.ko.html?lang=ko"');
+      }
       expect(html).toContain('<footer');
       expect(html).not.toContain('data-motion=');
     }

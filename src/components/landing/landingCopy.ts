@@ -187,6 +187,8 @@ export type LandingCopy = {
  */
 export const LANDING_CONTACT_EMAIL: string = company.email;
 
+const koAllergyNotice = "참고용 보조 도구이며 의학적 조언이 아닙니다. 포장지의 원재료를 직접 확인하세요.";
+
 const ko: LandingCopy = {
   meta: {
     title: "KeepCook | Palmier Lab",
@@ -243,22 +245,22 @@ const ko: LandingCopy = {
       label: "가정에서 버려지는 끼니 (추정)",
       staticValue: "초당 약 11,574끼",
       unit: "끼니",
-      basis: "하루 10억 끼 이상 기준 · 초당 환산 추정치",
+      basis: "전 세계 가정에서 하루 10억 끼 이상 낭비된다는 추정치 기준",
     },
     tonnesCounter: {
       label: "가정에서 버려지는 음식 무게 (추정)",
       staticValue: "초당 약 20.0톤",
       unit: "톤",
-      basis: "연간 6.31억 톤 기준 · 초당 환산 추정치",
+      basis: "전 세계 가정에서 연간 6억 3,100만 톤 낭비된다는 추정치 기준",
     },
     stats: [
       { value: "60%", label: "전 세계 음식 낭비 중 가정에서 발생하는 비중" },
       { value: "79kg", label: "집에서 한 사람이 1년에 버리는 음식 (평균)" },
-      { value: "8–10%", label: "전 세계 온실가스 중 음식 손실·낭비 비중" },
+      { value: "8–10%", label: "전 세계 온실가스 배출량 중 식품 공급망 전체의 음식 손실·낭비 비중" },
     ],
     sourcePrefix: "출처:",
     sourceTitle: "유엔환경계획(UNEP) 음식물 쓰레기 지수 보고서 2024",
-    sourceNote: " (2022년 기준). 실시간 수치는 공개 통계의 일간·연간 값을 초 단위로 환산한 추정치입니다.",
+    sourceNote: " (2022년 기준). 실시간 추정치는 공개된 일간·연간 평균에 페이지를 연 뒤 흐른 시간을 적용한 값입니다.",
   },
   method: {
     eyebrow: "어떻게 줄이나요",
@@ -305,7 +307,7 @@ const ko: LandingCopy = {
         emoji: "🛡️",
         title: "알레르기·식단 필터",
         body: "28가지 알레르기 유발 식품 중 선택한 항목이 들어간 레시피는 숨기고, 들어갈 가능성이 있으면 알려 줍니다. 1인분 기준 영양 정보와 비건·고단백·할랄 친화 필터도 제공합니다. 할랄 친화 필터는 인증이 아닙니다.",
-        note: "참고용 보조 도구이며 의학적 조언이 아닙니다. 포장지의 원재료를 직접 확인하세요.",
+        note: koAllergyNotice,
       },
       {
         emoji: "🎙️",
@@ -399,6 +401,7 @@ const ko: LandingCopy = {
           "선택한 알레르기 유발 식품이 재료에 있으면 레시피를 숨기고, 들어갈 가능성이 있으면 미리 알려 줍니다.",
           "우리 레시피든, 링크에서 가져온 레시피든, AI 가 만든 레시피든 같은 기준으로 확인합니다.",
           "알레르기 확인 기준은 사람이 직접 검토한 뒤에만 바꿉니다.",
+          koAllergyNotice,
         ],
       },
       {
@@ -484,6 +487,8 @@ const ko: LandingCopy = {
   },
 };
 
+const enAllergyNotice = "For reference only. This is not medical advice. Always check the ingredients on the package.";
+
 const en: LandingCopy = {
   meta: {
     title: "KeepCook | Palmier Lab",
@@ -539,22 +544,22 @@ const en: LandingCopy = {
       label: "Meals wasted at home (est.)",
       staticValue: "~11,574 / sec",
       unit: "meals",
-      basis: "Per-second estimate from 1B+ household meals/day",
+      basis: "Based on at least 1 billion meals wasted at home per day",
     },
     tonnesCounter: {
       label: "Household food wasted (est.)",
       staticValue: "~20.0 t / sec",
       unit: "tonnes",
-      basis: "Per-second estimate from 631M tonnes/year",
+      basis: "Based on 631 million tonnes wasted at home per year",
     },
     stats: [
       { value: "60%", label: "of global food waste comes from households" },
       { value: "79 kg", label: "wasted at home per person every year" },
-      { value: "8–10%", label: "of global greenhouse gas emissions from food loss and waste" },
+      { value: "8–10%", label: "of global greenhouse gas emissions come from food loss and waste across the whole food supply chain" },
     ],
     sourcePrefix: "Source:",
     sourceTitle: "UN Environment Programme (UNEP), Food Waste Index Report 2024",
-    sourceNote: " (2022 data). Live numbers are per-second estimates converted from published daily and annual figures.",
+    sourceNote: " (2022 data). The live estimates apply the published daily and annual averages to the time since you opened this page.",
   },
   method: {
     eyebrow: "How it works",
@@ -601,7 +606,7 @@ const en: LandingCopy = {
         emoji: "🛡️",
         title: "Allergy and diet filters",
         body: "Choose from 28 common allergens. We hide recipes with a known match and flag possible matches. You can also see nutrition per serving and filter for vegan, high-protein or halal-friendly recipes. The halal-friendly filter is not a certification.",
-        note: "For reference only. This is not medical advice. Always check the ingredients on the package.",
+        note: enAllergyNotice,
       },
       {
         emoji: "🎙️",
@@ -654,7 +659,7 @@ const en: LandingCopy = {
         placeholderEmoji: "💬",
         alt: "AI cooking assistant chat in English: asked 'Give me a kimchi stew recipe', it replies with recipe cards including Kimchi Stew, Hearty Tofu Kimchi Stew and Perfect Pork Kimchi Stew alongside missing-ingredient counts",
         title: "AI cooking assistant",
-        caption: "Recipes you find in chat appear as cards, with your fridge and allergies applied",
+        caption: "Recipe cards show how many ingredients are missing from your fridge",
       },
       {
         id: "voice",
@@ -693,6 +698,7 @@ const en: LandingCopy = {
           "We hide recipes when a listed ingredient matches one of your selected allergens. If there’s a possible match, we warn you.",
           "Our own recipes, recipes imported from links and AI-generated recipes are all checked the same way.",
           "A person reviews every change to our allergy rules.",
+          enAllergyNotice,
         ],
       },
       {

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Clock3 } from "lucide-react";
+import { publicAsset } from "../lib/publicAsset";
 import { AppLogo } from "./AppLogo";
 
 export function PrelaunchPage(): JSX.Element {
@@ -42,7 +43,7 @@ export function PrelaunchPage(): JSX.Element {
           <br />
           <span lang="ko">이 페이지는 아직 준비 중입니다. KeepCook은 팔미에랩(Palmier Lab)이 만드는 요리 앱입니다.</span>
         </p>
-        <a className="prelaunch-home-link" href="/">
+        <a className="prelaunch-home-link" href={publicAsset("/")}>
           About KeepCook · KeepCook 소개 <span aria-hidden="true">→</span>
         </a>
         <footer className="prelaunch-footer">Palmier Lab | KeepCook Service</footer>

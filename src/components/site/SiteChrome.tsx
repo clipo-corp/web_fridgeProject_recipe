@@ -149,7 +149,7 @@ export function SiteTopBar({
       </a>
       <header className="lp-header">
         <div className="lp-header__inner lp-wrap">
-          <a className="lp-brand" href={siteHref("/", lang)} aria-label={`KeepCook by ${company.nameEn}`}>
+          <a className="lp-brand" href={typeof window === "undefined" && lang === "ko" ? publicAsset("index.ko.html?lang=ko") : siteHref("/", lang)} aria-label={`KeepCook by ${company.nameEn}`}>
             <AppLogo className="lp-brand__logo" size={32} />
             <span className="lp-brand__text">
               <strong>KeepCook</strong>
