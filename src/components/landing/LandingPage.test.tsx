@@ -51,12 +51,14 @@ describe("introduction page, release A", () => {
         expect(html).toContain("Palmier Lab (팔미에랩)");
         expect(html).toContain("#302, 9 Macheon-ro 21-gil, Songpa-gu, Seoul, Republic of Korea");
         expect(html).toContain("Business registration no.");
+        expect(html).toContain("Palmier Lab is the Seoul-based company behind KeepCook.");
         expect(html).toContain("Founder Hyunwoo Yu");
       }
       if (lang === "ko") {
         expect(html).toContain("서울특별시 송파구 마천로21길 9, 302호 (오금동)");
         expect(html).toContain("사업자등록번호");
-        expect(html).toContain("유현우가 혼자 세운 회사");
+        expect(html).toContain("서울에서 KeepCook을 만드는 회사");
+        expect(html).toContain("창업자 유현우");
       }
       expect(html).toContain('href="mailto:support@keep-cook.com"');
       // Owner-given business registration number, in the About card and the footer.

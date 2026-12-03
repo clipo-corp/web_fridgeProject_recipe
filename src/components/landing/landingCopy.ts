@@ -459,7 +459,7 @@ const ko: LandingCopy = {
     title: "팔미에랩 (Palmier Lab)",
     // Founder note approved for publishing by the owner (2026-12-03, via the coordinator).
     body: [
-      "팔미에랩(Palmier Lab)은 유현우가 혼자 세운 회사입니다. 작더라도 분명한 가치를 세상에 더하는 일에 관심을 두고, 제품 기획부터 앱과 서버 개발까지 직접 합니다.",
+      "팔미에랩(Palmier Lab)은 서울에서 KeepCook을 만드는 회사입니다. 창업자 유현우가 제품을 기획하고 앱과 서버를 직접 개발합니다.",
       "KeepCook은 집에 있는 재료로 식사를 준비하고 음식 낭비를 줄이도록 돕는 앱입니다.",
     ],
     githubLabel: "GitHub",
@@ -754,7 +754,7 @@ const en: LandingCopy = {
     title: "Palmier Lab (팔미에랩)",
     // Founder note approved for publishing by the owner (2026-12-03, via the coordinator).
     body: [
-      "Palmier Lab is a one-person studio in Seoul. Founder Hyunwoo Yu designs and builds KeepCook, from the product to the app and server.",
+      "Palmier Lab is the Seoul-based company behind KeepCook. Founder Hyunwoo Yu designs the product and builds the app and server.",
       "KeepCook helps home cooks use the ingredients they already have.",
     ],
     githubLabel: "GitHub",
